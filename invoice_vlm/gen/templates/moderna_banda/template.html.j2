@@ -1,0 +1,46 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 0 0 12mm; }
+.band { background: {{ p.accent }}; color: #fff; padding: 11mm 15mm 8mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.band h1 { margin: 0; font-size: 2.6em; font-weight: 300; letter-spacing: 3px; }
+.band .m { text-align: right; font-size: 1.05em; line-height: 1.5; }
+.band .m b { font-weight: bold; }
+.inner { padding: 0 15mm; flex: 1; display: flex; flex-direction: column; }
+.inner > table { align-self: flex-start; }
+.cols { display: flex; gap: 12mm; margin: 7mm 0 6mm; }
+.col { flex: 1; }
+.col .party-title { color: {{ p.accent }}; font-weight: bold; font-size: .85em; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.5mm; }
+.col .party-name { font-size: 1.2em; font-weight: bold; }
+.lines th { text-align: left; color: {{ p.accent }}; border-bottom: 2px solid {{ p.accent }}; font-size: .9em; }
+.lines th.num { text-align: right; }
+.lines tbody tr:nth-child(even) td { background: #f1f4f8; }
+.lines td { border: 0; }
+.bottom { display: flex; justify-content: space-between; gap: 10mm; margin-top: 6mm; align-items: flex-start; }
+.taxes { width: 100%; font-size: .92em; } .taxes th { color: #666; font-weight: normal; border-bottom: 1px solid #ccc; }
+.totals { width: 100%; } .totals td { padding: 2px 6px; }
+.grand td { background: {{ p.accent }}; color: #fff; font-weight: bold; font-size: 1.25em; }
+.legends { margin-top: 6mm; font-size: .9em; color: #444; }
+</style></head><body>
+<div class="band">
+  <h1>{{ title_upper }}</h1>
+  <div class="m">
+    {{ w.number }} <b class="nw">{{ number }}</b><br>
+    {{ w.date }} <span class="nw">{{ date }}</span>{% if due_date %}<br>{{ w.due }} <span class="nw">{{ due_date }}</span>{% endif %}
+  </div>
+</div>
+<div class="inner">
+  <div class="cols">
+    <div class="col">{{ b.party(w.supplier, supplier, w, "party") }}</div>
+    <div class="col">{{ b.party(w.customer, customer, w, "party") }}</div>
+  </div>
+  {{ b.lines_table(d) }}
+  <div class="bottom">
+    <div style="width:56%">{{ b.tax_table(d) }}<div class="muted" style="margin:2mm 6px 0">{{ w.payment }}: {{ payment }}</div></div>
+    <div style="width:40%"><table class="totals">{{ b.totals_rows(d) }}</table></div>
+  </div>
+  {{ b.legends(d) }}
+  {{ b.page_end(d) }}
+</div>
+</body></html>

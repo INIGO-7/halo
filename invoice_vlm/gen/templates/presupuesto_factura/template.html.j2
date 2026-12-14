@@ -1,0 +1,52 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.doc-title { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; }
+.meta td { padding: 1px 6px; }
+.mid { display: flex; gap: 6mm; margin: 6mm 0 4mm; align-items: stretch; }
+.mid > div { flex: 1; border: 1px solid #999; padding: 2.5mm; }
+.lines th { background: {{ p.accent }}; color: #fff; }
+.lines tbody tr { border-bottom: 1px solid #ddd; }
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: 5mm; }
+.taxes th { font-weight: normal; color: #444; border-bottom: 1.5px solid {{ p.accent }}; }
+.totals { width: 40%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; border-top: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.notes { margin-top: 5mm; border: 1px dashed #888; padding: 2mm 3mm; font-size: .92em; }
+.notes h4 { margin: 0 0 1mm; font-size: .9em; text-transform: uppercase; color: {{ p.accent }}; }
+.legends { margin-top: 4mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(w.supplier, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ title_upper }}</div>
+    <table class="meta">{{ b.meta_rows(d) }}</table>
+  </div>
+</div>
+<div class="mid">
+  <div>{{ b.party(w.customer, customer, w, "customer") }}</div>
+  <div>
+    <table>
+      <tr><td class="muted">{{ w.budget_ref }}</td><td class="nw">{{ p.budget_prefix }}{{ refs.order }}</td></tr>
+      <tr><td class="muted">{{ w.validity }}</td><td>{{ p.validity }}</td></tr>
+      <tr><td class="muted">{{ w.operation_date }}</td><td class="nw">{{ date_alt }}</td></tr>
+    </table>
+  </div>
+</div>
+{{ b.lines_table(d) }}
+<div class="bottom">
+  <div style="width:55%">{{ b.tax_table(d) }}</div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+<div class="notes">
+  <h4>{{ w.notes }}</h4>
+  <div>{{ w.customer_code }}: <span class="nw">{{ refs.customer_code }}</span></div>
+  <div>{{ w.iban }} <span class="nw">{{ refs.iban }}</span></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

@@ -1,0 +1,22 @@
+kind: no_factura
+split: train
+nonfiscal_types: [proforma]
+params:
+  header: [left, right, center]
+  legend_place: [top, bottom, bottom]
+words:
+  title: [FACTURA PROFORMA, Factura proforma, PROFORMA, FACTURA PRO FORMA]
+  number: [Nº proforma, Proforma nº, Número, Nº]
+  valid: [Válida hasta, Validez, Oferta válida hasta]
+  purpose: [Finalidad, Motivo, Objeto]
+  total: [TOTAL, Total proforma, Importe total, TOTAL (IVA incluido)]
+  vat_total: [Total IVA, Cuota IVA, IVA]
+  delivery: [Plazo de entrega, Entrega estimada, Plazo]
+  payment: [Forma de pago, Condiciones de pago, Pago]
+  payment_text: ["Transferencia anticipada a la cuenta {iban}", "Pago por adelantado mediante transferencia a {iban}", "100 % a la confirmación del pedido. IBAN {iban}"]
+  legend:
+    - "Este documento no tiene validez como factura."
+    - "Documento sin validez fiscal. La factura definitiva se emitirá tras la confirmación del pedido."
+    - "FACTURA PROFORMA: no válida como factura. No genera obligación de pago ni derecho a deducción del IVA."
+    - "Proforma a título informativo. No es un documento contable ni válido a efectos fiscales."
+    - "Los precios de esta proforma son orientativos y no constituyen factura."

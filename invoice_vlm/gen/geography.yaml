@@ -1,0 +1,54 @@
+# Spanish provinces: postcode prefix (INE code), landline prefix, capital first then other municipalities.
+# weight approximates the share of businesses, so large provinces appear more often.
+- {code: "01", name: Álava, phone: "945", weight: 1, towns: [Vitoria-Gasteiz, Llodio, Amurrio]}
+- {code: "02", name: Albacete, phone: "967", weight: 1, towns: [Albacete, Hellín, Villarrobledo, Almansa]}
+- {code: "03", name: Alicante, phone: "965", weight: 4, towns: [Alicante, Elche, Benidorm, Alcoy, Orihuela, Elda]}
+- {code: "04", name: Almería, phone: "950", weight: 2, towns: [Almería, Roquetas de Mar, El Ejido, Níjar]}
+- {code: "05", name: Ávila, phone: "920", weight: 1, towns: [Ávila, Arévalo, Las Navas del Marqués]}
+- {code: "06", name: Badajoz, phone: "924", weight: 2, towns: [Badajoz, Mérida, Don Benito, Almendralejo]}
+- {code: "07", name: Illes Balears, phone: "971", weight: 3, towns: [Palma, Manacor, Inca, Ibiza, Maó]}
+- {code: "08", name: Barcelona, phone: "93", weight: 12, towns: [Barcelona, Sabadell, Terrassa, Badalona, Mataró, Granollers, Manresa, Vic]}
+- {code: "09", name: Burgos, phone: "947", weight: 1, towns: [Burgos, Miranda de Ebro, Aranda de Duero]}
+- {code: "10", name: Cáceres, phone: "927", weight: 1, towns: [Cáceres, Plasencia, Navalmoral de la Mata]}
+- {code: "11", name: Cádiz, phone: "956", weight: 3, towns: [Cádiz, Jerez de la Frontera, Algeciras, San Fernando, El Puerto de Santa María]}
+- {code: "12", name: Castellón, phone: "964", weight: 2, towns: [Castellón de la Plana, Vila-real, Burriana, Vinaròs]}
+- {code: "13", name: Ciudad Real, phone: "926", weight: 1, towns: [Ciudad Real, Puertollano, Tomelloso, Valdepeñas]}
+- {code: "14", name: Córdoba, phone: "957", weight: 2, towns: [Córdoba, Lucena, Puente Genil, Montilla]}
+- {code: "15", name: A Coruña, phone: "981", weight: 3, towns: [A Coruña, Santiago de Compostela, Ferrol, Arteixo, Oleiros]}
+- {code: "16", name: Cuenca, phone: "969", weight: 1, towns: [Cuenca, Tarancón, San Clemente]}
+- {code: "17", name: Girona, phone: "972", weight: 2, towns: [Girona, Figueres, Blanes, Olot, Lloret de Mar]}
+- {code: "18", name: Granada, phone: "958", weight: 2, towns: [Granada, Motril, Armilla, Baza, Loja]}
+- {code: "19", name: Guadalajara, phone: "949", weight: 1, towns: [Guadalajara, Azuqueca de Henares, Sigüenza]}
+- {code: "20", name: Gipuzkoa, phone: "943", weight: 2, towns: [Donostia-San Sebastián, Irun, Eibar, Errenteria, Zarautz]}
+- {code: "21", name: Huelva, phone: "959", weight: 1, towns: [Huelva, Lepe, Almonte, Moguer]}
+- {code: "22", name: Huesca, phone: "974", weight: 1, towns: [Huesca, Monzón, Barbastro, Jaca]}
+- {code: "23", name: Jaén, phone: "953", weight: 1, towns: [Jaén, Linares, Andújar, Úbeda]}
+- {code: "24", name: León, phone: "987", weight: 1, towns: [León, Ponferrada, San Andrés del Rabanedo, Astorga]}
+- {code: "25", name: Lleida, phone: "973", weight: 1, towns: [Lleida, Balaguer, Tàrrega, Mollerussa]}
+- {code: "26", name: La Rioja, phone: "941", weight: 1, towns: [Logroño, Calahorra, Arnedo, Haro]}
+- {code: "27", name: Lugo, phone: "982", weight: 1, towns: [Lugo, Monforte de Lemos, Viveiro]}
+- {code: "28", name: Madrid, phone: "91", weight: 14, towns: [Madrid, Alcalá de Henares, Móstoles, Getafe, Leganés, Alcobendas, Torrejón de Ardoz, Las Rozas de Madrid]}
+- {code: "29", name: Málaga, phone: "952", weight: 4, towns: [Málaga, Marbella, Vélez-Málaga, Fuengirola, Antequera, Estepona]}
+- {code: "30", name: Murcia, phone: "968", weight: 3, towns: [Murcia, Cartagena, Lorca, Molina de Segura, Alcantarilla]}
+- {code: "31", name: Navarra, phone: "948", weight: 2, towns: [Pamplona, Tudela, Barañáin, Estella-Lizarra]}
+- {code: "32", name: Ourense, phone: "988", weight: 1, towns: [Ourense, Verín, O Barco de Valdeorras]}
+- {code: "33", name: Asturias, phone: "985", weight: 2, towns: [Oviedo, Gijón, Avilés, Siero, Mieres]}
+- {code: "34", name: Palencia, phone: "979", weight: 1, towns: [Palencia, Aguilar de Campoo, Guardo]}
+- {code: "35", name: Las Palmas, phone: "928", weight: 2, towns: [Las Palmas de Gran Canaria, Telde, Arrecife, Santa Lucía de Tirajana]}
+- {code: "36", name: Pontevedra, phone: "986", weight: 2, towns: [Pontevedra, Vigo, Vilagarcía de Arousa, Redondela]}
+- {code: "37", name: Salamanca, phone: "923", weight: 1, towns: [Salamanca, Béjar, Ciudad Rodrigo]}
+- {code: "38", name: Santa Cruz de Tenerife, phone: "922", weight: 2, towns: [Santa Cruz de Tenerife, San Cristóbal de La Laguna, Arona, Adeje]}
+- {code: "39", name: Cantabria, phone: "942", weight: 1, towns: [Santander, Torrelavega, Castro-Urdiales, Laredo]}
+- {code: "40", name: Segovia, phone: "921", weight: 1, towns: [Segovia, Cuéllar, El Espinar]}
+- {code: "41", name: Sevilla, phone: "954", weight: 5, towns: [Sevilla, Dos Hermanas, Alcalá de Guadaíra, Utrera, Écija, Mairena del Aljarafe]}
+- {code: "42", name: Soria, phone: "975", weight: 1, towns: [Soria, Almazán, El Burgo de Osma]}
+- {code: "43", name: Tarragona, phone: "977", weight: 2, towns: [Tarragona, Reus, Tortosa, Cambrils, El Vendrell]}
+- {code: "44", name: Teruel, phone: "978", weight: 1, towns: [Teruel, Alcañiz, Andorra]}
+- {code: "45", name: Toledo, phone: "925", weight: 2, towns: [Toledo, Talavera de la Reina, Illescas, Seseña]}
+- {code: "46", name: Valencia, phone: "96", weight: 6, towns: [Valencia, Torrent, Gandia, Paterna, Sagunto, Alzira, Burjassot]}
+- {code: "47", name: Valladolid, phone: "983", weight: 2, towns: [Valladolid, Medina del Campo, Laguna de Duero, Arroyo de la Encomienda]}
+- {code: "48", name: Bizkaia, phone: "94", weight: 3, towns: [Bilbao, Barakaldo, Getxo, Portugalete, Basauri, Durango]}
+- {code: "49", name: Zamora, phone: "980", weight: 1, towns: [Zamora, Benavente, Toro]}
+- {code: "50", name: Zaragoza, phone: "976", weight: 3, towns: [Zaragoza, Calatayud, Utebo, Ejea de los Caballeros]}
+- {code: "51", name: Ceuta, phone: "956", weight: 0.3, towns: [Ceuta]}
+- {code: "52", name: Melilla, phone: "952", weight: 0.3, towns: [Melilla]}

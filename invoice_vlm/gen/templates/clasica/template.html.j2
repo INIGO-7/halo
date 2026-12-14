@@ -1,0 +1,41 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm;
+  {% if p.header == "right" %}flex-direction: row-reverse;{% endif %}
+  {% if p.header == "center" %}flex-direction: column; align-items: center; text-align: center;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.25em; color: {{ p.accent }}; }
+.doc-title { font-size: 2em; font-weight: bold; color: {{ p.accent }}; letter-spacing: 1px; }
+.meta td { padding: 1px 6px; }
+.boxes { display: flex; gap: 8mm; margin: 7mm 0 5mm; }
+.box { flex: 1; border: 1px solid #999; padding: 3mm; }
+.box .party-name { font-size: 1.05em; color: #111; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.lines th { background: {{ p.accent }}; color: #fff; font-weight: bold; }
+{% if p.borders %}.lines td, .lines th { border: 1px solid #888; }{% else %}.lines tbody tr { border-bottom: 1px solid #ddd; }{% endif %}
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: 6mm; }
+.taxes { width: 55%; } .taxes th { border-bottom: 1.5px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.totals { width: 40%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.3em; border-top: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.legends { margin-top: 6mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ title_upper if p.title_style == "upper" else title }}</div>
+    <table class="meta">{{ b.meta_rows(d) }}</table>
+  </div>
+</div>
+<div class="boxes">
+  {{ b.party(w.customer, customer, w, "box") }}
+</div>
+{{ b.lines_table(d) }}
+<div class="bottom">
+  <div style="width:55%">{{ b.tax_table(d) }}</div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

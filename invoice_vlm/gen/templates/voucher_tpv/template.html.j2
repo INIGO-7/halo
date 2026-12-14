@@ -1,0 +1,47 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+{% set sep = p.separator * 64 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3mm 7mm; font-size: {{ p.font_size * (0.82 if p.width_mm == 58 else 1.0) }}pt; line-height: 1.3; }
+.sep { overflow: hidden; white-space: nowrap; color: #333; height: 1.3em; }
+.hdr { text-align: {{ p.align_header }}; }
+.name { font-weight: bold; }
+.op { text-align: center; font-weight: bold; font-size: 1.25em; margin: 1mm 0; }
+.amount { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.3em; margin: 1.5mm 0; }
+.sig { margin-top: 6mm; border-bottom: 1px dotted #333; height: 10mm; }
+</style></head><body>
+<div class="hdr">
+  {% if p.entity_on_top %}<div class="strong">{{ n.entity | upper }}</div>{% endif %}
+  {{ b.masthead(supplier) }}
+  <div class="name">{{ supplier.name }}</div>
+  {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+</div>
+<div class="sep">{{ sep }}</div>
+<div class="kv"><span>{{ w.merchant }}</span><span>{{ n.merchant_id }}</span></div>
+<div class="kv"><span>{{ w.terminal }}</span><span>{{ n.terminal }}</span></div>
+<div class="kv"><span>{{ w.date }} {{ f.date(n.date) }}</span><span>{{ w.time }} {{ n.time }}</span></div>
+<div class="sep">{{ sep }}</div>
+<div class="op">{{ n.operation }}</div>
+<div>{{ n.card_type }}{% if not p.entity_on_top %} · {{ n.entity }}{% endif %}</div>
+<div class="nw">{{ w.card }}: {{ n.card_mask }}</div>
+{% if n.expiry_masked %}<div>{{ w.expiry }}: **/**</div>{% endif %}
+<div>{{ w.contactless if n.entry == "contactless" else w.chip }}</div>
+<div class="kv"><span>AID</span><span>{{ n.aid }}</span></div>
+<div class="kv"><span>ARC</span><span>{{ n.arc }}</span></div>
+<div class="kv"><span>{{ w.authorization }}</span><span>{{ n.authorization }}</span></div>
+<div class="kv"><span>{{ w.reference }}</span><span>{{ n.reference }}</span></div>
+<div class="kv"><span>{{ w.session }}</span><span>{{ n.session }}</span></div>
+<div class="sep">{{ sep }}</div>
+<div class="amount"><span>{{ w.amount }}</span><span class="nw">{{ f.money(n.amount) }}{% if not currency_in_numbers %} EUR{% endif %}</span></div>
+<div class="sep">{{ sep }}</div>
+{% if n.copy == "comercio" and not n.pin_verified %}
+<div>{{ w.signature_line }}</div><div class="sig"></div>
+{% else %}
+<div class="c">{{ w.pin if n.pin_verified else w.no_signature }}</div>
+{% endif %}
+<div class="c strong" style="margin-top:2mm">{{ w.copy_client if n.copy == "cliente" else w.copy_merchant }}</div>
+<div class="c">{{ w.keep }}</div>
+</body></html>

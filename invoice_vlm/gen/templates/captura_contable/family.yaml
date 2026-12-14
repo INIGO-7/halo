@@ -1,0 +1,28 @@
+kind: invoice
+split: train
+weight: 0.5
+params:
+  font: ["Noto Sans", "DejaVu Sans", "Liberation Sans", "Lato"]
+  font_size: [8, 8.5, 9]
+  accent: ["#2b579a", "#217346", "#5c2d91", "#3c3c3c", "#0f6cbd"]
+  screen: [true]
+  screen_width_px: [1600, 1920, 1920, 2560]
+  screen_width_mm: [290]  # the page width the template sets
+  sidebar: [true, false]
+  issuer_tax_id_place: [header]  # no legal footer on a screen
+  issuer_logo_only: [false]
+  show_logo: [false]
+words:
+  app: [Gestión Contable, Contabilidad Pro, ERP Finanzas, Conta Plus Gestión, Libro de Facturas]
+  module: [Facturas recibidas, Registro de facturas recibidas, Compras · Facturas de proveedor, Facturas de proveedores]
+  menu: [[Inicio, Ventas, Compras, Tesorería, Impuestos, Informes], [Archivo, Edición, Ver, Asientos, Facturas, Ayuda], [Panel, Clientes, Proveedores, Facturas, Bancos, Modelos]]
+  supplier: [Proveedor, Emisor, Tercero (proveedor)]
+  customer: [Empresa, Sociedad receptora, Destinatario]
+  doc_kind: [Tipo de documento, Tipo, Clase de factura]
+  number: [Nº factura, Número, Nº documento]
+  date: [Fecha factura, Fecha expedición, F. factura]
+  account: [Cuenta contable, Cuenta gasto, Subcuenta]
+  status: [Contabilizada, Pendiente de pago, Registrada, Validada]
+  save: [Guardar, Aceptar, Grabar]
+  cancel: [Cancelar, Cerrar, Salir]
+amount_only_lines: true

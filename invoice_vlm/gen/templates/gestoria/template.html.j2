@@ -1,0 +1,49 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set k = {"normal": 0.92, "compact": 0.88, "tight": 0.86}[density] %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { line-height: 1.2; padding: 9mm 10mm; font-size: {{ p.font_size * k }}pt; background: #fff; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #555; padding: {{ {"normal": "2px 4px", "compact": "1px 3px", "tight": "1px 3px"}[density] }}; }
+th { background: #e2e2e2; font-weight: bold; text-align: left; }
+th.num { text-align: right; }
+.hd { width: 100%; margin-bottom: 3mm; }
+.hd td { vertical-align: top; }
+.hd .t { background: {{ p.accent }}; color: #fff; font-weight: bold; font-size: 1.4em; text-transform: uppercase; letter-spacing: 1px; }
+.lab { background: #efefef; color: #333; font-size: .85em; white-space: nowrap; width: 1%; }
+.party-name { font-weight: bold; }
+.party-title { font-weight: bold; text-transform: uppercase; background: #e2e2e2; margin: -2px -4px 2px; padding: 1px 4px; }
+.lines { margin-top: 3mm; }
+.lines td { height: 1em; }
+.lines tbody tr:nth-child(5n) td { border-bottom: 1.5px solid #222; }
+.low { display: flex; gap: 3mm; margin-top: 3mm; align-items: flex-start; }
+.low > div { flex: 1; }
+.totals td:first-child { background: #efefef; }
+.grand td { font-weight: bold; font-size: 1.25em; background: #d6d6d6 !important; }
+.legends { margin-top: 3mm; border: 1px solid #555; padding: 2px 4px; }
+{% if density != 'normal' %}{% endif %}
+</style></head><body>
+<table class="hd">
+  <tr><td class="t" colspan="4">{{ title_upper }}</td></tr>
+  <tr>
+    <td class="lab">{{ w.number }}</td><td class="strong nw">{{ number }}</td>
+    <td class="lab">{{ w.date }}</td><td class="nw">{{ date }}</td>
+  </tr>
+  <tr>
+    <td class="lab">{{ w.payment }}</td><td>{{ payment }}</td>
+    <td class="lab">{{ w.due }}</td><td class="nw">{{ due_date if due_date else "-" }}</td>
+  </tr>
+  <tr>
+    <td colspan="2">{{ b.party(w.supplier, supplier, w, "party") }}</td>
+    <td colspan="2">{{ b.party(w.customer, customer, w, "party") }}</td>
+  </tr>
+</table>
+{{ b.lines_table(d, numbered=true) }}
+<div class="low">
+  <div>{{ b.tax_table(d) }}</div>
+  <div><table class="totals" style="width:100%">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

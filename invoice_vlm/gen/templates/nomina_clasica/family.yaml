@@ -1,0 +1,27 @@
+kind: no_factura
+split: train
+weight: 0.4  # a payslip template the realism probe finds far from real mail
+nonfiscal_types: [nomina]
+params:
+  title_box: [true, false]
+  show_employer_costs: {true: 60, false: 40}
+words:
+  title: ["RECIBO INDIVIDUAL JUSTIFICATIVO DEL PAGO DE SALARIOS", "NÓMINA", "RECIBO DE SALARIOS", "HOJA DE SALARIO"]
+  company: [EMPRESA, Empresa, DATOS DE LA EMPRESA]
+  worker: [TRABAJADOR/A, Trabajador, DATOS DEL TRABAJADOR, EMPLEADO/A]
+  ccc: [C.C.C., Código cuenta cotización, CCC, Cód. C. Cotización]
+  ss: [Nº afiliación S.S., Nº Seg. Social, NAF, Nº afiliación]
+  category: [Categoría, Categoría profesional, Puesto]
+  group: [Grupo de cotización, Grupo cot., Grupo]
+  seniority: [Antigüedad, Fecha antigüedad, F. alta]
+  period: [Periodo de liquidación, Periodo, Liquidación]
+  earnings: [I. DEVENGOS, DEVENGOS, Percepciones]
+  deductions: [II. DEDUCCIONES, DEDUCCIONES, Deducciones]
+  totals: [TOTALES, Totales, SUMAS, Total devengado / Total a deducir]
+  net: [LÍQUIDO TOTAL A PERCIBIR (A-B), Líquido a percibir, LÍQUIDO A PERCIBIR, Neto a percibir]
+  company_sign: [Firma y sello de la empresa, Sello de la empresa, La empresa]
+  received: [Recibí, RECIBÍ, Recibí el importe de esta nómina, Firma del trabajador]
+  bases_title:
+    - "DETERMINACIÓN DE LAS BASES DE COTIZACIÓN A LA SEGURIDAD SOCIAL Y CONCEPTOS DE RECAUDACIÓN CONJUNTA Y DE LA BASE SUJETA A RETENCIÓN DEL IRPF"
+    - "Bases de cotización y aportación de la empresa"
+    - "Bases y cotizaciones empresariales"

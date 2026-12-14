@@ -1,0 +1,45 @@
+# Final 9B candidate: v4+v5 mix (new render, prompt_v4) at 3.2 MP on 2 H200 (4 per GPU x 2 GPUs x 4 accumulation = 32 per step).
+# LoRA also on the GatedDeltaNet projections, which hold 24 of the 32 decoder layers; vision tower frozen by the targets.
+# Two GPUs because the Modal plan caps a workspace at 10 concurrent GPUs and the 35B final takes 8.
+
+model_name_or_path: Qwen/Qwen3.5-9B
+attn_implementation: flash_attention_2
+
+dataset:
+- /mnt/halo/data/v5/train_all_legible.parquet
+conversation_field: messages
+images_field: images
+max_pixels: 3211264          # ~3,136 vision tokens: real documents are 2-3 MP and 1 MP loses 1-2 character readings
+max_length: 10240            # 3.1k image tokens plus up to ~4k JSON tokens
+
+assistant_message_template: "<|im_start|>assistant\n"
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 30              # ~3% of ~1,000 steps (transformers 5 has no warmup_ratio)
+seed: 0
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, in_proj_qkv, in_proj_z, in_proj_a, in_proj_b, out_proj, gate_proj, up_proj, down_proj]
+
+output_dir: /mnt/halo/checkpoints/sft-final-9b-001
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 100
+save_total_limit: 12           # adapters are small; the checkpoint is picked on the dev real test
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+dataloader_num_workers: 4
+remove_unused_columns: false
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

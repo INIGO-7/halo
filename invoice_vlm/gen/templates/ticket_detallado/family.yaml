@@ -1,0 +1,6 @@
+kind: ticket
+split: heldout
+desc_max_chars_by_width: {58: 30, 80: 44}
+params:
+  separator: ["-", "- ", "~"]
+  align_header: [center, left]

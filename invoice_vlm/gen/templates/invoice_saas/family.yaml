@@ -1,0 +1,15 @@
+kind: invoice_en
+split: train
+weight: 0.4  # an office template, rarer in real mail than an ERP's output
+params:
+  font: ["Lato", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Nimbus Sans"]
+  accent: ["#635bff", "#0f766e", "#1f4e79", "#222222", "#6a3d9a", "#b35900"]
+  headline: [true, true, false]
+  meta_side: [left, right]
+  per_rate_totals: [true, false]
+  show_tax_summary: [false, false, true]
+words:
+  title: [Invoice, INVOICE, Receipt and invoice, Tax Invoice]
+  total: [Total, Amount due, Total due]
+  headline_due: [due, due by, payable by]
+  pay_online: ["Pay online at the customer portal", "Pay with card or bank transfer from your billing dashboard", "Manage billing in your account settings"]

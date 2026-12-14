@@ -1,0 +1,34 @@
+kind: no_factura
+split: train
+nonfiscal_types: [albaran, presupuesto]
+params:
+  font: {"DejaVu Sans Mono": 3, "Liberation Mono": 3, "Nimbus Mono PS": 2, "Noto Mono": 2, "Liberation Sans Narrow": 2}
+  font_size: [8.5, 9, 9.5, 10]
+  width_mm: [58, 80, 80]
+  accent: ["#000000"]
+  show_logo: {true: 25, false: 75}
+  align_header: [center, left]
+  separator: ["-", "=", "*", " "]
+  show_tax_id: [true, true, false]
+words:
+  albaran_title: [NOTA DE ENTREGA, ALBARÁN, ALBARÁN DE ENTREGA, ENTREGA A DOMICILIO, VALE DE ENTREGA]
+  presupuesto_title: [PRESUPUESTO, PRESUPUESTO SIN COMPROMISO, OFERTA, "*** PRESUPUESTO ***"]
+  number: [Nº, Número, Doc., Nº doc.]
+  date: [FECHA, Fecha, F.]
+  time: [HORA, Hora, H.]
+  customer: [CLIENTE, Cliente, Entregar a, Destinatario]
+  qty: [CANT, Cant., Uds]
+  item: [ARTÍCULO, Artículo, Descripción, DESCRIPCIÓN]
+  total: [TOTAL, Total presupuesto, IMPORTE TOTAL]
+  base: [Base imponible, BASE, Subtotal, Importe neto]
+  vat: [IVA, Cuota IVA, I.V.A.]
+  valid: [Válido hasta, Validez, Oferta válida hasta]
+  packages: [Bultos, Nº bultos]
+  received: [Recibí conforme, Firma cliente, Conforme]
+  not_invoice:
+    - "NO VÁLIDO COMO FACTURA"
+    - "ESTE DOCUMENTO NO ES UNA FACTURA"
+    - "Documento sin valor fiscal"
+    - "Solicite su factura en caja"
+    - "No válido como justificante de compra"
+  thanks: ["Gracias por su visita", "Gracias por su confianza", "Atendido por: caja 2", "Le atendió: mostrador"]

@@ -1,0 +1,6 @@
+kind: invoice
+split: heldout
+params:
+  font: ["Liberation Sans", "Noto Sans", "Lato", "DejaVu Sans", "Liberation Serif"]
+  accent: ["#1f4e79", "#7a1f1f", "#2e6b3a", "#4b4b4b", "#00737a"]
+amount_only_lines: true

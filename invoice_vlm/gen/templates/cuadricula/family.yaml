@@ -1,0 +1,9 @@
+kind: invoice
+split: heldout
+params:
+  font: ["Liberation Sans", "DejaVu Sans", "Nimbus Sans", "Noto Sans", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+  font_size: [8, 8.5, 9, 9.5]
+  accent: ["#222222", "#1f4e79", "#7a1f1f", "#2e6b3a"]
+  grid: ["#333333", "#555555", "#1f4e79"]
+  cell_fill: ["#f4f4f4", "#ffffff", "#eef3f8"]
+amount_only_lines: true

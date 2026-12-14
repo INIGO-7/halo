@@ -1,0 +1,36 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page="A4") }}
+body { padding: 14mm 16mm; }
+.sheet { {% if p.frame == "solid" %}border: 1px solid {{ p.accent }};{% elif p.frame == "double" %}border: 3px double {{ p.accent }};{% endif %} padding: 6mm 7mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6mm; }
+h1 { font-size: 1.5em; color: {{ p.accent }}; margin: 0 0 1mm; }
+.body { font-size: 1.1em; line-height: 1.6; margin: 4mm 0; }
+.amount { font-size: 1.6em; font-weight: bold; text-align: right; margin: 4mm 0; }
+.kv2 { display: grid; grid-template-columns: 45mm 1fr; row-gap: 1mm; }
+.kv2 span:nth-child(odd) { color: #666; }
+.sig { margin-top: 14mm; width: 60mm; border-top: 1px solid #555; padding-top: 1mm; text-align: center; color: #555; }
+.note { margin-top: 6mm; font-size: .9em; color: #555; }
+</style></head><body><div class="sheet">
+<div class="head">
+  <div>{{ b.party(None, supplier, w, "party") }}</div>
+  <div style="text-align:right"><h1>{{ w.title }}</h1><div>{{ w.number }} <b class="nw">{{ n.number }}</b></div></div>
+</div>
+<div class="body">
+  {{ w.received }} <b>{{ n.payer.name }}</b>{% if n.payer.tax_id %} (NIF {{ n.payer.tax_id }}){% endif %} {{ w.amount_words }}
+  <b class="nw">{{ f.money(n.amount) }}</b> {{ w.partial_words if n.partial else w.full_words }}
+  nº <b class="nw">{{ n.invoice_number }}</b> {{ w.of_date }} {{ f.date(n.invoice_date) }}.
+</div>
+<div class="kv2">
+  {% if n.partial %}<span>{{ w.invoice_total }}</span><span class="nw">{{ f.money(n.invoice_total) }}</span>{% endif %}
+  <span>{{ w.method }}</span><span>{{ n.method }}</span>
+  <span>{{ w.reference }}</span><span>{{ n.reference }}</span>
+  <span>{{ w.place_date }}</span><span>{{ f.date(n.date) }}</span>
+</div>
+<div class="amount">{{ f.money(n.amount) }}{% if not currency_in_numbers %} EUR{% endif %}</div>
+{% if p.show_signature %}<div class="sig">{{ w.signature }}</div>{% endif %}
+{% if p.show_note %}<div class="note">{{ w.note }}</div>{% endif %}
+</div></body></html>

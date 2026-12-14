@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeedyOCR: Spanish invoices to JSON</title>
+<meta name="description" content="SpeedyOCR: Qwen3.5-35B-A3B fine-tuned with Halo to read Spanish invoices and receipts into ledger-ready JSON.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/mark.svg">
+</head>
+<body id="top">
+<a class="skip" href="#stage">Skip to the demo</a>
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="SpeedyOCR home">
+    <img src="assets/mark.svg" alt="">SpeedyOCR
+  </a>
+  <nav aria-label="Sections">
+    <a href="#pipeline">Method</a>
+    <a href="#results">Results</a>
+    <a href="#data">Dataset</a>
+    <a href="#try">Resources</a>
+  </nav>
+  <a href="writeup.html" class="nav-cta">Writeup <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+
+<main>
+<section id="stage" class="stage" aria-labelledby="stage-title" data-state="pick">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 id="stage-title">Spanish invoices, <em>decoded</em><span>.</span></h1>
+    <p id="prompt">Choose a sample to extract its JSON or <button id="own-open">upload your own
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V2m-4 4 4-4 4 4M2 10v4h12v-4"/></svg></button></p>
+    <p id="explain" hidden></p>
+  </div>
+  <div class="scene">
+    <div id="arm" aria-hidden="true">
+      <div id="hand"><div class="reach"><i></i><canvas id="sparks"></canvas></div><div class="grip"><i></i></div></div>
+    </div>
+    <div id="picker">
+      <div id="deck" role="group" aria-label="Sample invoices. Use arrow keys to browse and Enter to choose."></div>
+      <div class="caption">
+        <button id="prev" class="round" aria-label="Previous invoice"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="choose"><strong></strong><small></small></button>
+        <button id="next" class="round" aria-label="Next invoice"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="machine" hidden>
+      <div class="chassis">
+        <img src="assets/scanner.png" alt="">
+        <div id="slot" aria-hidden="true"></div>
+        <div class="display">
+          <div><strong>SpeedyOCR</strong><span id="lcd">Fine-tuned Qwen3.5-35B-A3B</span></div>
+          <button id="process" aria-label="Process invoice"><span>Process</span>
+            <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <button id="back">Choose another invoice</button>
+    </div>
+    <div id="output" hidden>
+      <button id="document" aria-label="View full document">
+        <img id="original" alt="">
+        <span id="lens" aria-hidden="true"></span>
+      </button>
+      <div class="monitor">
+        <div class="monitor-head"><span>SpeedyOCR</span><button id="rewind" aria-label="Rewind and choose another invoice">
+          <svg viewBox="0 0 28 20"><path d="M13 2v16L1 10zm13 0v16L14 10z"/></svg>Rewind <b>x10</b></button></div>
+        <div id="screen" role="region" aria-label="Parsed invoice" tabindex="0">
+          <div id="screen-result"></div>
+        </div>
+      </div>
+    </div>
+    <div id="flight" aria-hidden="true"><img alt=""></div>
+  </div>
+  <ol class="steps" aria-label="Demo progress">
+    <li><button aria-current="step" disabled><span>1</span>Choose invoice</button></li>
+    <li><button><span>2</span>Process</button></li>
+    <li><button disabled><span>3</span>Inspect</button></li>
+  </ol>
+  <div class="tape" aria-hidden="true"><b>REWIND ◀◀ &nbsp;x10</b></div>
+  <p class="sr-only" id="stage-status" role="status"></p>
+</section>
+
+<section id="pipeline" class="section" aria-labelledby="pipeline-title">
+  <h2 id="pipeline-title">Training on <em>synthetic invoices</em></h2>
+  <p class="section-lede">We used aggregate statistics from real invoices to design the generator. We kept the final test set sealed until the last run.</p>
+  <button id="rotation" aria-controls="pipe-detail">Pause</button>
+  <div class="pipe" role="tablist" aria-label="Pipeline steps" id="pipe"></div>
+  <div class="pipe-detail" id="pipe-detail" role="tabpanel" tabindex="0"></div>
+</section>
+
+<section id="results" class="section" aria-labelledby="results-title">
+  <h2 id="results-title">Results on <em>real invoices</em></h2>
+  <p class="section-lede">doc_exact counts a document only if the supplier tax ID, number, date, currency, total and the
+    full VAT breakdown are all right: the fields a ledger entry cannot be posted without.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" role="tablist" aria-label="Result sets" id="result-tabs">
+    <button role="tab" aria-selected="true" aria-controls="res-real" id="tab-real">Real, held out</button>
+    <button role="tab" aria-selected="false" aria-controls="res-official" id="tab-official" tabindex="-1">Official eval</button>
+    <button role="tab" aria-selected="false" aria-controls="res-dev" id="tab-dev" tabindex="-1">Against other systems</button>
+  </div>
+  <div class="res-panel" id="res-real" role="tabpanel" aria-labelledby="tab-real"></div>
+  <div class="res-panel" id="res-official" role="tabpanel" aria-labelledby="tab-official" hidden></div>
+  <div class="res-panel" id="res-dev" role="tabpanel" aria-labelledby="tab-dev" hidden></div>
+  <h3 class="strip-title">Cost and speed</h3>
+  <ul class="strip">
+    <li><b>~10k</b><span>documents an hour on one H200</span><small>9,760–10,320 docs/h, official eval, 32 concurrent</small></li>
+    <li><b>0.51 USD</b><span>per 1,000 documents</span><small>base model: 0.66 USD, it writes longer answers</small></li>
+    <li><b>−41 %</b><span>output tokens</span><small>299 against 507 on average, realtest2</small></li>
+    <li><b>4.9 s</b><span>median latency</span><small>base: 6.6 s, realtest2, 16 concurrent</small></li>
+  </ul>
+</section>
+
+<section id="data" class="section" aria-labelledby="data-title">
+  <h2 id="data-title">One dataset, <em>three formats</em></h2>
+  <p class="section-lede">We rendered 32,000 training documents across 44 layout families as digital pages, scans and phone photos. These examples come from the held-out evaluation set.</p>
+  <div class="degrade" id="degrade"></div>
+  <div class="chips" role="group" aria-label="Filter by channel" id="chips">
+    <button aria-pressed="true" data-channel="all">All</button>
+    <button aria-pressed="false" data-channel="digital">Digital</button>
+    <button aria-pressed="false" data-channel="scan">Scan</button>
+    <button aria-pressed="false" data-channel="photo">Photo</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="try" class="section links-section" aria-labelledby="links-title">
+  <h2 id="links-title">Models, data <em>and code</em></h2>
+  <div class="links">
+    <a class="link-card feature" href="writeup.html"><span class="lk">Writeup</span><b>The full story</b><small>Method, data, every result table, what did not help</small></a>
+    <a class="link-card" href="https://huggingface.co/INIGOGGLLTN-00/qwen3.5-35b-a3b-invoices-es"><span class="lk">Model</span><b>qwen3.5-35b-a3b-invoices-es</b><small>Merged step-1000 checkpoint</small></a>
+    <a class="link-card" href="https://huggingface.co/INIGOGGLLTN-00/qwen3.5-9b-invoices-es-lora"><span class="lk">Light model</span><b>qwen3.5-9b-invoices-es-lora</b><small>Step-500 LoRA adapter</small></a>
+    <a class="link-card" href="https://huggingface.co/datasets/INIGOGGLLTN-00/invoices-es-synthetic"><span class="lk">Dataset</span><b>invoices-es-synthetic</b><small>Training and validation data</small></a>
+    <a class="link-card" href="https://huggingface.co/datasets/INIGOGGLLTN-00/invoices-es-synthetic-eval"><span class="lk">Dataset</span><b>invoices-es-synthetic-eval</b><small>The official eval set</small></a>
+    <a class="link-card wide" href="https://github.com/INIGO-7/halo/tree/work"><span class="lk">Code</span><b>github.com/INIGO-7/halo</b><small>Branch work: generator, training, eval</small></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Built with <a href="https://github.com/INIGO-7/halo/tree/work">Halo</a> for the White Circle Halo Competition. Team lead: @INIGO-7.</p>
+  <p>All documents on this page are synthetic.</p>
+</footer>
+
+<dialog class="modal" id="own-dialog" aria-labelledby="own-title">
+  <form method="dialog">
+    <h2 id="own-title">Upload your invoice</h2>
+    <p>Your image goes to the real model: our fine-tuned Qwen3.5-35B-A3B on one H200 on Modal.</p>
+    <ul>
+      <li><b>Cold start.</b> The GPU scales to zero when idle. The first request after a quiet period waits about
+        3 to 4 minutes for it to boot; later ones take 5 to 20 seconds.</li>
+      <li><b>Limited.</b> The demo accepts 15 requests a day, shared by everyone.</li>
+      <li><b>Privacy.</b> The image is downscaled in your browser, sent for this one request and not stored or
+        logged. Do not upload documents with personal data you may not share.</li>
+    </ul>
+    <div class="modal-actions">
+      <button value="cancel" class="btn ghost">Cancel</button>
+      <label class="btn primary" tabindex="0">Choose an image<input type="file" id="own-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal lightbox" id="lightbox" aria-label="Document preview">
+  <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
+  <div class="lb-body" id="lb-body"></div>
+</dialog>
+
+<script id="results-data" type="application/json">{{RESULTS_JSON}}</script>
+<script>window.DEMO_URL = "{{DEMO_URL}}";</script>
+<script id="samples" type="application/json">{{SAMPLES}}</script>
+<script src="app.js"></script>
+<script src="particles.js"></script>
+</body>
+</html>

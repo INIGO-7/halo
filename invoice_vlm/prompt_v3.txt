@@ -1,0 +1,13 @@
+Extrae los datos de este documento y responde solo con un objeto JSON válido, sin texto adicional, con exactamente estas claves:
+schema_version ("2"), document_type (factura | factura_simplificada | rectificativa | no_factura), invoice_number, issue_date (YYYY-MM-DD),
+supplier {name, tax_id}, customer {name, tax_id}, currency (código ISO, p. ej. "EUR"),
+lines [{description, quantity, unit_price, discount_pct, vat_rate, amount}],
+tax_breakdown [{vat_rate, base, vat_amount, surcharge_rate, surcharge_amount}],
+withholding {rate, amount}, supplied_expenses, other_charges, total, regime_notes (exento | no_sujeto | inversion_sujeto_pasivo | intracomunitaria | null).
+Si no es una factura ni un ticket (nómina, albarán sin precios, comprobante de tarjeta, proforma, presupuesto, extracto, recibo), document_type es "no_factura" y todo lo demás va a null, con lines y tax_breakdown vacíos.
+supplier, customer y withholding son siempre objetos con sus dos claves: si el dato no aparece, pon null en la clave, nunca null en el objeto entero. Si falta el número, la fecha o el NIF del emisor, pon null; no lo inventes.
+issue_date es la fecha de emisión de la factura, no la de vencimiento, operación, pedido, albarán, pago ni impresión.
+Importes y porcentajes como texto decimal con punto y sin separador de miles (por ejemplo "1234.56"), en la divisa del documento. NIF/CIF sin espacios, guiones ni puntos.
+total = suma de bases + cuotas de IVA + recargos - retención + suplidos + other_charges (tasas, envases o propinas fuera de la base que no son suplidos). Es el total de la factura, no lo pagado ni lo pendiente.
+En lines, si una línea no trae cantidad pon quantity "1" y unit_price igual a amount; si no trae su tipo de IVA, pon el del documento. Nunca null dentro de lines ni de tax_breakdown salvo discount_pct, surcharge_rate y surcharge_amount.
+withholding.amount es la retención en positivo, lo que se resta del total. En una rectificativa van en negativo las cantidades, los importes de línea, las bases, las cuotas, la retención y el total; el precio unitario va en positivo.

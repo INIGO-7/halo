@@ -1,0 +1,68 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set N = 15 %}
+{% set sz = {"normal": 15, "compact": 13, "tight": 11}[density] %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 11mm 12mm 9mm; background: #fff; }
+.mono, .num, .mono-box { font-family: "{{ p.mono }}", monospace; }
+.top { display: flex; justify-content: space-between; align-items: center; background: {{ p.accent }}; color: #fff; padding: 3mm 4mm; }
+.top h1 { margin: 0; font-size: 1.5em; font-weight: bold; letter-spacing: .5px; }
+.top .tag { font-family: "{{ p.mono }}", monospace; font-size: .85em; border: 1px solid #fff; padding: 1px 6px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid #b5bcc4; border-top: 1px solid #b5bcc4; margin-bottom: 4mm; }
+.grid > div { border-right: 1px solid #b5bcc4; border-bottom: 1px solid #b5bcc4; padding: 1.5mm 2.5mm; }
+.grid .k { font-size: .72em; color: #6b7580; text-transform: uppercase; letter-spacing: .5px; }
+.grid .v { font-family: "{{ p.mono }}", monospace; font-weight: bold; }
+.parties { display: grid; grid-template-columns: 1fr 1fr 34mm; gap: 4mm; margin-bottom: 4mm; align-items: start; }
+.party-title { font-size: .72em; text-transform: uppercase; background: #e8ecf0; padding: 1px 4px; margin-bottom: 1.5mm; color: {{ p.accent }}; font-weight: bold; }
+.party-name { font-weight: bold; }
+.code { display: grid; grid-template-columns: repeat({{ N }}, 1fr); width: 30mm; height: 30mm; margin-left: auto; border: 2mm solid #fff; outline: 1px solid #222; }
+.code i { background: #fff; }
+.code i.on { background: #111; }
+.lines th { background: #e8ecf0; text-align: left; border-top: 1.5px solid {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; font-size: .85em; text-transform: uppercase; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #dde1e6; }
+.lines td.num { font-size: .95em; }
+.low { display: flex; gap: 6mm; margin-top: 4mm; }
+.low > div { flex: 1; }
+.taxes th { font-size: .8em; background: #e8ecf0; text-transform: uppercase; }
+.totals td { border-bottom: 1px solid #dde1e6; }
+.grand td { background: {{ p.accent }}; color: #fff; font-weight: bold; font-size: 1.25em; }
+.sig { margin-top: 4mm; font-family: "{{ p.mono }}", monospace; font-size: .72em; color: #6b7580; word-break: break-all; border: 1px dashed #b5bcc4; padding: 1.5mm 2.5mm; }
+.legends { margin-top: 3mm; }
+</style></head><body>
+<div class="top"><h1>{{ title_upper }}</h1><span class="tag">{{ w.number }} {{ number }}</span></div>
+<div class="grid" style="margin-top:0;border-top:0">
+  <div><div class="k">{{ w.number }}</div><div class="v nw">{{ number }}</div></div>
+  <div><div class="k">{{ w.date }}</div><div class="v nw">{{ date }}</div></div>
+  <div><div class="k">{{ w.due }}</div><div class="v nw">{{ due_date if due_date else "—" }}</div></div>
+  <div><div class="k">{{ w.payment }}</div><div class="v">{{ payment }}</div></div>
+  <div><div class="k">{{ w.ref_short }}</div><div class="v">{{ refs.codes.reference }}</div></div>
+  <div><div class="k">{{ w.units_short }}</div><div class="v">{{ "%03d" | format(n_lines) }}</div></div>
+  <div><div class="k">{{ w.verif_short }}</div><div class="v">{{ refs.codes.verification }}</div></div>
+  <div><div class="k">{{ w.doctype_short }}</div><div class="v">{{ document_type | upper | truncate(4, True, "") }}</div></div>
+</div>
+<div class="parties">
+  {{ b.party(w.supplier, supplier, w, "party") }}
+  {{ b.party(w.customer, customer, w, "party") }}
+  <div class="code">
+    {% for r in range(N) %}{% for c in range(N) %}
+      {% set tl = r < 5 and c < 5 %}{% set tr = r < 5 and c >= N - 5 %}{% set bl = r >= N - 5 and c < 5 %}
+      {% if tl or tr or bl %}
+        {% set rr = r if r < 5 else r - (N - 5) %}{% set cc = c if c < 5 else c - (N - 5) %}
+        <i class="{{ 'on' if (rr in (0, 4) or cc in (0, 4) or (rr in (2,) and cc == 2) or (rr == 2 and cc in (1,3)) or (cc == 2 and rr in (1,3))) else '' }}"></i>
+      {% else %}
+        <i class="{{ 'on' if refs.codes.qr_cells[r * N + c] else '' }}"></i>
+      {% endif %}
+    {% endfor %}{% endfor %}
+  </div>
+</div>
+{{ b.lines_table(d, numbered=true) }}
+<div class="low">
+  <div>{{ b.tax_table(d) }}</div>
+  <div><table class="totals">{{ b.totals_rows(d) }}</table></div>
+</div>
+<div class="sig">{{ refs.codes.signature }}</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

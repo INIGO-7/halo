@@ -1,0 +1,147 @@
+{# Building blocks of the English (foreign-currency) invoice families. Every value arrives formatted. #}
+
+{% macro money(d, v) -%}
+{% if d.p.currency_mark == "code" %}{{ d.currency }} {{ v }}{% elif d.currency_symbol | length > 1 %}{{ d.currency_symbol }} {{ v }}{% elif d.p.currency_mark == "both" %}{{ d.currency_symbol }}{{ v }} {{ d.currency }}{% else %}{{ d.currency_symbol }}{{ v }}{% endif %}
+{%- endmacro %}
+
+{% macro cell(d, v) -%}
+{% if d.p.currency_in_header %}{{ v }}{% else %}{{ money(d, v) }}{% endif %}
+{%- endmacro %}
+
+{% macro head_cur(d) -%}
+{% if d.p.currency_in_header %} ({{ d.currency }}){% endif %}
+{%- endmacro %}
+
+{% macro title(d) -%}
+{{ d.w.credit_title if d.document_type == "rectificativa" else d.w.title }}
+{%- endmacro %}
+
+{% macro tax_caption(d, pt) -%}
+{% if pt.tax_id[:3] == "CHE" %}{{ d.w.vat_id_ch }}{% elif pt.tax_id[:2] == "GB" %}{{ d.w.vat_id_uk }}{% elif pt.tax_id[:2] == "IE" %}{{ d.w.vat_id_ie }}{% elif pt.tax_id[:1] in "0123456789" %}{{ d.w.vat_id_us }}{% else %}{{ d.w.customer_vat }}{% endif %}
+{%- endmacro %}
+
+{% macro supplier_lines(d, show_name=true) -%}
+{% if show_name %}<div class="party-name">{{ d.supplier.name }}</div>{% endif %}
+{% for a in d.supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+{% if d.supplier.phone %}<div class="muted">{{ d.w.phone }} {{ d.supplier.phone }}</div>{% endif %}
+{% if d.supplier.email %}<div class="muted">{{ d.supplier.email }}</div>{% endif %}
+<div>{{ tax_caption(d, d.supplier) }}: <span class="nw">{{ d.supplier.tax_id }}</span></div>
+{%- endmacro %}
+
+{% macro customer_lines(d) -%}
+<div class="party-name">{{ d.customer.name }}</div>
+{% for a in d.customer.address_lines %}<div>{{ a }}</div>{% endfor %}
+{% if d.p.customer_country %}<div>{{ d.w.country_es }}</div>{% endif %}
+<div>{{ d.w.customer_vat }}: <span class="nw">{{ d.customer.tax_id }}</span></div>
+{% if d.customer.email %}<div class="muted">{{ d.customer.email }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro lines_table(d, cls="lines", numbered=false) -%}
+<table class="{{ cls }}">
+  <thead><tr>
+    {% if numbered %}<th class="num">#</th>{% endif %}
+    <th style="text-align:left">{{ d.w.description }}</th>
+    <th class="num">{{ d.w.qty }}</th>
+    <th class="num">{{ d.w.unit_price }}{{ head_cur(d) }}</th>
+    {% if d.has_discounts %}<th class="num">{{ d.w.discount }}</th>{% endif %}
+    {% if d.show_line_vat %}<th class="num">{{ d.w.vat }}</th>{% endif %}
+    <th class="num">{{ d.w.amount }}{{ head_cur(d) }}</th>
+  </tr></thead>
+  <tbody>
+  {% set ncols = (1 if numbered else 0) + (6 if d.has_discounts else 5) - (0 if d.show_line_vat else 1) %}
+  {% for ln in d.lines %}
+    <tr>
+      {% if numbered %}<td class="num muted">{{ loop.index }}</td>{% endif %}
+      <td>{{ ln.description }}</td>
+      <td class="num">{{ ln.qty }}</td>
+      <td class="num">{{ cell(d, ln.unit_price) }}</td>
+      {% if d.has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      {% if d.show_line_vat %}<td class="num">{{ ln.vat }}</td>{% endif %}
+      <td class="num">{{ cell(d, ln.amount) }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ d.w.carry }}</td><td class="num strong">{{ money(d, d.carry_forward) }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:12mm; border-top: 2px dashed #999;">{{ title(d) }} {{ d.number }} ({{ d.w.continued }}) · {{ d.w.page_fmt | replace("{n}", "2") | replace("{t}", "2") }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ d.w.carried }}</td><td class="num strong">{{ money(d, d.carry_forward) }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro tax_summary(d, cls="taxes") -%}
+{% if d.show_vat %}
+<table class="{{ cls }}">
+  <thead><tr>
+    <th style="text-align:left">{{ d.w.vat }}</th><th class="num">{{ d.w.base }}{{ head_cur(d) }}</th><th class="num">{{ d.w.vat_amount }}{{ head_cur(d) }}</th>
+    {% if d.has_surcharge %}<th class="num">{{ d.w.surcharge }}</th><th class="num">{{ d.w.surcharge_amount }}</th>{% endif %}
+  </tr></thead>
+  <tbody>
+  {% for r in d.tax_rows %}
+    <tr>
+      <td>{{ r.rate }}</td><td class="num">{{ cell(d, r.base) }}</td><td class="num">{{ cell(d, r.vat) }}</td>
+      {% if d.has_surcharge %}<td class="num">{{ r.s_rate }}</td><td class="num">{{ r.s_amount }}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{%- endmacro %}
+
+{# Totals rows; with ``per_rate`` each VAT rate gets its own "VAT 20% on 1,000.00" row, printing the tax summary. #}
+{% macro totals_rows(d, per_rate=false, total_cls="grand") -%}
+<tr><td>{{ d.w.subtotal }}</td><td class="num">{{ money(d, d.subtotal) }}</td></tr>
+{% if d.global_discount %}<tr><td>{{ d.w.global_discount }} ({{ d.global_discount.pct }})</td><td class="num">{{ money(d, d.global_discount.amount) }}</td></tr>{% endif %}
+{% if not d.show_vat %}
+{% elif per_rate %}
+{% for r in d.tax_rows %}<tr><td>{{ d.w.vat_rate_row }} {{ r.rate }} on {{ money(d, r.base) }}</td><td class="num">{{ money(d, r.vat) }}</td></tr>{% endfor %}
+{% else %}
+<tr><td>{{ d.w.vat_total }}</td><td class="num">{{ money(d, d.vat_total) }}</td></tr>
+{% endif %}
+{% if d.has_surcharge %}<tr><td>{{ d.w.surcharge }}</td><td class="num">{{ money(d, d.surcharge_total) }}</td></tr>{% endif %}
+{% if d.has_payable_split %}<tr class="strong"><td>{{ d.w.gross_total }}</td><td class="num">{{ money(d, d.gross_total) }}</td></tr>{% endif %}
+{% if d.withholding %}<tr><td>{{ d.w.withholding }} ({{ d.withholding.rate }})</td><td class="num">{{ money(d, d.withholding.amount) }}</td></tr>{% endif %}
+{% for s in d.supplied %}<tr><td>{{ s.description }}</td><td class="num">{{ money(d, s.amount) }}</td></tr>{% endfor %}
+{% if d.supplied | length > 1 %}<tr><td>{{ d.w.supplied_total }}</td><td class="num">{{ money(d, d.supplied_total) }}</td></tr>{% endif %}
+{% for o in d.other_charges %}<tr><td>{{ o.description }}</td><td class="num">{{ money(d, o.amount) }}</td></tr>{% endfor %}
+<tr class="{{ total_cls }}"><td>{{ d.w.total_payable if d.has_payable_split else d.w.total }}</td><td class="num">{{ money(d, d.total) }}</td></tr>
+{%- endmacro %}
+
+{% macro notes(d, cls="notes") -%}
+<div class="{{ cls }}">
+  {% for l in d.legends %}<div class="strong">{{ l }}</div>{% endfor %}
+  {% if d.p.show_alt_date %}<div class="muted">{{ d.w.supply_date }}: {{ d.date_alt }}</div>{% endif %}
+  <div class="muted">{{ d.w.currency_note | replace("{c}", d.currency) }}</div>
+</div>
+{%- endmacro %}
+
+{% macro bank(d, cls="bank") -%}
+{% set c = d.refs.codes %}
+<div class="{{ cls }}">
+  <div class="strong">{{ d.w.bank_title }}</div>
+  <div>{{ d.w.bank_name }}: {{ d.w.bank_names }}</div>
+  <div>{{ d.w.beneficiary }}: {{ d.supplier.name }}</div>
+  {% if d.currency == "GBP" %}
+  <div>{{ d.w.sort_code }}: {{ c.authorization[:2] }}-{{ c.authorization[2:4] }}-{{ c.authorization[4:] }} · {{ d.w.account_no }}: {{ c.operation }}</div>
+  <div>{{ d.w.iban }}: GB{{ c.reference[3:5] }} {{ d.w.bank_names[:4] | upper }} {{ c.authorization }} {{ c.operation }}</div>
+  {% elif d.currency == "CHF" %}
+  <div>{{ d.w.iban }}: CH{{ c.reference[3:5] }} {{ c.operation[:4] }} {{ c.operation[4:] }} {{ c.authorization[:4] }} {{ c.authorization[4:] }}{{ c.reference[5:7] }} {{ c.reference[7] }}</div>
+  {% else %}
+  <div>{{ d.w.routing }}: 0{{ c.operation }} · {{ d.w.account_no }}: {{ c.authorization }}{{ c.reference[3:9] }}</div>
+  {% endif %}
+  <div>{{ d.w.swift }}: {{ d.w.bank_names[:4] | upper }}{{ {"USD": "US33", "GBP": "GB2L", "CHF": "CHZZ"}.get(d.currency, "XXXX") }}</div>
+  <div class="muted">{{ d.w.pay_reference }}</div>
+</div>
+{%- endmacro %}
+
+{% macro footer(d) -%}
+{% if d.p.show_footer or d.p.show_page_mark %}
+<div class="page-end foot-{{ d.p.footer_style }}">
+  {% if d.p.show_footer %}
+  <div>{{ d.supplier.name }} · {{ (d.w.registry_uk if d.currency == "GBP" else d.w.registry) | replace("{r}", d.refs.codes.operation) }} · {{ tax_caption(d, d.supplier) }} {{ d.supplier.tax_id_alt }}</div>
+  <div>{{ d.w.thanks }}</div>
+  {% endif %}
+  {% if d.p.show_page_mark %}<div class="pager">{{ d.number }} · {{ d.w.page_fmt | replace("{n}", "2" if d.multipage else "1") | replace("{t}", "2" if d.multipage else "1") }}</div>{% endif %}
+</div>
+{% endif %}
+{%- endmacro %}

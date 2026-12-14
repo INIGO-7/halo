@@ -1,0 +1,365 @@
+# Parameter space every family of a kind starts from; a family.yaml overrides or adds keys.
+# Each sample draws one value per key: uniformly from a list, or by weight from a {value: weight} map.
+# `words` are the printed captions. Date-format and font-size weights follow the real-document survey
+# (competition/experiments/reports/real-docs-realism.md), with ambiguous numeric dates kept above it.
+invoice:
+  params:
+    date_format: {dmy_slash: 40, long_es: 9, dmy_slash_short: 13, dmy_dot: 7, dmy_dash: 7, dmy_dash_short: 12, dmy_mon_short: 6, d_mon_yyyy: 3, iso: 3}
+    number_style: [es_grouped, es_grouped_eur, es_grouped_eur, es_plain_eur, es_plain, en_eur_prefix]
+    tax_id_style: [plain, plain, dashed]
+    abono_title: {false: 88, true: 12}  # a corrective invoice titled only ABONO, minus signs after the number
+    percent_spaced: [false, true]
+    font: ["Liberation Sans", "DejaVu Sans", "Lato", "Nimbus Sans", "Noto Sans", "Liberation Serif", "Nimbus Roman", "C059", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+    font_size: {7: 1, 7.5: 1, 8: 2, 8.5: 3, 9: 4, 9.5: 4, 10: 3}
+    show_logo: {true: 55, false: 45}
+    accent: ["#1f4e79", "#7a1f1f", "#2e6b3a", "#4b4b4b", "#6a3d9a", "#b35900", "#00737a", "#222222"]
+    header: [left, right]
+    borders: [true, false]
+    show_footer: [true, false]
+    desc_upper: [false, false, false, true]
+    show_refs: [true, true, false]
+    show_alt_date: [true, false]
+    dates_inline: [true, false]
+    date_line: [true, false, false]
+    show_bank: {true: 35, false: 65}
+    show_print_date: {true: 15, false: 85}
+    show_payment_date: {true: 15, false: 85}
+    footer_iban: {true: 40, false: 60}
+    show_page_mark: {true: 30, false: 70}
+    show_privacy: {true: 60, false: 40}
+    show_conditions: {true: 25, false: 75}
+    footer_style: {rule: 4, plain: 3, center: 2, band: 1}
+    issuer_tax_id_place: {header: 68, footer: 20, registry: 7, bare: 5}  # real invoices often print the issuer NIF only in the legal footer
+    issuer_logo_only: {false: 85, true: 15}  # with a logo, the header prints no issuer name
+    tax_table_padded: {false: 88, true: 12}  # the VAT table lists 21, 10 and 4 % even with a zero base
+    after_total: {none: 84, on_account: 8, pending: 8}  # rows under the total that the label's total never reads
+  words:
+    print_caption: ["Impreso", "Fecha de impresión", "Reimpresión", "Copia emitida el", "Impresión", "Duplicado"]
+    paid_caption: ["Pagado el", "Fecha de pago:", "Cobrado el", "Fecha cobro:", "Abonado el"]
+    description: [Descripción, Concepto, Artículo, Detalle]
+    qty: [Cant., Cantidad, Uds., Unidades]
+    unit_price: [Precio, P. unit., Precio unitario, Importe unit.]
+    discount: [Dto., Desc., "% Dto."]
+    vat: [IVA, "% IVA", Tipo IVA]
+    amount: [Importe, Total, Neto]
+    base: [Base imponible, Base, B. imponible]
+    vat_amount: [Cuota IVA, Cuota, Importe IVA]
+    surcharge: [Recargo eq., R.E., Recargo de equivalencia]
+    subtotal: [Subtotal, Suma, Importe bruto]
+    total: [TOTAL, Total factura, Importe total, Total a pagar]
+    number: [Nº factura, Factura nº, Número, Nº]
+    date: [Fecha, Fecha de emisión, Fecha factura]
+    due: [Vencimiento, Fecha de vencimiento, Vence]
+    period: [Periodo facturado, Periodo, Periodo de facturación]
+    customer: [Cliente, Facturar a, Destinatario, Datos del cliente]
+    supplier: [Emisor, Proveedor, Datos del emisor]
+    payment: [Forma de pago, Pago, Método de pago]
+    withholding: [Retención IRPF, IRPF, Retención]
+    supplied: [Suplidos, Gastos suplidos, Suplidos (no sujetos a IVA)]
+    global_discount: [Descuento, Dto. pronto pago, Descuento comercial]
+    tax_id: [NIF, CIF, N.I.F., NIF/CIF]
+    gross_total: [Total factura, Importe total factura, Total (IVA incluido)]
+    total_payable: [Total a pagar, Líquido a pagar, Importe a pagar, TOTAL A PAGAR, Líquido a percibir]
+    on_account: [Entregado a cuenta, Anticipo recibido, A cuenta, Pagos a cuenta]
+    pending: [Pendiente de pago, Importe pendiente, Pendiente, Resto a pagar]
+    paid: [Pagado, Cobrado, Importe cobrado]
+    order: [Pedido, Nº pedido, Su pedido]
+    delivery_note: [Albarán, Nº albarán, Albarán / fecha]
+    customer_code: [Cód. cliente, Cliente nº, Nº de cliente]
+    carry: [Suma y sigue, Sigue en página siguiente, Suma parcial]
+    carried: [Suma anterior, Viene de página anterior, Suma y sigue (anterior)]
+    continued: [continuación, cont.]
+    operation_date: [Fecha de operación, Fecha de devengo, Fecha de prestación del servicio]
+    payment_terms:
+      - "Pago a 30 días fecha factura. Recargo por demora del 1,5 % mensual."
+      - "Rogamos indiquen el número de factura en la transferencia."
+      - "Cualquier reclamación deberá formularse en un plazo de 15 días."
+      - "Los importes pendientes devengarán el interés legal de demora."
+      - "Pago a 60 días fecha factura."
+      - "Forma de pago según condiciones acordadas."
+      - "Rogamos abonen esta factura en la fecha de vencimiento."
+      - "Se ruega remitir justificante del pago a administración."
+      - "Operación sujeta a las condiciones del contrato marco vigente."
+    phone: [Tel., Teléfono, Telf., Tlf., Tfno.]
+    vat_id: [VAT, VAT ID, NIF-IVA, N.º IVA intracomunitario, IVA intracom.]
+    iban: [IBAN, Cuenta IBAN, IBAN para transferencia, Nº de cuenta (IBAN), C/C IBAN, Cuenta bancaria]
+    vat_total: [Total IVA, Total cuotas, Suma cuotas IVA, IVA repercutido, Total impuestos, Cuota IVA total]
+    surcharge_total: [Total recargo eq., Total R.E., Suma recargo de equivalencia, Recargo eq. total, Total recargo]
+    surcharge_amount: [Cuota R.E., Importe R.E., Cuota recargo, Recargo eq. (€)]
+    supplied_total: [Total suplidos, Suma suplidos, Suplidos, Total gastos suplidos, Suplidos acumulados]
+    delivery_date: [Fecha de entrega, Entregado el, Fecha entrega, Fecha del albarán, F. entrega]
+    group_range: [Líneas, Partidas, Posiciones, Ítems, Artículos]
+    ref_short: [Ref., Referencia, Id. documento, Cód. ref., Nº ref.]
+    units_short: [Serie / Ud., Uds., Líneas, Nº líneas, Partidas]
+    verif_short: [Ver., Verif., Cód. verif., CSV, Verificación]
+    doctype_short: [Doc., Tipo, Tipo doc., Clase]
+    bank_concept: [Concepto, Indique en la transferencia, Referencia de pago, Ref. transferencia]
+    page_fmt: ["Página {n} de {t}", "Pág. {n} de {t}", "Página {n}/{t}", "Hoja {n} de {t}", "{n}/{t}", "Pág. {n}/{t}", "Página {n} / {t}"]
+    currency_note:
+      - "Importes expresados en euros (€)."
+      - "Todos los importes están en euros."
+      - "Moneda: euros (EUR)."
+      - "Cantidades expresadas en euros."
+      - "Importes en € salvo indicación contraria."
+      - "Divisa de la factura: EUR."
+      - "Valores en euros, IVA desglosado según tipos."
+      - "Importes en euros (EUR), impuestos incluidos en el total."
+    registry:
+      - "Inscrita en el Registro Mercantil, {r}"
+      - "Inscrita en el Registro Mercantil de la provincia. {r}"
+      - "Reg. Mercantil: {r}"
+      - "R.M. {r}"
+      - "Sociedad inscrita en el Registro Mercantil. {r}"
+      - "Inscripción en el Registro Mercantil: {r}"
+      - "Rgtro. Mercantil, {r}"
+      - "Datos registrales: {r}"
+    privacy:
+      - "Sus datos se tratan conforme al RGPD para la gestión de la relación comercial."
+      - "Responsable del tratamiento: el emisor. Finalidad: facturación y gestión contable. Puede ejercer sus derechos de acceso, rectificación y supresión por escrito."
+      - "En cumplimiento del Reglamento (UE) 2016/679 le informamos de que sus datos se incorporan a nuestros ficheros."
+      - "Protección de datos: los datos personales recogidos se usarán exclusivamente para la prestación del servicio y las obligaciones legales."
+      - "Información básica sobre protección de datos: responsable, el emisor de la factura; finalidad, gestión administrativa y contable; derechos, acceso, rectificación, supresión, oposición y portabilidad; información adicional previa solicitud."
+      - "Sus datos serán conservados durante los plazos legales de prescripción tributaria y mercantil."
+      - "LOPDGDD: tratamos sus datos para cumplir el contrato y las obligaciones fiscales. No se ceden a terceros salvo obligación legal."
+      - "Los datos de esta factura se tratan de acuerdo con la normativa vigente de protección de datos."
+      - "Puede consultar nuestra política de privacidad o ejercer sus derechos dirigiéndose por escrito al domicilio del emisor."
+      - "Datos tratados conforme a la LOPDGDD y al RGPD. Contacto para el ejercicio de derechos: el domicilio social indicado en esta factura."
+    conditions:
+      - "Condiciones generales: el pago deberá efectuarse en la fecha de vencimiento indicada. El retraso devengará el interés de demora legal. La mercancía viaja por cuenta y riesgo del comprador. Toda reclamación deberá formularse por escrito en un plazo de ocho días desde la recepción."
+      - "Reserva de dominio: la mercancía suministrada seguirá siendo propiedad del vendedor hasta el pago íntegro de la factura. Para cualquier controversia las partes se someten a los juzgados y tribunales de la localidad del emisor."
+      - "Esta factura se rige por las condiciones generales de contratación que el cliente declara conocer y aceptar. No se admiten devoluciones sin autorización previa ni pasados quince días desde la entrega."
+      - "El impago de cualquier cuota en su vencimiento facultará al emisor para reclamar el total de la deuda más los gastos de devolución y los intereses de demora previstos en la Ley 3/2004."
+      - "Garantía: los productos tienen la garantía legal vigente. Las reparaciones en garantía requieren la presentación de esta factura. Quedan excluidos los daños por uso indebido."
+      - "Las condiciones de pago pactadas figuran en el contrato o presupuesto aceptado. Toda modificación deberá constar por escrito y ser aceptada por ambas partes."
+      - "Factura emitida conforme al Reglamento de facturación (RD 1619/2012). Conserve este documento a efectos fiscales durante el plazo legal de cuatro años."
+      - "Las partes renuncian expresamente a su fuero propio y se someten a la jurisdicción de los juzgados del domicilio del emisor para cualquier cuestión derivada de esta factura."
+    fine_claims:
+      - "Las mercancías viajan por cuenta y riesgo del comprador. Cualquier reclamación por defectos o faltas deberá comunicarse por escrito dentro de los ocho días siguientes a la recepción."
+      - "No se aceptarán reclamaciones transcurridos siete días desde la entrega de la mercancía."
+      - "El cliente deberá comprobar la mercancía en el momento de la entrega; las faltas o roturas se harán constar en el albarán."
+      - "Toda reclamación se presentará por escrito y dentro de los diez días naturales posteriores a la recepción."
+      - "La mercancía viaja siempre por cuenta y riesgo del destinatario, aunque se envíe a portes pagados."
+      - "Cualquier incidencia con el servicio prestado deberá notificarse en el plazo de quince días desde la emisión de la factura."
+    fine_late_payment:
+      - "El impago total o parcial en la fecha de vencimiento devengará el interés de demora previsto en la Ley 3/2004, sin necesidad de previo requerimiento."
+      - "El retraso en el pago generará intereses de demora al tipo legal vigente y los gastos de gestión de cobro."
+      - "Los gastos por devolución de recibos domiciliados serán a cargo del cliente."
+      - "La falta de pago en plazo autoriza al emisor a suspender nuevos suministros hasta la regularización de la deuda."
+      - "Los pagos fuera de plazo se incrementarán con el interés legal del dinero más dos puntos."
+      - "El vencimiento se produce en la fecha indicada; transcurrida esta, la deuda devengará intereses de forma automática."
+    fine_data:
+      - "Los datos personales se incorporan a un fichero de titularidad del emisor para la gestión administrativa y contable. Puede ejercer sus derechos de acceso, rectificación y supresión por escrito."
+      - "Sus datos se tratan conforme al RGPD y la LOPDGDD con la única finalidad de gestionar la relación comercial."
+      - "En cumplimiento de la normativa de protección de datos, le informamos de que sus datos se conservarán durante los plazos legales."
+      - "Responsable del tratamiento: el emisor. Para ejercer sus derechos escriba al domicilio indicado en esta factura."
+      - "Los datos facilitados no serán cedidos a terceros salvo obligación legal."
+      - "Puede solicitar información adicional sobre el tratamiento de sus datos personales en el domicilio del emisor."
+    fine_jurisdiction:
+      - "Para cualquier controversia las partes se someten a los juzgados y tribunales del domicilio del emisor. No se admiten devoluciones sin autorización previa."
+      - "Las partes se someten expresamente a los juzgados de la ciudad del emisor, con renuncia a cualquier otro fuero."
+      - "Cualquier litigio se resolverá ante los tribunales competentes del lugar de emisión de esta factura."
+      - "No se admiten devoluciones pasados quince días desde la entrega ni de material a medida."
+      - "Las devoluciones requieren autorización escrita del emisor y el embalaje original."
+      - "Para toda cuestión litigiosa será competente la jurisdicción de los tribunales del domicilio social del vendedor."
+ticket:
+  params:
+    show_logo: {true: 30, false: 70}
+    accent: ["#000000"]
+    date_format: {dmy_slash: 35, dmy_slash_short: 20, dmy_dash_short: 15, dmy_dash: 10, dmy_dot: 8, dmy_mon_short: 7, iso: 5}
+    number_style: [es_plain, es_plain, es_grouped, es_plain_eur, es_grouped_eur]
+    tax_id_style: [plain, plain, dashed]
+    percent_spaced: [false, true]
+    font: {"DejaVu Sans Mono": 3, "Liberation Mono": 3, "Nimbus Mono PS": 2, "Noto Mono": 2, "Liberation Sans Narrow": 3, "Nimbus Sans Narrow": 3}
+    font_size: [8.5, 9, 9.5, 10]
+    width_mm: [58, 80, 80]
+    desc_upper: [true, true, false]
+    vat_codes: [true, false]
+    show_refs: [true, false]
+    show_alt_date: [true, false]
+    date_line: [false]
+    show_card_slip: {true: 50, false: 50}
+    tip_in_slip: {true: 60, false: 40}  # a tipped card payment: the ticket totals the consumption, the slip adds the tip
+    loyalty: {none: 78, points: 10, wallet: 7, top_up: 5}  # a loyalty or wallet block after the total, never summed
+    show_print_date: {true: 40, false: 60}
+    show_payment_date: [false]
+  words:
+    print_caption: ["Impreso", "Fecha de impresión", "Reimpresión", "Copia emitida el", "Impresión", "Duplicado"]
+    paid_caption: ["Pagado el", "Fecha de pago:", "Cobrado el", "Fecha cobro:", "Abonado el"]
+    qty: [UDS, CANT, Ud.]
+    unit_price: [PRECIO, P.U., PVP]
+    amount: [IMPORTE, TOTAL, EUR]
+    vat: [IVA, "%IVA", TIPO]
+    base: [BASE, B.IMP., Base imp.]
+    vat_amount: [CUOTA, IVA, Cuota]
+    total: [TOTAL, TOTAL A PAGAR, TOTAL EUR, IMPORTE TOTAL]
+    consumption: [Consumo, Subtotal, Total consumo, Importe consumición]
+    loyalty_points: [Puntos obtenidos, Puntos acumulados en esta compra, Puntos club]
+    loyalty_balance: [Saldo de puntos, Puntos totales, Saldo club]
+    wallet_balance: [Saldo monedero, Saldo tarjeta cliente, Ahorro acumulado]
+    top_up: [Recarga tarjeta regalo (no incluida), Recarga monedero - pago aparte, Recarga saldo (otro justificante)]
+    number: [Nº, Ticket, Fra. simplif. nº, Nº factura]
+    date: [Fecha, FECHA, Fecha/hora]
+    tax_id: [NIF, CIF, N.I.F.]
+    phone: [Tel., Teléfono, Telf., Tlf., Tfno.]
+    article: [ARTÍCULO, ART., DESCRIPCIÓN, Concepto, Detalle, PRODUCTO]
+    item_count: [Total artículos, Nº de artículos, Artículos, N.º artículos, Uds. totales]
+    payment: [Forma de pago, Pago, Método de pago, PAGO]
+    fuel_product: [Producto, Combustible, Artículo, Carburante]
+    liters: [Litros, Ltrs., Volumen, L]
+    price_liter: [€/litro, €/l, Precio/l, P.V.P./L]
+    pump: [Surtidor nº, Surt. nº, Surtidor, Surtidor/Manguera]
+    hose: [Manguera, Mang., Man.]
+    table_label: [Mesa, Mesa nº, Mesa núm.]
+    covers: [Comensales, Cubiertos, Personas, Pax]
+    vat_code_head: [Cód., Tipo, IVA]
+    surcharge_short: [R.E., Rec., Rec. eq.]
+    surcharge_amount_short: [Imp., Cuota, Importe]
+    card_title: [PAGO CON TARJETA, PAGO TARJETA, VENTA CON TARJETA, TARJETA BANCARIA, COMPRA, PAGO ELECTRÓNICO]
+    card_entry_contactless: [Contactless, CONTACTLESS, Sin contacto, Lectura sin contacto, NFC]
+    card_entry_chip: [Chip, CHIP, Chip + PIN, Lectura chip, CHIP/PIN]
+    authorization: [Autorización, Aut., Nº autorización, Cód. autorización, AUT.]
+    operation: [Operación, Nº operación, Op., Ref. operación, OPERACIÓN]
+    slip_amount: [IMPORTE, Importe, IMP.]
+    slip_total: [TOTAL, Total, "TOTAL CARGADO", "IMPORTE TOTAL"]
+    terminal: [Terminal, TPV, Term., Comercio]
+    slip_copy: [COPIA CLIENTE, COPIA PARA EL CLIENTE, CLIENTE, Copia del cliente, "*** COPIA CLIENTE ***", TICKET CLIENTE]
+    currency_note:
+      - "Importes expresados en euros (€)."
+      - "Importes en euros."
+      - "Moneda: EUR."
+      - "Todos los importes en €."
+      - "Cantidades en euros (EUR)."
+      - "Valores expresados en euros."
+    page_fmt: ["Página {n} de {t}", "Pág. {n}/{t}", "{n}/{t}"]
+    vat_included: [IVA incluido, IVA INCLUIDO, Precios con IVA incluido, I.V.A. INCLUIDO, Precios IVA incl., "IVA incluido en el precio", Impuestos incluidos, IVA INCL.]
+    thanks: [GRACIAS POR SU VISITA, Gracias por su compra, ¡Hasta pronto!, CONSERVE ESTE TICKET, Gracias por confiar en nosotros, ¡Gracias y vuelva pronto!, Le atendió su tienda de confianza, Vuelva cuando quiera, ¡Que tenga un buen día!, Gracias, hasta la próxima, GRACIAS]
+    operation_date: [Fecha operación, F. operación]
+    payment_terms:
+      - "Devoluciones en 15 días con ticket."
+      - "Conserve el ticket como garantía."
+      - "Precios válidos salvo error tipográfico."
+      - "No se admiten devoluciones sin ticket."
+      - "Cambios en 30 días con el ticket de compra."
+      - "Los artículos en oferta no admiten cambio."
+      - "Para cualquier reclamación presente este justificante."
+      - "Hoja de reclamaciones a disposición del cliente."
+      - "Este ticket es válido como factura simplificada."
+invoice_en:
+  params:
+    date_format: {en_long: 30, en_d_mon: 25, en_dmy_slash: 18, en_mdy_slash: 17, iso: 10}
+    number_style: {en_grouped: 4, en_plain: 1}
+    tax_id_style: {plain: 3, dashed: 1}
+    percent_spaced: {false: 9, true: 1}
+    font: ["Liberation Sans", "DejaVu Sans", "Lato", "Nimbus Sans", "Noto Sans", "Liberation Serif", "Nimbus Roman", "C059", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+    font_size: {7.5: 1, 8: 2, 8.5: 3, 9: 4, 9.5: 4, 10: 3}
+    show_logo: {true: 60, false: 40}
+    accent: ["#1f4e79", "#7a1f1f", "#2e6b3a", "#4b4b4b", "#6a3d9a", "#b35900", "#00737a", "#222222", "#635bff", "#0f766e"]
+    desc_upper: [false, false, false, false, true]
+    show_refs: [true, false]
+    show_alt_date: [true, false, false]
+    show_bank: {true: 60, false: 40}
+    show_footer: {true: 70, false: 30}
+    show_page_mark: {true: 40, false: 60}
+    show_print_date: [false]
+    show_payment_date: [false]
+    customer_country: {true: 70, false: 30}
+    currency_mark: {symbol: 4, code: 3, both: 2}
+    currency_in_header: [true, false]
+    footer_style: {rule: 4, plain: 3, center: 2}
+  words:
+    title: [INVOICE, Invoice, TAX INVOICE, Tax Invoice, COMMERCIAL INVOICE, VAT INVOICE]
+    credit_title: [CREDIT NOTE, Credit Note, Credit Memo]
+    number: [Invoice No., Invoice number, "Invoice #", Invoice no, Inv. No., Document No.]
+    date: [Date, Invoice date, Date of issue, Issue date, Tax point date]
+    due: [Due date, Payment due, Date due, Due]
+    period: [Billing period, Service period, Period]
+    customer: [Bill to, Billed to, Invoice to, Customer, To]
+    supplier: [From, Supplier, Issued by]
+    ship_to: [Ship to, Deliver to, Service address]
+    description: [Description, Item, Service, Details, Item description]
+    qty: [Qty, Quantity, Units, Hrs/Qty]
+    unit_price: [Unit price, Rate, Price, Unit cost]
+    discount: [Disc., Discount, "Disc. %"]
+    vat: [VAT, Tax, "VAT %", Tax rate]
+    amount: [Amount, Total, Line total, Net amount]
+    base: [Net amount, Taxable amount, Net, Net value]
+    vat_amount: [VAT amount, Tax amount, VAT]
+    vat_rate_row: [VAT, Tax, VAT @, "VAT at"]
+    supply_date: [Date of supply, Supply date, Service date, Tax point]
+    vat_summary: [VAT summary, Tax summary, VAT analysis, Tax breakdown]
+    subtotal: [Subtotal, Sub-total, Net total, Total excl. VAT, Total excluding tax]
+    vat_total: [Total VAT, Tax, VAT total, Total tax]
+    total: [Total, Total due, Amount due, Balance due, TOTAL, Invoice total, Total amount]
+    global_discount: [Discount, Volume discount, Promotional discount]
+    surcharge: [Surcharge]
+    surcharge_amount: [Surcharge amount]
+    withholding: [Withholding tax, Tax withheld]
+    supplied: [Disbursements, Reimbursable expenses, Pass-through costs]
+    supplied_total: [Total disbursements, Total expenses]
+    gross_total: [Invoice total, Total incl. VAT, Gross total]
+    total_payable: [Amount payable, Balance due, Net payable]
+    payment: [Payment method, Payment, Paid by]
+    payment_terms: ["Net 30", "Net 15", "Due on receipt", "Net 45", "Payment due within 30 days", "30 days from invoice date", "Net 14"]
+    terms_caption: [Terms, Payment terms, Terms of payment]
+    order: [PO number, Purchase order, Your ref., Customer PO, P.O. No.]
+    customer_code: [Account no., Customer ID, Account ref., Customer no.]
+    reference: [Reference, Our ref., Ref.]
+    carry: [Carried forward, Continued on next page, Subtotal carried forward]
+    carried: [Brought forward, Continued from previous page]
+    continued: [continued, cont.]
+    page_fmt: ["Page {n} of {t}", "Page {n}/{t}", "{n} of {t}", "Pg {n} of {t}"]
+    phone: [Tel., Phone, T, Tel]
+    email: [Email, E-mail, E]
+    vat_id_us: [EIN, Tax ID, Federal Tax ID, TIN]
+    vat_id_uk: [VAT Reg. No., VAT No., VAT Registration No., VAT number]
+    vat_id_ie: [VAT No., VAT number, VAT Reg. No.]
+    vat_id_ch: [UID, VAT No., Company ID, Tax ID]
+    customer_vat: [VAT ID, Customer VAT ID, VAT No., Tax ID, NIF]
+    country_es: [Spain, SPAIN, Spain (ES), ES - Spain]
+    bank_title: [Bank details, Payment details, Remittance details, How to pay, Wire instructions]
+    bank_name: [Bank, Beneficiary bank, Bank name]
+    beneficiary: [Account name, Beneficiary, Payee]
+    account_no: [Account number, Account no., Acct. no.]
+    sort_code: [Sort code, Sort-code]
+    routing: [Routing number (ABA), ABA routing no., Routing no.]
+    swift: [SWIFT/BIC, BIC, SWIFT code, SWIFT]
+    iban: [IBAN]
+    pay_reference: ["Please quote the invoice number as payment reference.", "Use the invoice number as your payment reference.", "Payment reference: invoice number.", "Include the invoice number with your payment."]
+    currency_caption: [Currency, Invoice currency, All amounts in]
+    currency_note: ["All amounts are in {c}.", "Amounts shown in {c}.", "Currency: {c}.", "Prices quoted in {c}.", "Invoice issued in {c}."]
+    thanks: ["Thank you for your business.", "Thank you for your custom.", "We appreciate your business.", "Thanks for working with us.", "Questions? Contact our billing team."]
+    registry: ["Company registration no. {r}.", "Incorporated under number {r}.", "Company No. {r}.", "Registration no. {r}."]
+    registry_uk: ["Registered in England and Wales. Company No. {r}.", "Registered office as above. Company No. {r}.", "Registered in England No. {r}.", "Company registered in Scotland, No. SC{r}."]
+    bank_names: ["Brenmoor Bank", "Calderwyn Bank", "Halvenmark Bank", "Corvane Commercial Bank", "Lindqvale Bank", "Tarrowfield Savings Bank", "Ostermere Bank"]
+no_factura:
+  params:
+    date_format: {dmy_slash: 40, long_es: 9, dmy_slash_short: 13, dmy_dot: 7, dmy_dash: 7, dmy_dash_short: 12, dmy_mon_short: 6, d_mon_yyyy: 3, iso: 3}
+    number_style: [es_grouped, es_grouped_eur, es_grouped_eur, es_plain_eur, es_plain]
+    tax_id_style: [plain, plain, dashed]
+    percent_spaced: [false, true]
+    font: ["Liberation Sans", "DejaVu Sans", "Lato", "Nimbus Sans", "Noto Sans", "Liberation Serif", "Nimbus Roman", "C059", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+    font_size: {7.5: 1, 8: 2, 8.5: 3, 9: 4, 9.5: 4, 10: 3}
+    show_logo: {true: 50, false: 50}
+    accent: ["#1f4e79", "#7a1f1f", "#2e6b3a", "#4b4b4b", "#6a3d9a", "#b35900", "#00737a", "#222222"]
+    header: [left, right]
+    borders: [true, false]
+    footer_style: {rule: 4, plain: 3, center: 2, band: 1}
+  words:
+    tax_id: [NIF, CIF, N.I.F., NIF/CIF]
+    phone: [Tel., Teléfono, Telf., Tlf., Tfno.]
+    date: [Fecha, Fecha de emisión, Fecha documento]
+    customer: [Cliente, Destinatario, Datos del cliente, Sr./Sra.]
+    description: [Descripción, Concepto, Artículo, Detalle]
+    qty: [Cant., Cantidad, Uds., Unidades]
+    unit_price: [Precio, P. unit., Precio unitario]
+    vat: [IVA, "% IVA", Tipo IVA]
+    amount: [Importe, Total, Neto]
+    base: [Base imponible, Base, B. imponible]
+    vat_amount: [Cuota IVA, Cuota, Importe IVA]
+    subtotal: [Subtotal, Suma, Importe bruto]
+    signature: [Firma, Firmado, Fdo., Firma y sello]
+    privacy:
+      - "Sus datos se tratan conforme al RGPD y la LOPDGDD para la gestión de la relación con el titular."
+      - "Responsable del tratamiento: el emisor del documento. Puede ejercer sus derechos de acceso, rectificación y supresión por escrito."
+      - "Los datos personales de este documento no se cederán a terceros salvo obligación legal."
+      - "Información sobre protección de datos a su disposición en el domicilio del emisor."

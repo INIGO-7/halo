@@ -1,0 +1,52 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% import "_shared/en_blocks.html.j2" as e %}
+{% macro cap(text) -%}
+{% if p.caption_layout == "stacked" and " / " in text %}{% set parts = text.split(" / ") %}<span>{{ parts[0] }}</span><br><span class="en">{{ parts[1] }}</span>{% else %}{{ text }}{% endif %}
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm 12mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid {{ p.accent }}; padding-bottom: 4mm; }
+.head .logo-box svg { max-height: 13mm; max-width: 42mm; }
+.head .party-name { font-weight: bold; font-size: 1.2em; }
+.doc-title { font-size: 1.6em; font-weight: bold; color: {{ p.accent }}; text-align: right; }
+.en { font-style: italic; color: #666; font-size: .9em; }
+.meta { margin: 4mm 0 0 auto; {% if p.boxed_meta %}border: 1px solid #999;{% endif %} }
+.meta td { padding: 1px 6px; }
+.meta td:first-child { color: #555; }
+.cust { margin: 6mm 0 5mm; width: 60%; {% if p.boxed_meta %}border: 1px solid #ccc; padding: 2mm 3mm;{% endif %} }
+.party-title { color: #555; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.lines th { background: #f0f0f0; border-bottom: 1px solid #999; }
+.lines td { border-bottom: 1px solid #e5e5e5; }
+.sum { display: flex; justify-content: flex-end; margin-top: 3mm; }
+.sum table { width: 50%; }
+.grand td { font-weight: bold; border-top: 1.5px solid {{ p.accent }}; }
+.taxes { width: 55%; margin-top: 5mm; } .taxes th { border-bottom: 1px solid #999; }
+.notes { margin-top: 5mm; }
+.bank { margin-top: 4mm; }
+</style></head><body>
+<div class="head">
+  <div>
+    {% if supplier.logo %}<div class="logo-box">{{ supplier.logo | safe }}</div>{% endif %}
+    {{ e.supplier_lines(d) }}
+  </div>
+  <div>
+    <div class="doc-title">{{ cap(e.title(d)) }}</div>
+    <table class="meta">
+      <tr><td>{{ cap(w.number) }}</td><td class="nw strong">{{ number }}</td></tr>
+      <tr><td>{{ cap(w.date) }}</td><td class="nw">{{ date }}</td></tr>
+      {% if due_date %}<tr><td>{{ cap(w.due) }}</td><td class="nw">{{ due_date }}</td></tr>{% endif %}
+      {% if p.show_refs %}<tr><td>{{ cap(w.customer_code) }}</td><td class="nw">{{ refs.customer_code }}</td></tr>{% endif %}
+    </table>
+  </div>
+</div>
+<div class="cust"><div class="party-title">{{ cap(w.customer) }}</div>{{ e.customer_lines(d) }}</div>
+{{ e.lines_table(d) }}
+<div class="sum"><table>{{ e.totals_rows(d, per_rate=p.per_rate_totals) }}</table></div>
+{% if not p.per_rate_totals %}{{ e.tax_summary(d) }}{% endif %}
+{{ e.notes(d) }}
+{% if p.show_bank %}{{ e.bank(d) }}{% endif %}
+{{ e.footer(d) }}
+</body></html>

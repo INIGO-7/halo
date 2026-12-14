@@ -1,0 +1,22 @@
+kind: ticket
+split: train
+sectors: [peaje]
+params:
+  font: {"DejaVu Sans Mono": 3, "Liberation Mono": 2, "Nimbus Mono PS": 1, "Liberation Sans Narrow": 2, "DejaVu Sans": 2}
+  width_mm: [58, 72, 80]
+  desc_upper: [true, false]
+  title_mixed: [false, false, true]
+  separator: ["-", "=", "."]
+  plaza: ["Troncal Norte", "Troncal Sur", "Barrera Km 37", "Salida 12", "Enlace Centro", "Plaza 04", "Barrera Km 118", "Acceso Este"]
+  booth: [true, false]
+words:
+  plaza_caption: [Plaza, PLAZA, Plaza de peaje, Estación de peaje, Barrera]
+  lane_caption: [Vía, VÍA, Carril, Cabina]
+  category_caption: [Categoría, CAT., Clase vehículo, Tipo vehículo, Categoría vehículo]
+  section_caption: [Recorrido, Trayecto, Tramo, Concepto]
+  entry_caption: [Entrada, ENTRADA, Hora entrada]
+  exit_caption: [Salida, SALIDA, Hora salida]
+  stay_caption: [Tiempo, Estancia, Duración]
+  amount: [IMPORTE, Importe, TARIFA]
+  total: [TOTAL, IMPORTE, TOTAL A PAGAR, IMPORTE PEAJE]
+  thanks: [Buen viaje, BUEN VIAJE, Gracias por su visita, Conduzca con precaución, Gracias y buen viaje, Conserve este justificante]

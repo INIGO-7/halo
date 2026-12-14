@@ -1,0 +1,45 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+h1 { margin: 0 0 2mm; font-size: 1.9em; color: {{ p.accent }}; }
+.meta td { padding: 1px 6px; }
+.cust { margin: 5mm 0 4mm; padding: 2mm 3mm; border-left: 3px solid {{ p.accent }}; background: #f5f5f5; }
+.party-title { font-size: .78em; text-transform: uppercase; color: #777; }
+.lines th { border-top: 1.5px solid {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #e4e4e4; }
+.vat { margin-top: 5mm; } .vat th, .vat td { border: 1px solid #aaa; }
+.vat th { background: {{ p.accent }}; color: #fff; text-align: right; }
+.vat th:first-child, .vat td.k { width: 26%; }
+.vat td.k { font-weight: bold; text-align: left; background: #f1f1f1; }
+.vat td { text-align: right; white-space: nowrap; }
+.totals { width: 48%; margin: 4mm 0 0 auto; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.3em; color: {{ p.accent }}; border-top: 2px solid {{ p.accent }}; }
+.legends { margin-top: 4mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div><h1>{{ title_upper }}</h1><table class="meta">{{ b.meta_rows(d) }}</table></div>
+</div>
+{% if customer %}<div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+{{ b.lines_table(d) }}
+<table class="vat">
+  <thead><tr><th style="text-align:left"></th>{% for r in tax_rows %}<th>{{ w.vat }} {{ r.rate }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    <tr><td class="k">{{ w.base }}</td>{% for r in tax_rows %}<td>{{ r.base }}</td>{% endfor %}</tr>
+    <tr><td class="k">{{ w.vat_amount }}</td>{% for r in tax_rows %}<td>{{ r.vat }}</td>{% endfor %}</tr>
+    {% if has_surcharge %}
+    <tr><td class="k">{{ w.surcharge }}</td>{% for r in tax_rows %}<td>{{ r.s_rate }}</td>{% endfor %}</tr>
+    <tr><td class="k">{{ w.surcharge_amount }}</td>{% for r in tax_rows %}<td>{{ r.s_amount }}</td>{% endfor %}</tr>
+    {% endif %}
+    <tr><td class="k">Total</td>{% for r in tax_rows %}<td>{{ r.gross }}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+<table class="totals">{{ b.totals_rows(d) }}</table>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

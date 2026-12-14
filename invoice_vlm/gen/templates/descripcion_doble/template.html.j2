@@ -1,0 +1,66 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set ncols = 5 if has_discounts else 4 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ '9mm 13mm' if density == 'tight' else '14mm 15mm' }}; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.doc-title { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; }
+.meta td { padding: 1px 6px; }
+.cust { margin: {{ '3mm 0' if density == 'tight' else '6mm 0 5mm' }}; border-left: 3px solid {{ p.accent }}; padding-left: 3mm; }
+.lines th { border-bottom: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.lines td { border: 0; {% if density == 'tight' %}padding-top: 0; padding-bottom: 0;{% endif %} }
+.lines tr.d td { font-weight: bold; padding-bottom: 0; }
+.lines tr.n td { border-bottom: 1px solid {{ p.rule }}; color: #333; }
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: {{ '3mm' if density == 'tight' else '6mm' }}; }
+.taxes { width: 55%; } .taxes th { border-bottom: 1.5px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.totals { width: 40%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; border-top: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.legends { margin-top: 6mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(w.supplier, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ title_upper }}</div>
+    <table class="meta">{{ b.meta_rows(d) }}</table>
+  </div>
+</div>
+<div class="cust">{{ b.party(w.customer, customer, w, "customer") }}</div>
+<table class="lines">
+  <thead>
+    <tr><th colspan="{{ ncols }}" style="text-align:left">{{ w.description }}</th></tr>
+    <tr>
+      <th class="num" style="text-align:left">{{ w.qty }}</th>
+      <th class="num">{{ w.unit_price }}</th>
+      {% if has_discounts %}<th class="num">{{ w.discount }}</th>{% endif %}
+      <th class="num">{{ w.vat }}</th>
+      <th class="num">{{ w.amount }}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for ln in lines %}
+    <tr class="d"><td colspan="{{ ncols }}">{{ ln.description }}</td></tr>
+    <tr class="n">
+      <td class="nw">{{ ln.qty }}</td>
+      <td class="num">{{ ln.unit_price }}</td>
+      {% if has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      <td class="num">{{ ln.vat }}</td>
+      <td class="num">{{ ln.amount }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carry }} · {{ b.page_mark(d, 1, 2) }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:12mm; border-top: 2px dashed #999;">{{ title_upper }} {{ number }} ({{ w.continued }}) · {{ b.page_mark(d, 2, 2) }} · {{ date_alt }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carried }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="bottom">
+  <div style="width:55%">{{ b.tax_table(d) }}</div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

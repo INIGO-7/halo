@@ -1,0 +1,74 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set narrow = p.width_mm == 58 %}
+{% set sep = p.separator * 64 %}
+{% set ln = lines[0] %}
+{% set words = ln.description.split(" ") %}
+{% set toll = words[0] | lower == "peaje" %}
+{% set hours = words[-2] if words[-1] | lower == "h" else none %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3mm 6mm; font-size: {{ p.font_size * (0.82 if narrow else 1.0) }}pt; line-height: 1.28; }
+.sep { overflow: hidden; white-space: nowrap; color: #333; }
+.hdr { text-align: center; }
+.name { font-weight: bold; font-size: 1.1em; }
+.title { text-align: center; font-weight: bold; margin: 1mm 0; letter-spacing: .5px; }
+td, th { padding: 0 1px; overflow-wrap: normal; }
+td + td, th + th { padding-left: 1.5mm; }
+th { font-weight: normal; border-bottom: 1px dashed #444; }
+.desc { padding: 0.8mm 0; }
+</style></head><body>
+<div class="hdr">
+  {{ b.masthead(supplier) }}
+  <div class="name">{{ supplier.name }}</div>
+  {% if supplier.tax_id %}<div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>{% endif %}
+  {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+</div>
+<div class="sep">{{ sep }}</div>
+<div class="title">{{ title if p.title_mixed else title_upper }}</div>
+{% if number %}<div class="kv"><span>{{ w.number }}</span><span class="nw">{{ number }}</span></div>{% endif %}
+{% if toll %}
+<div class="kv"><span>{{ w.plaza_caption }}</span><span>{{ p.plaza }}</span></div>
+<div class="kv"><span>{{ w.lane_caption }}</span><span>{{ "%02d" | format(refs.codes.pump) }}{% if p.booth %} / {{ refs.codes.table }}{% endif %}</span></div>
+<div class="kv"><span>{{ w.date }}</span><span class="nw">{{ date }} {{ refs.codes.time }}</span></div>
+{% if words[-2] in ["Cat.", "CAT.", "Pesados", "PESADOS"] %}
+<div class="kv"><span>{{ w.category_caption }}</span><span>{{ words[-2:] | join(" ") }}</span></div>
+{% elif words[-1] | lower == "ligeros" %}
+<div class="kv"><span>{{ w.category_caption }}</span><span>{{ words[-1] }}</span></div>
+{% endif %}
+{% else %}
+<div class="kv"><span>{{ w.date }}</span><span class="nw">{{ date }}</span></div>
+<div class="kv"><span>{{ w.entry_caption }}</span><span class="nw">{{ refs.codes.time }}</span></div>
+{% if hours %}
+{% set hh = refs.codes.time[:2] | int + hours | int %}
+<div class="kv"><span>{{ w.exit_caption }}</span><span class="nw">{{ "%02d" | format(hh % 24) }}:{{ refs.codes.time[3:] }}</span></div>
+<div class="kv"><span>{{ w.stay_caption }}</span><span class="nw">{{ hours }} h 00 min</span></div>
+{% endif %}
+{% endif %}
+<div class="sep">{{ sep }}</div>
+<table>
+  <thead><tr><th style="text-align:left">{{ w.section_caption if toll else w.article }}</th><th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th><th class="num">{{ w.vat }}</th><th class="num">{{ w.amount }}</th></tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    {% if narrow or p.width_mm == 72 %}
+    <tr><td colspan="5" class="desc">{{ ln.description }}</td></tr>
+    <tr><td></td><td class="num">{{ ln.qty }}</td><td class="num">{{ ln.unit_price }}</td><td class="num">{{ ln.vat }}</td><td class="num">{{ ln.amount_num }}</td></tr>
+    {% else %}
+    <tr><td class="desc">{{ ln.description }}</td><td class="num">{{ ln.qty }}</td><td class="num">{{ ln.unit_price }}</td><td class="num">{{ ln.vat }}</td><td class="num">{{ ln.amount_num }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="sep">{{ sep }}</div>
+{{ b.ticket_total(d) }}
+<div>{{ w.vat_included }}</div>
+<table>
+  <tr><th class="num">{{ w.vat }}</th><th class="num">{{ w.base }}</th><th class="num">{{ w.vat_amount }}</th></tr>
+  {% for r in tax_rows %}<tr><td class="num">{{ r.rate }}</td><td class="num">{{ r.base }}</td><td class="num">{{ r.vat }}</td></tr>{% endfor %}
+</table>
+<div class="sep">{{ sep }}</div>
+<div>{{ w.payment }}: {{ payment }}</div>
+{{ b.card_slip(d) }}
+{{ b.date_noise(d) }}
+<div class="c" style="margin-top:3mm">{{ w.thanks }}</div>
+</body></html>

@@ -1,0 +1,11 @@
+# gen-v5 hard delta, issuer vs customer: the issuer's NIF only in the footer, the registry line or bare, a logo in
+# place of its name, the customer's NIF in a header grid, and sellers on fictional marketplaces.
+family_weights:
+  marketplace_vendedor: 4
+  erp_denso: 2
+layout_params:
+  invoice:
+    issuer_tax_id_place: {header: 20, footer: 35, registry: 25, bare: 20}
+    issuer_logo_only: {true: 40, false: 60}
+    customer_tax_id_in_grid: {true: 70, false: 30}
+hard_share: 0.3

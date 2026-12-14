@@ -1,0 +1,48 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.head { display: flex; justify-content: space-between; gap: 8mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.15em; color: {{ p.accent }}; }
+h1 { margin: 0 0 2mm; font-size: 1.8em; color: {{ p.accent }}; }
+.meta td { padding: 1px 6px; }
+.cust { margin: 5mm 0 4mm; border: 1px solid #bbb; padding: 2mm 3mm; }
+.party-title { font-size: .78em; text-transform: uppercase; color: #777; }
+.lines th { background: {{ p.accent }}; color: #fff; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #ddd; }
+.taxes { margin-top: 4mm; width: 70%; } .taxes th { border-bottom: 1px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.mid { display: flex; gap: 6mm; margin-top: 4mm; align-items: flex-start; }
+.notes { flex: 1; padding: 3mm; font-size: .95em;
+  {% if p.box_style == "solid" %}border: 2px solid {{ p.accent }};{% elif p.box_style == "dashed" %}border: 1.5px dashed {{ p.accent }};{% else %}background: #f2f4f6; border-left: 4px solid {{ p.accent }};{% endif %} }
+.notes h2 { margin: 0 0 2mm; font-size: 1.05em; color: {{ p.accent }}; text-transform: uppercase; letter-spacing: 1px; }
+.notes div { margin-bottom: 1mm; }
+.totals { width: 44%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.3em; color: {{ p.accent }}; border-top: 2px solid {{ p.accent }}; }
+.legends { margin-top: 4mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div><h1>{{ title_upper }}</h1><table class="meta">{{ b.meta_rows(d) }}</table></div>
+</div>
+{% if customer %}<div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+{{ b.lines_table(d) }}
+{{ b.tax_table(d) }}
+<div class="mid">
+  <div class="notes">
+    <h2>{{ w.notes_title }}</h2>
+    <div>{{ w.payment }}: {{ payment }}{% if due_date %} · {{ w.due }} {{ due_date }}{% endif %}</div>
+    <div>{{ w.iban }}: <span class="nw">{{ refs.iban }}</span></div>
+    <div>{{ w.order }}: {{ refs.order }} · {{ w.customer_code }}: {{ refs.customer_code }}</div>
+    <div>{{ w.delivery_note }}: {{ refs.delivery_note }} · {{ refs.delivery_date }}</div>
+    {% if supplier.phone %}<div>{{ w.phone }} {{ supplier.phone }}</div>{% endif %}
+    <div>{{ w.tax_id }} {{ supplier.tax_id_alt }} · {{ w.vat_id }} {{ supplier.vat_number }}</div>
+    <div>{{ w.operation_date }}: {{ date_alt }}</div>
+    <div class="muted">{{ w.payment_terms }}</div>
+  </div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

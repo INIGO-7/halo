@@ -1,0 +1,9 @@
+# gen-v4 delta: invoices from suppliers outside the Spanish VAT area, in USD, GBP or CHF, that charge no VAT.
+# Labels carry vat_rate "0" in lines and tax_breakdown and regime_notes no_sujeto or inversion_sujeto_pasivo.
+probabilities:
+  no_factura: 0.0
+  foreign_currency: 1.0
+  foreign_reverse_charge: 0.35
+  foreign_zero_legend: 0.6
+  foreign_vat_hidden: 0.5
+  large_amounts: 0.3

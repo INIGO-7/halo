@@ -1,0 +1,14 @@
+# gen-v5 hard delta, total semantics: amounts paid on account or pending after the total, credit notes, charges
+# outside the base; on tickets, tips, loyalty points and wallet top-ups after the total.
+probabilities:
+  rectificativa: 0.3
+  other_charges: 0.2
+  combo: 0.5
+  ticket_tip: 0.7
+layout_params:
+  invoice:
+    after_total: {none: 30, on_account: 35, pending: 35}
+  ticket:
+    loyalty: {none: 20, points: 30, wallet: 30, top_up: 20}
+    tip_in_slip: {true: 70, false: 30}
+hard_share: 0.3

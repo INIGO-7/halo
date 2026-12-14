@@ -1,0 +1,52 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set sep = p.separator * 64 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3mm 6mm; font-size: {{ p.font_size * (0.82 if p.width_mm == 58 else 1.0) }}pt; line-height: 1.25; }
+.sep { overflow: hidden; white-space: nowrap; color: #333; }
+.hdr { text-align: {{ p.align_header }}; }
+.name { font-weight: bold; font-size: 1.15em; }
+td, th { padding: 0 1px; overflow-wrap: normal; }
+td + td, th + th { padding-left: 1.5mm; }
+th { font-weight: normal; border-bottom: 1px dashed #444; }
+</style></head><body>
+<div class="hdr">
+  {{ b.masthead(supplier) }}
+  <div class="name">{{ supplier.name }}</div>
+  {% if supplier.tax_id %}<div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>{% endif %}
+  {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+  {% if supplier.phone %}<div>{{ w.phone }} {{ supplier.phone }}</div>{% endif %}
+</div>
+<div class="sep">{{ sep }}</div>
+<div class="c strong">{{ title_upper }}</div>
+{% if number %}<div>{{ w.number }}: <span class="nw">{{ number }}</span></div>{% endif %}
+<div>{{ w.date }}: <span class="nw">{{ date }} {{ refs.codes.time }}</span></div>
+<div class="sep">{{ sep }}</div>
+<table>
+  <thead><tr><th style="text-align:left">{{ w.qty }}</th><th style="text-align:left">{{ w.article }}</th><th class="num">{{ w.unit_price }}</th>{% if p.vat_codes %}<th></th>{% else %}<th class="num">{{ w.vat }}</th>{% endif %}<th class="num">{{ w.amount }}</th></tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    {% if p.width_mm == 58 %}
+    <tr><td colspan="5">{{ ln.description }}</td></tr>
+    <tr><td>{{ ln.qty }}</td><td>x</td><td class="num">{{ ln.unit_price }}</td><td class="num">{{ ln.vat_code if p.vat_codes else ln.vat }}</td><td class="num">{{ ln.amount_num }}</td></tr>
+    {% else %}
+    <tr><td>{{ ln.qty }}</td><td>{{ ln.description }}</td><td class="num">{{ ln.unit_price }}</td><td class="num">{{ ln.vat_code if p.vat_codes else ln.vat }}</td><td class="num">{{ ln.amount_num }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="sep">{{ sep }}</div>
+{{ b.ticket_total(d) }}
+<div>{{ w.vat_included }}</div>
+<div class="sep">{{ sep }}</div>
+<table>
+  <tr>{% if p.vat_codes %}<th></th>{% endif %}<th class="num">{{ w.vat }}</th><th class="num">{{ w.base }}</th><th class="num">{{ w.vat_amount }}</th></tr>
+  {% for r in tax_rows %}<tr>{% if p.vat_codes %}<td>{{ r.code }}</td>{% endif %}<td class="num">{{ r.rate }}</td><td class="num">{{ r.base }}</td><td class="num">{{ r.vat }}</td></tr>{% endfor %}
+</table>
+<div class="sep">{{ sep }}</div>
+<div>{{ payment }}</div>
+{{ b.card_slip(d) }}
+{{ b.date_noise(d) }}
+<div class="c" style="margin-top:3mm">{{ w.thanks }}</div>
+</body></html>

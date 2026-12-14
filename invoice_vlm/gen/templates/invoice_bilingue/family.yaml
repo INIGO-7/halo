@@ -1,0 +1,26 @@
+kind: invoice_en
+split: train
+params:
+  font: ["Liberation Sans", "DejaVu Sans", "Noto Sans", "Lato", "Liberation Serif", "Nimbus Sans", "Liberation Sans Narrow"]
+  accent: ["#1f4e79", "#222222", "#2e6b3a", "#7a1f1f", "#4b4b4b", "#00737a"]
+  caption_layout: [slash, stacked]
+  boxed_meta: [true, false]
+  per_rate_totals: [false, true]
+words:
+  title: ["FACTURA / INVOICE", "Factura / Invoice", "INVOICE / FACTURA", "Factura comercial / Commercial invoice"]
+  number: ["Nº factura / Invoice No.", "Número / Number", "Factura nº / Invoice #"]
+  date: ["Fecha / Date", "Fecha de emisión / Issue date", "Fecha factura / Invoice date"]
+  due: ["Vencimiento / Due date", "Fecha de pago / Payment due"]
+  customer: ["Cliente / Bill to", "Facturar a / Invoice to", "Destinatario / Customer"]
+  supplier: ["Emisor / From", "Proveedor / Supplier"]
+  description: ["Concepto / Description", "Descripción / Description", "Servicio / Service"]
+  qty: ["Cant. / Qty", "Unidades / Units", "Cantidad / Quantity"]
+  unit_price: ["Precio / Unit price", "Precio unit. / Rate"]
+  vat: ["IVA / VAT", "Impuesto / Tax", "% IVA / VAT %"]
+  amount: ["Importe / Amount", "Total línea / Line total"]
+  base: ["Base / Net", "Base imponible / Taxable amount"]
+  vat_amount: ["Cuota / VAT amount", "IVA / Tax amount"]
+  subtotal: ["Subtotal", "Base imponible / Net total", "Total sin impuestos / Total excl. tax"]
+  vat_total: ["IVA / VAT", "Total impuestos / Total tax"]
+  total: ["TOTAL", "Total a pagar / Amount due", "Total factura / Invoice total"]
+  customer_code: ["Cód. cliente / Account no.", "Ref. cliente / Customer ID"]

@@ -1,0 +1,230 @@
+{# Building blocks shared by invoice families. Every value arrives formatted (layout.build_context). #}
+
+{% macro base_css(p, density, page="A4") -%}
+@page { {% if page %}size: {{ page }}; {% endif %}margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "{{ p.font }}", sans-serif;
+  font-size: {{ [p.font_size * {"normal": 1.0, "compact": 0.86, "tight": 0.74}[density], 6.5] | max }}pt;
+  line-height: {{ {"normal": 1.35, "compact": 1.22, "tight": 1.12}[density] }};
+  color: #1a1a1a;
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: {{ {"normal": "4px 6px", "compact": "2px 5px", "tight": "1px 4px"}[density] }}; vertical-align: top; }
+.num { text-align: right; white-space: nowrap; }
+th.num { white-space: normal; overflow-wrap: normal; }
+.muted { color: #555; }
+.strong { font-weight: bold; }
+.nw { white-space: nowrap; }
+.kv { display: flex; justify-content: space-between; gap: 2mm; }
+.c { text-align: center; }
+.total-line { display: flex; justify-content: space-between; gap: 2mm; font-weight: bold; font-size: 1.1em; transform: scaleY(1.9); transform-origin: 0 0; margin: 1mm 0 1.6em; }
+.slip { border-top: 1px dashed #333; margin-top: 2mm; padding-top: 1mm; }
+{% if p.footer_style is defined -%}
+{% if page -%}
+body { min-height: 296mm; display: flex; flex-direction: column; }
+body > table { align-self: flex-start; }
+.page-end { margin-top: auto; }
+{% else -%}
+.page-end { margin-top: 8mm; }
+{% endif -%}
+.page-end { font-size: .74em; color: #666; line-height: 1.35; }
+.page-end > div + div { margin-top: 1mm; }
+.page-end .bank { color: #333; font-size: 1.1em; }
+.page-end .legal-id { color: #222; font-size: 1.15em; }
+.page-end .pager { text-align: right; }
+.foot-rule { border-top: 1px solid #ccc; padding-top: 2mm; }
+.foot-center { border-top: 1px solid #aaa; padding-top: 2mm; text-align: center; }
+.foot-center .pager { text-align: center; }
+.foot-band { border-top: 2px solid {{ p.accent }}; padding-top: 2mm; }
+{% endif -%}
+.with-logo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2mm 4mm; text-align: left; }
+.with-logo > div:last-child { flex: 1 1 42mm; min-width: 42mm; }
+.logo-box { flex: 0 0 auto; background: #fff; padding: 1.2mm; border-radius: 1mm; }
+.logo-box svg { display: block; max-width: 45mm; height: auto; }
+.brand-name { font-weight: bold; font-size: 1.45em; letter-spacing: .3px; }
+.masthead-logo { margin: 0 auto 1.5mm; }
+.masthead-logo svg { display: inline-block; max-width: 70%; max-height: 18mm; height: auto; width: auto; filter: grayscale(1) contrast(1.4); }
+{%- endmacro %}
+
+{% macro party(title, pt, w, cls="party") -%}
+<div class="{{ cls }}">
+  {% if title %}<div class="party-title">{{ title }}</div>{% endif %}
+  {% if pt.logo %}<div class="with-logo"><div class="logo-box">{{ pt.logo | safe }}</div><div>{% endif %}
+  {% if pt.brand %}<div class="brand-name">{{ pt.brand }}</div>{% endif %}
+  {% if not pt.name_in_footer %}<div class="party-name">{{ pt.name }}</div>{% endif %}
+  {% if not (pt.tax_id_in_footer or pt.tax_id_in_grid) %}<div>{% if not pt.tax_id_bare %}{{ w.tax_id }}: {% endif %}<span class="nw">{{ pt.tax_id }}</span></div>{% endif %}
+  {% for a in pt.address_lines %}<div>{{ a }}</div>{% endfor %}
+  {% if pt.phone %}<div class="muted">{{ w.phone }} {{ pt.phone }}</div>{% endif %}
+  {% if pt.email %}<div class="muted">{{ pt.email }}</div>{% endif %}
+  {% if pt.logo %}</div></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro masthead(pt) -%}
+{% if pt.logo %}<div class="masthead-logo">{{ pt.logo | safe }}</div>{% endif %}
+{% if pt.brand %}<div class="brand-name">{{ pt.brand }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro meta_rows(d) -%}
+<tr><td class="muted nw">{{ d.w.number }}</td><td class="strong nw">{{ d.number }}</td></tr>
+{% if d.p.dates_inline and d.due_date %}
+<tr><td class="muted nw">{{ d.w.date }}</td><td><span class="nw">{{ d.date }}</span>&nbsp;&nbsp; <span class="nw">{{ d.w.due }} {{ d.due_date }}</span></td></tr>
+{% else %}
+<tr><td class="muted nw">{{ d.w.date }}</td><td class="nw">{{ d.date }}</td></tr>
+{% if d.due_date %}<tr><td class="muted nw">{{ d.w.due }}</td><td class="nw">{{ d.due_date }}</td></tr>{% endif %}
+{% endif %}
+<tr><td class="muted nw">{{ d.w.payment }}</td><td>{{ d.payment }}</td></tr>
+{% if d.p.show_refs %}
+<tr><td class="muted nw">{{ d.w.order }}</td><td><span class="nw">{{ d.refs.order }}</span> · <span class="nw">{{ d.refs.order_date }}</span></td></tr>
+<tr><td class="muted nw">{{ d.w.delivery_note }}</td><td><span class="nw">{{ d.refs.delivery_note }}</span> · <span class="nw">{{ d.refs.delivery_date }}</span></td></tr>
+<tr><td class="muted nw">{{ d.w.customer_code }}</td><td class="nw">{{ d.refs.customer_code }}</td></tr>
+{% endif %}
+{%- endmacro %}
+
+{% macro page_mark(d, n, t) -%}
+{{ d.w.page_fmt | replace("{n}", n | string) | replace("{t}", t | string) }}
+{%- endmacro %}
+
+{% macro lines_table(d, cls="lines", numbered=false) -%}
+<table class="{{ cls }}">
+  <thead><tr>
+    {% if numbered %}<th class="num">#</th>{% endif %}
+    <th style="text-align:left">{{ d.w.description }}</th>
+    {% if d.show_qty %}<th class="num">{{ d.w.qty }}</th>
+    <th class="num">{{ d.w.unit_price }}</th>{% endif %}
+    {% if d.has_discounts %}<th class="num">{{ d.w.discount }}</th>{% endif %}
+    {% if d.show_line_vat %}<th class="num">{{ d.w.vat }}</th>{% endif %}
+    <th class="num">{{ d.w.amount }}</th>
+  </tr></thead>
+  <tbody>
+  {% set ncols = (1 if numbered else 0) + 2 + (2 if d.show_qty else 0) + (1 if d.has_discounts else 0) + (1 if d.show_line_vat else 0) %}
+  {% for ln in d.lines %}
+    <tr>
+      {% if numbered %}<td class="num muted">{{ loop.index }}</td>{% endif %}
+      <td>{{ ln.description }}</td>
+      {% if d.show_qty %}<td class="num">{{ ln.qty }}</td>
+      <td class="num">{{ ln.unit_price }}</td>{% endif %}
+      {% if d.has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      {% if d.show_line_vat %}<td class="num">{{ ln.vat }}</td>{% endif %}
+      <td class="num">{{ ln.amount }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ d.w.carry }} · {{ page_mark(d, 1, 2) }}</td><td class="num strong">{{ d.carry_forward }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:12mm; border-top: 2px dashed #999;">{{ d.title_upper }} {{ d.number }} ({{ d.w.continued }}) · {{ page_mark(d, 2, 2) }} · {{ d.date_alt }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ d.w.carried }}</td><td class="num strong">{{ d.carry_forward }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro tax_table(d, cls="taxes") -%}
+{% if d.show_vat %}<table class="{{ cls }}">
+  <thead><tr>
+    <th class="num">{{ d.w.base }}</th><th class="num">{{ d.w.vat }}</th><th class="num">{{ d.w.vat_amount }}</th>
+    {% if d.has_surcharge %}<th class="num">{{ d.w.surcharge }}</th><th class="num">{{ d.w.surcharge_amount }}</th>{% endif %}
+  </tr></thead>
+  <tbody>
+  {% for r in d.tax_rows %}
+    <tr>
+      <td class="num">{{ r.base }}</td><td class="num">{{ r.rate }}</td><td class="num">{{ r.vat }}</td>
+      {% if d.has_surcharge %}<td class="num">{{ r.s_rate }}</td><td class="num">{{ r.s_amount }}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>{% endif %}
+{%- endmacro %}
+
+{% macro supplied_rows(d) -%}
+{% for s in d.supplied %}<tr><td>{{ s.description }}</td><td class="num">{{ s.amount }}</td></tr>{% endfor %}
+{% if d.supplied | length > 1 %}<tr><td>{{ d.w.supplied_total }}</td><td class="num">{{ d.supplied_total }}</td></tr>{% endif %}
+{%- endmacro %}
+
+{% macro other_rows(d) -%}
+{% for o in d.other_charges %}<tr><td>{{ o.description }}</td><td class="num">{{ o.amount }}</td></tr>{% endfor %}
+{%- endmacro %}
+
+{% macro totals_rows(d, total_cls="grand") -%}
+<tr><td>{{ d.w.subtotal }}</td><td class="num">{{ d.subtotal }}</td></tr>
+{% if d.global_discount %}<tr><td>{{ d.w.global_discount }} {{ d.global_discount.pct }}</td><td class="num">{{ d.global_discount.amount }}</td></tr>{% endif %}
+<tr><td>{{ d.w.base }}</td><td class="num">{{ d.taxable_base }}</td></tr>
+{% if d.show_vat %}<tr><td>{{ d.w.vat_total }}</td><td class="num">{{ d.vat_total }}</td></tr>{% endif %}
+{% if d.has_surcharge %}<tr><td>{{ d.w.surcharge_total }}</td><td class="num">{{ d.surcharge_total }}</td></tr>{% endif %}
+{% if d.has_payable_split %}<tr class="strong"><td>{{ d.w.gross_total }}</td><td class="num">{{ d.gross_total }}</td></tr>{% endif %}
+{% if d.withholding %}<tr><td>{{ d.w.withholding }} {{ d.withholding.rate }}</td><td class="num">{{ d.withholding.amount }}</td></tr>{% endif %}
+{% if d.supplied %}{{ supplied_rows(d) }}{% endif %}
+{{ other_rows(d) }}
+<tr class="{{ total_cls }}"><td>{{ d.w.total_payable if d.has_payable_split else d.w.total }}</td><td class="num">{{ d.total }}</td></tr>
+{% for label, amount in d.after_total or [] %}<tr><td>{{ label }}</td><td class="num">{{ amount }}</td></tr>{% endfor %}
+{%- endmacro %}
+
+{% macro legends(d, cls="legends") -%}
+<div class="{{ cls }}">
+  {% if d.rectifies %}<div class="strong">{{ d.rectifies }}</div>{% endif %}
+  {% for l in d.legends %}<div>{{ l }}</div>{% endfor %}
+  {% if d.p.date_line %}<div>{{ d.w.date }}: {{ d.date }}{% if d.due_date %} · {{ d.w.due }}: {{ d.due_date }}{% endif %} · {{ d.w.period }}: {{ d.refs.period }}</div>{% endif %}
+  {% if d.p.show_alt_date %}<div class="muted">{{ d.w.operation_date }}: {{ d.date_alt }}. {{ d.w.payment_terms }}</div>{% endif %}
+  {% if not d.currency_in_numbers %}<div class="muted">{{ d.w.currency_note }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro date_noise(d) -%}
+{% if d.p.show_payment_date %}<div>{{ d.w.paid_caption }} {{ d.refs.payment_date }}</div>{% endif %}
+{% if d.p.show_print_date %}<div>{{ d.w.print_caption }}: {{ d.refs.print_date }} {{ d.refs.print_time }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro page_end(d) -%}
+{% set bank = d.p.show_bank and d.payment not in ["Contado", "Tarjeta"] %}
+{% set pages = 2 if d.multipage else 1 %}
+{% set legal_line = d.p.show_footer or d.supplier.tax_id_in_footer %}
+{% if legal_line or bank or d.p.show_page_mark or d.p.show_print_date or d.p.show_payment_date %}
+<div class="page-end foot-{{ d.p.footer_style }}">
+  {{ date_noise(d) }}
+  {% if bank %}<div class="bank">{{ d.w.payment }}: {{ d.payment }} · {{ d.w.iban }}: <span class="nw">{{ d.refs.iban }}</span>{% if d.p.footer_style != "center" %} · {{ d.w.bank_concept }}: {{ d.number }}{% endif %}</div>{% endif %}
+  {% if legal_line %}
+  {% if d.supplier.tax_id_in_registry %}<div class="legal-id">{{ d.supplier.name }} · {{ d.w.registry | replace("{r}", d.register ~ ", " ~ d.w.tax_id ~ " " ~ d.supplier.tax_id) }} · {% else %}
+  <div{% if d.supplier.tax_id_in_footer %} class="legal-id"{% endif %}>{{ d.supplier.name }}{% if d.supplier.is_company %} · {{ d.w.registry | replace("{r}", d.register) }}{% endif %} · {{ d.w.tax_id }} {{ d.supplier.tax_id if d.supplier.tax_id_in_footer else d.supplier.tax_id_alt }} · {% endif %}{{ d.w.vat_id }} {{ d.supplier.vat_number }}{% if d.p.footer_iban and not bank %} · {{ d.w.iban }} {{ d.refs.iban }}{% endif %}</div>
+  {% if d.p.show_privacy %}<div>{{ d.w.privacy }}</div>{% endif %}
+  {% if d.p.show_conditions %}<div>{{ d.w.conditions }}</div>{% endif %}
+  {% endif %}
+  {% if d.p.show_page_mark %}<div class="pager">{{ page_mark(d, pages, pages) }}</div>{% endif %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro card_slip(d, brand=None) -%}
+{% if d.p.show_card_slip and "Tarjeta" in d.payment %}
+<div class="slip">
+  <div class="strong">{{ d.w.card_title }}</div>
+  {% if brand %}<div>{{ brand }}</div>{% endif %}
+  <div>{{ d.w.card_entry_contactless if "contactless" in d.payment else d.w.card_entry_chip }}</div>
+  <div class="nw">**** **** **** {{ d.refs.codes.card_last4 }}</div>
+  <div class="kv"><span>{{ d.w.authorization }}</span><span>{{ d.refs.codes.authorization }}</span></div>
+  <div class="kv"><span>{{ d.w.operation }}</span><span>{{ d.refs.codes.operation }}</span></div>
+  {% if tip_in_slip(d) %}<div class="kv"><span>{{ d.w.slip_amount }}</span><span class="nw">{{ d.gross_total }}</span></div>
+  {% for o in d.other_charges %}<div class="kv"><span>{{ o.description }}</span><span class="nw">{{ o.amount }}</span></div>{% endfor %}
+  <div class="kv strong"><span>{{ d.w.slip_total }}</span><span class="nw">{{ d.total }}{% if not d.currency_in_numbers %} EUR{% endif %}</span></div>
+  {% else %}<div class="kv"><span>{{ d.w.slip_amount }}</span><span class="nw">{{ d.total }}{% if not d.currency_in_numbers %} EUR{% endif %}</span></div>{% endif %}
+  <div class="c">{{ d.w.slip_copy }}</div>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro tip_in_slip(d) -%}
+{{ "1" if d.other_charges and d.p.tip_in_slip and d.p.show_card_slip and "Tarjeta" in d.payment else "" }}
+{%- endmacro %}
+{% macro ticket_total(d) -%}
+{% if tip_in_slip(d) %}<div class="total-line"><span>{{ d.w.total }}</span><span class="nw">{{ d.gross_total }}{% if not d.currency_in_numbers %} EUR{% endif %}</span></div>
+{% else %}{% if d.other_charges %}<div class="kv"><span>{{ d.w.consumption }}</span><span class="nw">{{ d.gross_total }}</span></div>
+{% for o in d.other_charges %}<div class="kv"><span>{{ o.description }}</span><span class="nw">{{ o.amount }}</span></div>{% endfor %}{% endif %}
+<div class="total-line"><span>{{ d.w.total }}</span><span class="nw">{{ d.total }}{% if not d.currency_in_numbers %} EUR{% endif %}</span></div>{% endif %}
+{% if d.loyalty %}{% set y = d.loyalty %}<div class="loyalty">
+{% if y.kind == "points" %}<div class="kv"><span>{{ d.w.loyalty_points }}</span><span>{{ y.points }}</span></div><div class="kv"><span>{{ d.w.loyalty_balance }}</span><span>{{ y.balance }}</span></div>
+{% elif y.kind == "wallet" %}<div class="kv"><span>{{ d.w.wallet_balance }}</span><span class="nw">{{ y.wallet }}</span></div>
+{% else %}<div class="kv"><span>{{ d.w.top_up }}</span><span class="nw">{{ y.top_up }}</span></div>{% endif %}
+</div>{% endif %}
+{%- endmacro %}

@@ -1,0 +1,6 @@
+kind: invoice
+split: train
+params:
+  font: ["Liberation Sans", "DejaVu Sans", "Noto Sans", "Lato"]
+  accent: ["#1f4e79", "#2e6b3a", "#4b4b4b", "#7a1f1f", "#00737a"]
+  rule: ["#bbbbbb", "#999999", "#d0d0d0"]

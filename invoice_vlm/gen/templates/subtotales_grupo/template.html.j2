@@ -1,0 +1,58 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.head { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 2px solid {{ p.accent }}; padding-bottom: 3mm; margin-bottom: 4mm; }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+h1 { margin: 0; font-size: 1.8em; color: {{ p.accent }}; text-align: right; }
+.meta { width: auto; margin-left: auto; } .meta td { padding: 1px 6px; }
+.cust { margin-bottom: 4mm; }
+.party-title { font-size: .78em; text-transform: uppercase; color: #777; }
+.lines th { background: {{ p.accent }}; color: #fff; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #ddd; }
+.lines tr.grp td { background: #eef0f3; font-style: italic; color: #333; border-top: 1px solid #999; border-bottom: 1px solid #999; }
+.bottom { display: flex; gap: 8mm; margin-top: 5mm; align-items: flex-start; }
+.taxes { width: 52%; } .taxes th { border-bottom: 1px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.totals { width: 44%; margin-left: auto; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; color: {{ p.accent }}; border-top: 2px solid {{ p.accent }}; }
+.legends { margin-top: 4mm; font-size: .9em; }
+</style></head><body>
+{% set ncols = 6 if has_discounts else 5 %}
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div><h1>{{ title_upper }}</h1><table class="meta">{{ b.meta_rows(d) }}</table></div>
+</div>
+{% if customer %}<div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+<table class="lines">
+  <thead><tr>
+    <th>{{ w.description }}</th><th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th>
+    {% if has_discounts %}<th class="num">{{ w.discount }}</th>{% endif %}
+    <th class="num">{{ w.vat }}</th><th class="num">{{ w.amount }}</th>
+  </tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    <tr>
+      <td>{{ ln.description }}</td><td class="num">{{ ln.qty }}</td><td class="num">{{ ln.unit_price }}</td>
+      {% if has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      <td class="num">{{ ln.vat }}</td><td class="num">{{ ln.amount }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carry }} · {{ b.page_mark(d, 1, 2) }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:12mm; border-top: 2px dashed #999;">{{ title_upper }} {{ number }} ({{ w.continued }}) · {{ b.page_mark(d, 2, 2) }} · {{ date_alt }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carried }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    {% endif %}
+    {% if loop.index % p.group_size == 0 and not loop.last %}
+    <tr class="grp"><td colspan="{{ ncols }}">{{ p.group_label }} · {{ w.group_range }} {{ loop.index - p.group_size + 1 }}–{{ loop.index }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="bottom">
+  {{ b.tax_table(d) }}
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

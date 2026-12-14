@@ -1,0 +1,71 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% import "_shared/en_blocks.html.j2" as e %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 13mm 16mm 12mm; }
+.letterhead { text-align: {{ p.letterhead_align }}; border-bottom: 3px double {{ p.accent }}; padding-bottom: 3mm; }
+{% if p.letterhead_align == "left" %}.letterhead { display: flex; justify-content: space-between; align-items: flex-end; text-align: left; }{% endif %}
+.lh-name { font-size: 1.8em; font-weight: bold; color: {{ p.accent }}; letter-spacing: .5px; }
+.lh-line { color: #444; }
+.masthead-logo svg { filter: none; max-height: 16mm; }
+.row { display: flex; justify-content: space-between; gap: 10mm; margin: 6mm 0 5mm; {% if p.title_side == "right" %}flex-direction: row-reverse;{% endif %} }
+.to { flex: 0 1 80mm; border: 1px solid #888; padding: 2.5mm 3mm; }
+.party-title { font-weight: bold; text-transform: uppercase; font-size: .85em; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.right { flex: 0 1 75mm; }
+.doc-title { font-size: 1.7em; font-weight: bold; letter-spacing: 2px; margin-bottom: 2mm; color: #111; }
+.meta td { border-bottom: 1px dotted #aaa; }
+.meta td:first-child { font-weight: bold; }
+.lines th { border-top: 1.5px solid #111; border-bottom: 1.5px solid #111; text-align: left; }
+{% if p.borders %}.lines td, .lines th { border: 1px solid #777; }{% else %}.lines tbody tr:last-child td { border-bottom: 1.5px solid #111; }{% endif %}
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: 5mm; }
+.bottom > div:first-child { flex: 1; }
+.totals { width: 46%; align-self: flex-start; }
+.totals td { border-bottom: 1px solid #ddd; }
+.grand td { font-weight: bold; font-size: 1.15em; border-top: 2px solid #111; border-bottom: 3px double #111; }
+.taxes th { border-bottom: 1px solid #111; font-weight: bold; }
+.vat-title { font-weight: bold; margin-bottom: 1mm; }
+.bank { margin-top: 4mm; border: 1px solid #bbb; padding: 2mm 3mm; }
+.notes { margin-top: 4mm; }
+</style></head><body>
+<div class="letterhead">
+  <div>
+    {{ b.masthead(supplier) }}
+    <div class="lh-name">{{ supplier.name }}</div>
+    <div class="lh-line">{{ supplier.address_lines | join(" · ") }}</div>
+  </div>
+  <div class="lh-line">
+    {% if supplier.phone %}{{ w.phone }} {{ supplier.phone }} · {% endif %}{% if supplier.email %}{{ w.email }} {{ supplier.email }}{% endif %}
+    <div>{{ e.tax_caption(d, supplier) }}: <span class="nw">{{ supplier.tax_id }}</span></div>
+  </div>
+</div>
+<div class="row">
+  <div class="to"><div class="party-title">{{ w.customer }}</div>{{ e.customer_lines(d) }}</div>
+  <div class="right">
+    <div class="doc-title">{{ e.title(d) }}</div>
+    <table class="meta">
+      <tr><td>{{ w.number }}</td><td class="nw">{{ number }}</td></tr>
+      <tr><td>{{ w.date }}</td><td class="nw">{{ date }}</td></tr>
+      {% if due_date %}<tr><td>{{ w.due }}</td><td class="nw">{{ due_date }}</td></tr>{% endif %}
+      {% if p.show_refs %}
+      <tr><td>{{ w.customer_code }}</td><td class="nw">{{ refs.customer_code }}</td></tr>
+      <tr><td>{{ w.order }}</td><td class="nw">{{ refs.order }}</td></tr>
+      {% endif %}
+      <tr><td>{{ w.terms_caption }}</td><td>{{ w.payment_terms }}</td></tr>
+      <tr><td>{{ w.currency_caption }}</td><td>{{ currency }}</td></tr>
+    </table>
+  </div>
+</div>
+{{ e.lines_table(d, numbered=p.numbered) }}
+<div class="bottom">
+  <div>
+    {% if show_vat %}<div class="vat-title">{{ w.vat_summary }}</div>{% endif %}
+    {{ e.tax_summary(d) }}
+    {% if p.show_bank %}{{ e.bank(d) }}{% endif %}
+  </div>
+  <table class="totals">{{ e.totals_rows(d) }}</table>
+</div>
+{{ e.notes(d) }}
+{{ e.footer(d) }}
+</body></html>

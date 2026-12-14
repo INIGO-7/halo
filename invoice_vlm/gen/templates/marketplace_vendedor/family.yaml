@@ -1,0 +1,16 @@
+kind: invoice
+split: train
+params:
+  font: ["Liberation Sans", "Noto Sans", "Lato", "DejaVu Sans", "Nimbus Sans"]
+  font_size: [8.5, 9, 9.5, 10]
+  accent: ["#e07b00", "#1a73b8", "#13866f", "#b0245a", "#222f3e"]
+  sold_by_first: [true, false]  # the seller block above or beside the customer
+words:
+  platform: [Zocoweb, Bazarix, Mercadix, Plazanova Market, Lonjix, Kiosko24]
+  sold_by: [Vendido por, Vendedor, Vendido y enviado por, Datos del vendedor]
+  platform_note:
+    - "Factura emitida por el vendedor. {p} actúa únicamente como intermediario en la venta."
+    - "Este documento lo emite el vendedor indicado. {p} no es parte de la compraventa."
+    - "{p} gestiona el cobro en nombre del vendedor. Para devoluciones, consulte su cuenta de {p}."
+  order_caption: [Nº de pedido, Pedido, Número de pedido, Referencia del pedido]
+amount_only_lines: true

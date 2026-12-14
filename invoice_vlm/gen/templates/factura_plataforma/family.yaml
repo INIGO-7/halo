@@ -1,0 +1,8 @@
+kind: invoice
+split: heldout
+params:
+  font: ["Liberation Sans", "Noto Sans", "DejaVu Sans", "Nimbus Sans"]
+  mono: ["DejaVu Sans Mono", "Liberation Mono", "Nimbus Mono PS", "Noto Mono"]
+  font_size: [9, 9.5, 10]
+  accent: ["#2d3e50", "#0e6655", "#34495e", "#5b2c6f", "#7b241c"]
+amount_only_lines: true

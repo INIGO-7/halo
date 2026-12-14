@@ -1,0 +1,24 @@
+kind: ticket
+split: train
+sectors: [transporte]
+sector_exclusive: false
+weight: 6  # about half of the transport tickets
+params:
+  font: {"Noto Sans": 3, "Lato": 2, "DejaVu Sans": 2, "Liberation Sans": 2}
+  font_size: [9, 9.5, 10]
+  width_mm: [72, 80]
+  accent: ["#111111", "#0b6e4f", "#1d4ed8", "#7c3aed", "#e11d48"]
+  dark: [false, false, true]
+  screen: [true]
+  screen_width_px: [1080, 1080, 1170, 1242, 1440]
+  doc_type_by_content: [true]  # a simplified invoice by its base, VAT and total: no title says so
+words:
+  screen_title: [Resumen del viaje, Detalle del trayecto, Tu viaje, Resumen de tu pedido, Recibo del trayecto]
+  ref: [Nº de referencia, Referencia, Nº documento, ID de viaje]
+  breakdown: [Desglose, Detalle del pago, Importe]
+  base: [Base imponible, Base, Importe sin IVA]
+  vat_word: [IVA, "I.V.A."]
+  total: [Total, Total pagado, Importe total, Has pagado]
+  provider: [Servicio prestado por, Operado por, Proveedor del servicio, Emitido por]
+  back: ["‹ Volver", "← Atrás", "Cerrar"]
+  help: [Ayuda, Obtener ayuda, "¿Algún problema con este viaje?"]

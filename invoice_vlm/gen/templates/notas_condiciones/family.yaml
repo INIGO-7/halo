@@ -1,0 +1,12 @@
+kind: invoice
+split: train
+weight: 0.7  # an office template, rarer in real mail than an ERP's output
+params:
+  show_bank: [false]
+  footer_iban: [false]
+  font: ["Liberation Sans", "Noto Sans", "Lato", "DejaVu Sans", "Nimbus Sans", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+  accent: ["#1d4f6b", "#6e2a2a", "#2d5f3f", "#444444", "#5b3f8c"]
+  box_style: [solid, dashed, tinted]
+words:
+  notes_title: [Condiciones de pago, Notas y condiciones, Información de pago, Observaciones]
+amount_only_lines: true

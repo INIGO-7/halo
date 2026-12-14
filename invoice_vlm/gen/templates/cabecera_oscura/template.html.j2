@@ -1,0 +1,54 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 0 0 12mm; }
+.band { background: {{ p.band }}; color: #fff; padding: 11mm 15mm 7mm; display: flex; justify-content: space-between; gap: 10mm; }
+.band .muted { color: #cfd6dd; }
+.band .party-name { font-weight: bold; font-size: 1.35em; }
+.band .doc-title { font-size: 1.7em; font-weight: bold; letter-spacing: 1px; }
+.band table td { padding: 1px 0 1px 8px; }
+.band .r { text-align: right; }
+.main { padding: 0 15mm; flex: 1; display: flex; flex-direction: column; }
+.main > table { align-self: flex-start; }
+.cust { margin: 6mm 0 5mm; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.lines th { background: #eceff1; color: {{ p.accent }}; border-bottom: 2px solid {{ p.accent }}; }
+.lines tbody tr { border-bottom: 1px solid #ddd; }
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: 6mm; }
+.taxes th { font-weight: normal; color: #444; border-bottom: 1px solid {{ p.accent }}; }
+.totals { width: 40%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; background: {{ p.band }}; color: #fff; }
+.legends { margin-top: 6mm; font-size: .9em; }
+</style></head><body>
+<div class="band">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div class="r">
+    <div class="doc-title">{{ title_upper }}</div>
+    <table style="width:auto; margin-left:auto">
+      <tr><td class="muted">{{ w.number }}</td><td class="strong nw">{{ number }}</td></tr>
+      <tr><td class="muted">{{ w.date }}</td><td class="nw">{{ date }}</td></tr>
+      <tr><td class="muted">{{ w.order }}</td><td class="nw">{{ refs.order }}</td></tr>
+    </table>
+  </div>
+</div>
+<div class="main">
+  <div class="cust">{{ b.party(w.customer, customer, w, "customer") }}</div>
+  <table class="meta" style="width:auto; margin-bottom: 4mm">
+    {% if due_date %}<tr><td class="muted">{{ w.due }}</td><td class="nw">{{ due_date }}</td></tr>{% endif %}
+    <tr><td class="muted">{{ w.payment }}</td><td>{{ payment }}</td></tr>
+    {% if p.show_refs %}
+    <tr><td class="muted">{{ w.delivery_note }}</td><td class="nw">{{ refs.delivery_note }} · {{ refs.delivery_date }}</td></tr>
+    <tr><td class="muted">{{ w.customer_code }}</td><td class="nw">{{ refs.customer_code }}</td></tr>
+    {% endif %}
+  </table>
+  {{ b.lines_table(d) }}
+  <div class="bottom">
+    <div style="width:55%">{{ b.tax_table(d) }}</div>
+    <table class="totals">{{ b.totals_rows(d) }}</table>
+  </div>
+  {{ b.legends(d) }}
+  {{ b.page_end(d) }}
+</div>
+</body></html>

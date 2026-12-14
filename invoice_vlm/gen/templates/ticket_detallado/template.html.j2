@@ -1,0 +1,47 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set sep = p.separator * 64 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3mm 6mm; font-size: {{ p.font_size * (0.82 if p.width_mm == 58 else 1.0) }}pt; line-height: 1.25; }
+.sep { overflow: hidden; white-space: nowrap; color: #333; }
+.hdr { text-align: {{ p.align_header }}; }
+.name { font-weight: bold; font-size: 1.15em; }
+td, th { padding: 0 1px; }
+th { font-weight: normal; text-align: left; }
+.item { margin-top: 1mm; }
+.l2 { display: flex; justify-content: space-between; gap: 2mm; padding-left: 3mm; }
+</style></head><body>
+<div class="hdr">
+  {{ b.masthead(supplier) }}
+  <div class="name">{{ supplier.name }}</div>
+  {% if supplier.tax_id %}<div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>{% endif %}
+  {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+  {% if supplier.phone %}<div>{{ w.phone }} {{ supplier.phone }}</div>{% endif %}
+</div>
+<div class="sep">{{ sep }}</div>
+<div class="c strong">{{ title_upper }}</div>
+{% if number %}<div class="kv"><span>{{ w.number }}:</span><span class="nw">{{ number }}</span></div>{% endif %}
+<div class="kv"><span>{{ w.date }}:</span><span class="nw">{{ date }} {{ refs.codes.time }}</span></div>
+<div class="sep">{{ sep }}</div>
+{% for ln in lines %}
+<div class="item">
+  <div>{{ ln.description }}</div>
+  <div class="l2"><span class="nw">{{ ln.qty }} x {{ ln.unit_price }}{% if has_discounts and ln.discount %} -{{ ln.discount }}{% endif %}{% if not p.vat_codes %} {{ ln.vat }}{% endif %} =</span><span class="nw strong">{{ ln.amount_num }}{% if p.vat_codes %} {{ ln.vat_code }}{% endif %}</span></div>
+</div>
+{% endfor %}
+<div class="sep">{{ sep }}</div>
+{{ b.ticket_total(d) }}
+<div>{{ w.vat_included }}</div>
+<div class="sep">{{ sep }}</div>
+<table>
+  <tr>{% if p.vat_codes %}<th>{{ w.vat_code_head }}</th>{% endif %}<th class="num">{{ w.vat }}</th><th class="num">{{ w.base }}</th><th class="num">{{ w.vat_amount }}</th>{% if has_surcharge %}<th class="num">{{ w.surcharge_short }}</th><th class="num">{{ w.surcharge_amount_short }}</th>{% endif %}</tr>
+  {% for r in tax_rows %}<tr>{% if p.vat_codes %}<td>{{ r.code }}</td>{% endif %}<td class="num">{{ r.rate }}</td><td class="num">{{ r.base }}</td><td class="num">{{ r.vat }}</td>{% if has_surcharge %}<td class="num">{{ r.s_rate }}</td><td class="num">{{ r.s_amount }}</td>{% endif %}</tr>{% endfor %}
+</table>
+<div class="sep">{{ sep }}</div>
+<div class="kv"><span>{{ w.payment }}</span><span>{{ payment }}</span></div>
+{{ b.card_slip(d) }}
+{{ b.date_noise(d) }}
+{{ b.legends(d) }}
+<div class="c" style="margin-top:3mm">{{ w.thanks }}</div>
+</body></html>

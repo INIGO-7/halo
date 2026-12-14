@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Qwen3.5-35B-A3B reads Spanish invoices and receipts into schema-v2 JSON, LoRA SFT on synthetic documents with Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trains Qwen/Qwen3.5-35B-A3B to turn an image of a Spanish invoice, simplified invoice or receipt into one JSON object of a fixed schema (schema v2: document type, issuer and customer with tax IDs, dates, VAT lines, withholding, other charges, totals, currency), or to mark it no_factura when it is not one. The training data is 32,000 fully synthetic documents from our generator (invoice_vlm/gen): digital, scanned and photographed renders, with the prompt invoice_vlm/prompt_v4.txt. The generator's distribution was tuned with aggregate statistics only from private real documents, which are never published. Training is LoRA SFT with Halo 1.3.1 at EP8 on 8 H200 (Modal): 1,000 steps, global batch 32, learning rate 1e-4, LoRA r32 alpha 64 on full attention, the GatedDeltaNet projections and the routed experts, merged into a full checkpoint on save. invoice_vlm/eval scores a model field by field and per document (doc_exact). A Qwen/Qwen3.5-9B LoRA variant, trained on the same data, is kept for local use."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -55,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash competition/eval/run.sh INIGOGGLLTN-00/qwen3.5-35b-a3b-invoices-es 0 INIGOGGLLTN-00/invoices-es-synthetic-eval"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 4     # How long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,27 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "doc_exact on a 300-document held-out synthetic eval set (10 template families unseen in training)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "%"
+  baseline: 84.7    # base Qwen/Qwen3.5-35B-A3B. Headline number WITHOUT your change (base commit, or the base model)
+  value: 98.5       # The same WITH it
+  repeats: 3     # How many times you measured each side. At least 3.
+  seed: 0
+  conditions: "Greedy decoding (temperature 0), thinking off, vLLM 0.32.0 in Halo's public image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1, image budget 3.2 MP (max_pixels 3211264), prompt_v4, 1xH200, concurrency 32. Mean of seeds 0, 1 and 2 per side. Under greedy decoding the seed changes no sampling: it goes to the vLLM engine and with every request, so the seed-to-seed spread (0.35 points base, 0.08 ours) is the server's floating-point reduction order under concurrent batching. doc_exact is channel-weighted (digital 0.7, scan 0.2, photo 0.1); documents marked illegible are excluded."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:          # every point is doc_exact in % unless the label names another benchmark
+    - {label: "official eval, seed 0", baseline: 84.5, value: 98.5}
+    - {label: "official eval, seed 1", baseline: 84.8, value: 98.5}
+    - {label: "official eval, seed 2", baseline: 84.8, value: 98.5}
+    - {label: "realtest2, 137 legible real Spanish documents (private, measured once, prompt_v4 both sides)", baseline: 75.7, value: 87.9}
+    - {label: "dev real test, 140 legible real Spanish documents (private; base with prompt_v3, ours with prompt_v4)", baseline: 73.1, value: 83.4}
+    - {label: "s201, 300 synthetic documents of held-out families (base with prompt_v3 at 1.0 MP, ours with prompt_v4 at 3.2 MP)", baseline: 86.3, value: 98.2}
+    - {label: "IFEval strict prompt-level, 300 items (general-capability check)", baseline: 86.0, value: 85.0}
+    - {label: "GSM8K test flexible extract, 300 items (general-capability check)", baseline: 92.0, value: 93.0}
+    - {label: "MMLU, 9 items x 57 subjects (general-capability check; read as no regression)", baseline: 61.2, value: 69.4}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +112,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/INIGOGGLLTN-00/qwen3.5-35b-a3b-invoices-es"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "competition/experiments/configs/sft-final-35b.yaml"            # path of the Halo config you trained with
+  command: "python -m invoice_vlm.modal_submit --config sft-final-35b.yaml --gpu H200 --nproc 8 --overrides=\"--save_steps=500 --output_dir=/mnt/halo/checkpoints/sft-final-35b-002\""           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/INIGOGGLLTN-00/invoices-es-synthetic"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "invoice_vlm/gen"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  eval_command: "bash competition/eval/run.sh INIGOGGLLTN-00/qwen3.5-35b-a3b-invoices-es 0 INIGOGGLLTN-00/invoices-es-synthetic-eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/INIGOGGLLTN-00/invoices-es-synthetic-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/iFerSlashV1/status/2132380511498547451"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -121,8 +130,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal ran every GPU job. Training: the final Qwen3.5-35B-A3B run at EP8 on 8 H200 (1.08 h, about 8.6 H200-hours), a cancelled first attempt of it (about 2.5 H200-hours), the Qwen3.5-9B LoRA variant on 2 H200 (3.36 h, about 6.7 H200-hours), and the smoke and earlier SFT runs. Evaluation: every model served with vLLM on 1 H200 or H100 (official eval, real and synthetic test sets, lm-eval checks), plus the live demo endpoint. Spend: 189.37 USD of Modal credits metered after the final runs, plus about 9 USD estimated for the final evals, so about 198 USD in all, roughly 31 GPU-hours at the ~6.4 USD per H200-hour Modal billed with CPU and memory."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/INIGOGGLLTN-00/invoices-es-halo"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -139,7 +148,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -149,18 +158,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: []  # not submitted: the sessions read documents under NDA (see notes)
+builds_on: []       # Anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/INIGOGGLLTN-00/invoices-es-halo"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/experiments/reports/final-results.md", "competition/experiments/ledger.jsonl", "competition/experiments/reports", "competition/eval"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Codex", model: "gpt-6.3-astra"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The training data is procedural: Faker, layout templates, HTML rendering and scan and photo degradation, with no language model writing any of it (invoice_vlm/gen/catalog_llm.py can add language-model catalogs, and the final data was built without them). Private real documents tuned the generator through aggregate statistics only; no real document, label or prediction is in this repository or on HuggingFace. A Qwen/Qwen3.5-9B LoRA variant on the same data (competition/experiments/configs/sft-final-9b.yaml) is kept for local use. Agent trajectories are not submitted: the coding sessions read real client documents under NDA (to label and score the private real test sets), so the transcripts hold that content verbatim, and redacting secrets would not remove it. Every number comes from competition/experiments/reports/final-results.md."           # free form: anything else the judges should know
+limitations: "Spanish documents only, and one page per document. The training documents are synthetic, so layouts, fonts and capture conditions the generator does not cover can still fail; documents illegible at about 3.2 MP were left out of training and out of the headline score. The real test sets (the dev set used to pick the checkpoint, and realtest2) are private and not published. The merged 35B-A3B checkpoint needs one H200, or two 80 GB GPUs with tensor parallelism; the 9B variant is the local option."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3.5-35B-A3B"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

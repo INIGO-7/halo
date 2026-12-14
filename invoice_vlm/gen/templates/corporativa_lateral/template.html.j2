@@ -1,0 +1,44 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+.page { display: flex; min-height: 296mm; {% if p.side == "right" %}flex-direction: row-reverse;{% endif %} }
+.side { width: 58mm; background: {{ p.accent }}; color: #fff; padding: 14mm 6mm; font-size: .92em; }
+.side .party-name { font-size: 1.2em; font-weight: bold; margin-bottom: 3mm; word-break: break-word; }
+.side .muted { color: #cfd8e3; }
+.side .k { margin-top: 8mm; font-size: .78em; letter-spacing: 1.5px; text-transform: uppercase; color: #cfd8e3; border-top: 1px solid rgba(255,255,255,.4); padding-top: 2mm; }
+.side .party-title { display: none; }
+.main { flex: 1; display: flex; flex-direction: column; padding: {{ {'normal': '14mm 12mm 12mm 10mm', 'compact': '8mm 10mm 6mm 8mm', 'tight': '5mm 8mm 4mm 7mm'}[density] }}; min-width: 0; }
+h1 { margin: 0; font-size: 2em; color: {{ p.accent }}; font-weight: bold; }
+.sub { color: #666; margin: 1mm 0 6mm; }
+.cust { border-left: 3px solid {{ p.accent }}; padding-left: 4mm; margin-bottom: 6mm; }
+.party-title { font-size: .8em; text-transform: uppercase; color: #888; letter-spacing: 1px; }
+.party-name { font-weight: bold; font-size: 1.15em; }
+.lines th { text-align: left; border-bottom: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #e6e6e6; }
+.taxes { margin-top: 6mm; font-size: .9em; } .taxes th { color: #777; font-weight: normal; border-bottom: 1px solid #bbb; }
+.totals { width: 70mm; margin: 5mm 0 0 auto; } .totals td { padding: 2px 4px; }
+.grand td { font-weight: bold; font-size: 1.3em; color: {{ p.accent }}; border-top: 2px solid {{ p.accent }}; }
+.legends { margin-top: 5mm; font-size: .88em; }
+{% if density != 'normal' %}.sub { margin-bottom: 2mm; } .cust { margin-bottom: 2mm; } .taxes { margin-top: 2mm; } .totals { margin-top: 2mm; } .legends { margin-top: 2mm; } .side { padding-top: 8mm; }{% endif %}
+</style></head><body>
+<div class="page">
+  <div class="side">
+    {{ b.party(None, supplier, w, "party") }}
+    <div class="k">{{ w.payment }}</div>
+    <div>{{ payment }}</div>
+    {% if due_date %}<div class="k">{{ w.due }}</div><div class="nw">{{ due_date }}</div>{% endif %}
+  </div>
+  <div class="main">
+    <h1>{{ title_upper }}</h1>
+    <div class="sub">{{ w.number }} <b class="nw">{{ number }}</b> &nbsp;·&nbsp; {{ w.date }} <span class="nw">{{ date }}</span></div>
+    <div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>
+    {{ b.lines_table(d) }}
+    {{ b.tax_table(d) }}
+    <table class="totals">{{ b.totals_rows(d) }}</table>
+    {{ b.legends(d) }}
+    {{ b.page_end(d) }}
+  </div>
+</div>
+</body></html>

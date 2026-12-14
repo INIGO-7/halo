@@ -1,0 +1,8 @@
+kind: ticket
+split: train
+desc_max_chars_by_width: {58: 24, 80: 28}
+params:
+  separator: ["-", "=", "."]
+  align_header: [center, left]
+  tip_note: ["Propina no incluida", "PROPINA NO INCLUIDA", "Servicio no incluido"]
+  waiter: ["Camarero 03", "Camarero 07", "Camarero 12", "Sala 2"]

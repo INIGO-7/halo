@@ -1,0 +1,38 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set c = refs.codes %}
+{% set bg = "#121212" if p.dark else "#ffffff" %}
+{% set fg = "#f2f2f2" if p.dark else "#111111" %}
+{% set muted = "#9a9a9a" if p.dark else "#6b6b6b" %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 0 4mm 6mm; background: {{ bg }}; color: {{ fg }}; font-size: {{ p.font_size }}pt; line-height: 1.35; }
+.status { display: flex; justify-content: space-between; font-size: .85em; padding: 1.5mm 0 3mm; font-weight: bold; }
+.nav { color: {{ p.accent if not p.dark else "#8ab4f8" }}; margin-bottom: 2mm; }
+h1 { font-size: 1.45em; margin: 0 0 1mm; }
+.muted { color: {{ muted }}; }
+.card { border-radius: 3mm; background: {{ "#1e1e1e" if p.dark else "#f4f4f5" }}; padding: 3mm; margin: 3mm 0; }
+.row { display: flex; justify-content: space-between; gap: 2mm; margin: .8mm 0; }
+.total { font-weight: bold; font-size: 1.25em; border-top: 1px solid {{ muted }}; padding-top: 1.5mm; margin-top: 1.5mm; }
+.btn { text-align: center; border: 1px solid {{ muted }}; border-radius: 5mm; padding: 1.5mm; margin-top: 4mm; }
+</style></head><body>
+<div class="status"><span>{{ c.time }}</span><span>5G ▮▮▮ 8{{ c.card_last4[-1] }}%</span></div>
+<div class="nav">{{ w.back }}</div>
+<h1>{{ w.screen_title }}</h1>
+<div class="muted">{{ date }} · {{ c.time }}</div>
+<div class="card">
+  {% for ln in lines %}<div class="row"><span>{{ ln.qty }} × {{ ln.description }}</span><span class="nw">{{ ln.amount }}</span></div>{% endfor %}
+  <div class="row muted"><span>{{ payment }}{% if "Tarjeta" in payment %} ···· {{ c.card_last4 }}{% endif %}</span></div>
+</div>
+<div class="strong">{{ w.breakdown }}</div>
+<div class="card">
+  {% for r in tax_rows %}
+  <div class="row"><span>{{ w.base }}{% if tax_rows | length > 1 %} ({{ r.rate }}){% endif %}</span><span class="nw">{{ r.base }}</span></div>
+  <div class="row"><span>{{ w.vat_word }} {{ r.rate }}</span><span class="nw">{{ r.vat }}</span></div>
+  {% endfor %}
+  <div class="row total"><span>{{ w.total }}</span><span class="nw">{{ total }}{% if not currency_in_numbers %} €{% endif %}</span></div>
+</div>
+{% if number %}<div class="row"><span class="muted">{{ w.ref }}</span><span class="nw">{{ number }}</span></div>{% endif %}
+<div class="muted" style="margin-top:2mm">{{ w.provider }} {{ supplier.name }}{% if supplier.tax_id %} · {{ w.tax_id }} <span class="nw">{{ supplier.tax_id }}</span>{% endif %}</div>
+<div class="btn">{{ w.help }}</div>
+</body></html>

@@ -1,0 +1,311 @@
+# Company names of the synthetic invoice generator: a legal name per sector and, for brand_prob of companies, a
+# commercial name that differs from it. Patterns fill {surname} and {surname2} (Faker last names), {place} (the
+# shared places plus the sector's own), {noun}, {adj} (sector lists), {initials} (three letters), {coined}
+# (syllables) and {km} (a road kilometre). Every word here is generic: no real company, chain or brand.
+
+legal_forms: {"S.L.": 0.6, "S.L.U.": 0.14, "S.A.": 0.08, "S.Coop.": 0.04, "C.B.": 0.08, "S.C.": 0.06}
+legal_comma_prob: 0.25  # "Talleres Gil, S.L."
+legal_upper_prob: 0.15  # registry style: "TALLERES GIL S.L."
+
+places:
+  - del Norte
+  - del Sur
+  - de Levante
+  - de Poniente
+  - del Valle
+  - del Río
+  - del Duero
+  - del Tajo
+  - del Ebro
+  - del Guadalquivir
+  - del Cantábrico
+  - de la Sierra
+  - de la Vega
+  - de la Costa
+  - del Campo
+  - del Centro
+  - Ribera
+  - Los Olivos
+  - Las Eras
+  - El Pinar
+  - Los Pinos
+  - La Vega
+  - La Fuente
+  - El Molino
+  - Las Lomas
+  - Valdemar
+  - Montealto
+  - Peñarroja
+  - Fuentesanta
+  - Riosol
+
+sectors:
+  hosteleria:
+    brand_prob: 0.75
+    places: [La Plaza, El Puerto, La Estación, El Mirador, La Alameda, El Paseo, La Esquina, El Rincón]
+    nouns: [Rincón, Mesón, Fogón, Puchero, Candil, Olivo, Almendro, Lagar, Brasero]
+    adjectives: [Viejo, Nuevo, Real, Antiguo, Grande, Central]
+    legal:
+      - Restauración {place}
+      - Hostelería {place}
+      - Restauración {surname} Hnos.
+      - Hostelería {surname} y {surname2}
+      - Explotaciones Hoteleras {place}
+      - Hoteles {place}
+      - Grupo {surname} Restauración
+      - "{initials} Hostelería"
+      - Cafeterías {place}
+    brand:
+      - Bar Restaurante {place}
+      - Bar {place}
+      - Cafetería {place}
+      - Restaurante {noun} {adj}
+      - Mesón {surname}
+      - Casa {surname}
+      - Bar {surname}
+      - Hostal {place}
+      - Hotel {place}
+      - Taberna {noun} {adj}
+      - Asador {place}
+      - El {noun} de {surname}
+
+  gasolinera:
+    brand_prob: 0.7
+    places: [El Cruce, La Rotonda, El Puerto, La Venta, Cuatro Caminos, La Estación]
+    nouns: [Cruce, Parador, Área]
+    adjectives: [Central, Norte, Sur]
+    legal:
+      - Gasolineras {place}
+      - Estaciones de Servicio {place}
+      - Combustibles {place}
+      - Carburantes {surname} e Hijos
+      - Estación de Servicio {surname}
+      - Distribuciones de Gasóleos {place}
+      - Combustibles {surname} y {surname2}
+      - "{initials} Carburantes"
+    brand:
+      - Estación de Servicio {place}
+      - Gasolinera {place}
+      - Área de Servicio {place}
+      - E.S. {place}
+      - Estación de Servicio {surname}
+      - Gasolinera {surname}
+      - Área de Servicio km {km}
+
+  suministros:
+    brand_prob: 0.4
+    places: [Comarcal, Rural]
+    nouns: [Luz, Energía, Electricidad]
+    adjectives: [Verde, Clara, Local, Comarcal, Limpia]
+    legal:
+      - Comercializadora Eléctrica {place}
+      - Electra {place}
+      - Distribuidora Eléctrica {place}
+      - Energías {place}
+      - Suministros Energéticos {place}
+      - Eléctrica {surname} e Hijos
+      - Comercializadora {coined} Energía
+      - "{initials} Energía"
+    brand:
+      - "{coined} Energía"
+      - "{noun} {adj}"
+      - Energía {adj}
+      - "{coined} Luz"
+      - Tu Energía {place}
+
+  profesional:
+    brand_prob: 0.4
+    places: [Centro, Consulting]
+    nouns: [Asesores, Consultores, Gestores, Abogados, Arquitectos]
+    adjectives: [Asociados, Integral, Empresarial, Legal, Fiscal]
+    legal:
+      - Asesores {surname} y Asociados
+      - "{surname} & {surname2} Abogados"
+      - Gestoría {surname}
+      - Asesoría {surname} y {surname2}
+      - Consultores {place}
+      - Despacho {surname} Abogados
+      - "{surname} Arquitectos"
+      - Asesoría Empresarial {place}
+      - "{initials} Consultores"
+      - Gabinete {surname}
+    brand:
+      - Asesoría {surname} & Asociados
+      - Gestoría {place}
+      - "{surname} Abogados"
+      - Asesoría {adj} {place}
+      - Despacho {surname}
+      - "{coined} Asesores"
+      - "{surname} {adj}"
+
+  construccion:
+    brand_prob: 0.35
+    places: [del Valle, de la Sierra]
+    nouns: [Reformas, Obras, Construcciones, Instalaciones]
+    adjectives: [Integrales, Generales, Modernas]
+    legal:
+      - Construcciones {surname} e Hijos
+      - Reformas Hermanos {surname}
+      - Obras y Reformas {place}
+      - Construcciones y Contratas {place}
+      - Excavaciones {surname}
+      - Reformas {surname} y {surname2}
+      - Promociones y Construcciones {place}
+      - "{initials} Obras y Servicios"
+      - Instalaciones {surname}
+    brand:
+      - Reformas Hermanos {surname}
+      - Reformas {surname}
+      - "{noun} {adj} {place}"
+      - Construcciones {place}
+      - Reformas {coined}
+      - "{surname} Reformas"
+
+  comercio_minorista:
+    brand_prob: 0.35
+    places: [Comarcal, Provincial]
+    nouns: [Distribuciones, Almacenes, Comercial, Suministros]
+    adjectives: [Alimentarias, Comarcales, Generales]
+    legal:
+      - Distribuciones {surname}
+      - Almacenes {surname} e Hijos
+      - Comercial {place}
+      - Distribuciones Alimentarias {place}
+      - Almacenes {surname} y {surname2}
+      - Comercial Alimentaria {place}
+      - "{initials} Distribución"
+      - Alimentación {surname} Hnos.
+    brand:
+      - Cash {place}
+      - Almacenes {place}
+      - Distribuciones {surname}
+      - Comercial {surname}
+      - "{coined} Distribución"
+      - Mayorista {place}
+
+  saas_ue:
+    brand_prob: 0.5
+    places: [Cloud, Digital]
+    nouns: [Software, Sistemas, Soluciones]
+    adjectives: [Digitales, Informáticas, Tecnológicas]
+    legal:
+      - Soluciones Informáticas {place}
+      - "{coined} Software"
+      - "{coined} Technologies"
+      - Sistemas {coined}
+      - "{coined} Labs"
+      - Desarrollos Tecnológicos {place}
+      - "{initials} Sistemas"
+    brand:
+      - "{coined}"
+      - "{coined} Cloud"
+      - "{coined} App"
+      - "{coined} Gestión"
+
+  alquiler:
+    brand_prob: 0.15
+    places: [Centro, del Ensanche]
+    nouns: [Inmuebles, Patrimonio, Fincas]
+    adjectives: [Urbanas, Rústicas, Familiares]
+    legal:
+      - Inmuebles {surname}
+      - Patrimonial {place}
+      - Gestión de Inmuebles {place}
+      - Fincas {adj} {place}
+      - Inversiones {surname} y {surname2}
+      - Inmobiliaria {surname} e Hijos
+      - Patrimonios {surname}
+      - "{initials} Inversiones"
+    brand:
+      - Alquileres {place}
+      - Fincas {surname}
+      - Inmobiliaria {place}
+
+  formacion:
+    brand_prob: 0.6
+    places: [Centro, Universitaria]
+    nouns: [Academia, Centro de Estudios, Centro de Formación, Escuela]
+    adjectives: [Nova, Prisma, Atenea, Minerva, Alfa, Delta, Siglo XXI, Activa]
+    legal:
+      - Centro de Estudios {place}
+      - Formación {surname}
+      - Academia {surname} y {surname2}
+      - Enseñanzas {place}
+      - Escuela de Idiomas {place}
+      - Formación y Empleo {place}
+      - "{initials} Formación"
+    brand:
+      - Academia {adj}
+      - Centro de Estudios {adj}
+      - Academia {surname}
+      - Centro de Idiomas {place}
+      - Escuela {adj}
+      - Autoescuela {place}
+      - Academia {coined}
+
+  supermercado:
+    brand_prob: 0.6
+    places: [del Barrio, Centro]
+    nouns: [Supermercado, Autoservicio, Alimentación]
+    adjectives: [Familiar, Económico, Fresco]
+    legal:
+      - Supermercados {surname}
+      - Alimentación {place}
+      - Autoservicios {surname} e Hijos
+      - Hipermercados {place}
+      - Supermercados {surname} y {surname2}
+      - Comercial Alimentaria {surname}
+      - "{initials} Alimentación"
+    brand:
+      - Supermercado {surname}
+      - Autoservicio {place}
+      - Alimentación {surname}
+      - Frutas y Alimentación {place}
+      - Super {surname}
+      - Supermercado {adj}
+
+  peaje:
+    brand_prob: 0.6
+    places: [del Norte, del Sur, de Levante, del Valle, de la Meseta, del Litoral, de la Costa, del Centro, Interior]
+    nouns: [Enlace, Corredor, Eje]
+    adjectives: [Central, Peninsular, Interior, Atlántico, Mediterráneo]
+    legal:
+      - Autopistas {place}
+      - Concesionaria de Autopistas {place}
+      - Autovías y Peajes {place}
+      - Sociedad Concesionaria {place}
+      - Aparcamientos {place}
+      - Aparcamientos {surname}
+      - Gestión de Aparcamientos {place}
+      - "{initials} Parking"
+    brand:
+      - Autopista {place}
+      - "{noun} {adj}"
+      - Parking {place}
+      - Aparcamiento {place}
+      - Autopista {adj}
+
+  transporte:
+    brand_prob: 0.6
+    places: [del Norte, del Sur, de Levante, del Valle, de la Meseta, del Litoral, de la Costa, del Centro, Interior]
+    nouns: [Enlace, Trayecto, Corredor]
+    adjectives: [Rápido, Regional, Interurbano, Peninsular]
+    legal:
+      - Transportes {surname}
+      - Transportes {surname} y {surname2}
+      - Autocares {surname}
+      - Autobuses {place}
+      - Ferrocarriles {place}
+      - Viajeros {place}
+      - "{initials} Movilidad"
+      - Líneas Regulares {place}
+    brand:
+      - "{noun} {adj}"
+      - Autocares {surname}
+      - Bus {adj}
+      - Tren {adj} {place}
+      - "{coined} Bus"
+
+coined:
+  heads: [Nub, Dat, Lum, Vert, Cod, Gest, Clav, Ond, Mir, Tral, Quor, Sel, Brav, Zent, Ulm, Fil, Ner, Vol]
+  tails: [ia, ix, era, um, eo, ika, ant, ova, ios, ara, eta, ex]

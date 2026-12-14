@@ -1,0 +1,15 @@
+kind: invoice_en
+split: train
+weight: 0.4  # an office template, rarer in real mail than an ERP's output
+params:
+  font: ["Liberation Serif", "Nimbus Roman", "C059", "Liberation Sans", "DejaVu Sans", "Nimbus Sans"]
+  accent: ["#1f4e79", "#7a1f1f", "#2e6b3a", "#4b4b4b", "#222222"]
+  letterhead_align: [center, left]
+  title_side: [left, right]
+  borders: [true, false]
+  numbered: [false, true]
+words:
+  title: [INVOICE, TAX INVOICE, VAT INVOICE, Invoice]
+  customer: [Invoice to, Invoice address, Bill to, Customer]
+  date: [Date, Invoice date, Tax point, Date / tax point]
+  terms_caption: [Terms, Payment terms]

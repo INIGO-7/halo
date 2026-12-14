@@ -1,0 +1,65 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% import "_shared/en_blocks.html.j2" as e %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 0; }
+.wrap { display: flex; min-height: 296mm; {% if p.sidebar == "right" %}flex-direction: row-reverse;{% endif %} }
+.side { flex: 0 0 56mm; padding: 14mm 6mm; {% if p.sidebar_fill %}background: {{ p.accent }}; color: #fff;{% else %}border-{{ "right" if p.sidebar == "left" else "left" }}: 2px solid {{ p.accent }};{% endif %} }
+.side .muted { color: {{ "#e8e8e8" if p.sidebar_fill else "#555" }}; }
+.side .block + .block { margin-top: 6mm; }
+.side .cap { text-transform: uppercase; letter-spacing: 1px; font-size: .8em; margin-bottom: 1mm; opacity: .85; }
+.side .party-name { font-weight: bold; font-size: 1.15em; }
+.side .logo-box svg { max-width: 40mm; max-height: 14mm; }
+.main { flex: 1; padding: 14mm 12mm 10mm; display: flex; flex-direction: column; }
+.doc-title { font-size: 2.1em; font-weight: 300; color: {{ p.accent }}; letter-spacing: 1px; }
+.meta { display: flex; gap: 7mm; margin: 3mm 0 6mm; flex-wrap: wrap; }
+.meta .k { color: #666; font-size: .85em; }
+.meta .v { font-weight: bold; }
+.client { margin-bottom: 6mm; }
+.client .party-title { color: #666; text-transform: uppercase; font-size: .8em; letter-spacing: 1px; }
+.client .party-name { font-weight: bold; }
+.lines th { border-bottom: 1.5px solid {{ p.accent }}; color: {{ p.accent }}; }
+.lines td { border-bottom: 1px solid #e3e3e3; }
+.sum { display: flex; justify-content: flex-end; margin-top: 3mm; }
+.sum table { width: 60%; }
+.grand td { font-weight: bold; font-size: 1.15em; color: {{ p.accent }}; border-top: 1.5px solid {{ p.accent }}; }
+.taxes { width: 70%; margin-top: 4mm; } .taxes th { color: #666; font-weight: normal; border-bottom: 1px solid #bbb; }
+.notes { margin-top: 5mm; }
+.page-end { margin-top: auto; font-size: .74em; color: #666; padding-top: 3mm; }
+.page-end .pager { text-align: right; }
+.side .bank { font-size: .95em; }
+.side .bank .muted { display: none; }
+</style></head><body>
+<div class="wrap">
+  <div class="side">
+    <div class="block">
+      {% if supplier.logo %}<div class="logo-box">{{ supplier.logo | safe }}</div>{% endif %}
+      <div class="cap">{{ w.sidebar_title }}</div>
+      {{ e.supplier_lines(d) }}
+    </div>
+    {% if p.show_bank %}<div class="block">{{ e.bank(d) }}</div>{% endif %}
+    <div class="block">
+      <div class="cap">{{ w.terms_caption }}</div>
+      <div>{{ w.payment_terms }}</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="doc-title">{{ e.title(d) }}</div>
+    <div class="meta">
+      <div><div class="k">{{ w.number }}</div><div class="v nw">{{ number }}</div></div>
+      <div><div class="k">{{ w.date }}</div><div class="v nw">{{ date }}</div></div>
+      {% if due_date %}<div><div class="k">{{ w.due }}</div><div class="v nw">{{ due_date }}</div></div>{% endif %}
+      {% if p.show_refs %}<div><div class="k">{{ w.order }}</div><div class="v nw">{{ refs.order }}</div></div>{% endif %}
+      <div><div class="k">{{ w.currency_caption }}</div><div class="v">{{ currency }}</div></div>
+    </div>
+    <div class="client"><div class="party-title">{{ w.customer }}</div>{{ e.customer_lines(d) }}</div>
+    {% if p.show_refs %}<div class="muted" style="margin-bottom:3mm">{{ w.period }}: {{ refs.period }}</div>{% endif %}
+    {{ e.lines_table(d) }}
+    <div class="sum"><table>{{ e.totals_rows(d, per_rate=p.per_rate_totals) }}</table></div>
+    {% if not p.per_rate_totals %}{{ e.tax_summary(d) }}{% endif %}
+    {{ e.notes(d) }}
+    {{ e.footer(d) }}
+  </div>
+</div>
+</body></html>

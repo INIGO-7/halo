@@ -1,0 +1,7 @@
+kind: invoice
+split: train
+weight: 0.7  # an office template, rarer in real mail than an ERP's output
+params:
+  header: [left, right, center]
+  title_style: [upper, mixed]
+amount_only_lines: true

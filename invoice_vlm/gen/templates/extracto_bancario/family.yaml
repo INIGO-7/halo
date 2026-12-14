@@ -1,0 +1,30 @@
+kind: no_factura
+split: train
+nonfiscal_types: [extracto]
+params:
+  show_logo: [false]
+  zebra: [true, false]
+  upper_concepts: [true, false]
+  value_date: [true, false]
+words:
+  title: [EXTRACTO DE CUENTA, Extracto de movimientos, EXTRACTO MENSUAL, Movimientos de la cuenta, Extracto de cuenta corriente]
+  holder: [Titular, TITULAR, Titular de la cuenta]
+  account: [Cuenta, IBAN, Nº de cuenta, Cuenta (IBAN)]
+  product: [Producto, Tipo de cuenta, Modalidad]
+  period: [Periodo, Periodo del extracto, Desde / hasta, Movimientos del periodo]
+  branch: [Oficina, Sucursal, Ofic.]
+  op_date: [F. operación, Fecha, F. oper., Fecha op.]
+  value_date: [F. valor, Valor, Fecha valor]
+  concept: [Concepto, Descripción, Movimiento, Detalle]
+  amount: [Importe, Importe (EUR), Cargo/Abono, Importe €]
+  balance: [Saldo, Saldo (EUR), Saldo disponible, Saldo contable]
+  opening: [Saldo anterior, Saldo inicial, Saldo al inicio del periodo]
+  closing: [Saldo final, Saldo a fecha de extracto, Nuevo saldo, Saldo al cierre]
+  total_in: [Total abonos, Total ingresos, Suma haber]
+  total_out: [Total cargos, Total pagos, Suma debe]
+  page: [Página, Hoja, Pág.]
+  note:
+    - "Le rogamos compruebe los movimientos de este extracto. Si no recibimos su conformidad en un plazo de quince días, lo consideraremos aceptado."
+    - "Este documento tiene carácter informativo. Conserve este extracto con su documentación bancaria."
+    - "Puede consultar el detalle de cada movimiento en su banca a distancia o en cualquiera de nuestras oficinas."
+    - "Los saldos reflejados incluyen las operaciones registradas hasta la fecha de emisión del extracto."

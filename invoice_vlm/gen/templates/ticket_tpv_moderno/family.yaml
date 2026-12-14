@@ -1,0 +1,8 @@
+kind: ticket
+split: train
+desc_max_chars_by_width: {58: 20, 80: 30}
+params:
+  font: ["DejaVu Sans", "Liberation Sans", "Noto Sans"]
+  align_header: [center, left]
+  terminal: ["TPV-01", "TPV-02", "T3", "CAJA 2"]
+  qr: [true, false]

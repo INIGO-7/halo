@@ -1,0 +1,9 @@
+Extrae los datos de esta factura o ticket y responde solo con un objeto JSON válido, sin texto adicional, con exactamente estas claves:
+schema_version ("1"), document_type (factura | factura_simplificada | rectificativa), invoice_number, issue_date (YYYY-MM-DD),
+supplier {name, tax_id}, customer {name, tax_id}, currency ("EUR"),
+lines [{description, quantity, unit_price, discount_pct, vat_rate, amount}],
+tax_breakdown [{vat_rate, base, vat_amount, surcharge_rate, surcharge_amount}],
+withholding {rate, amount}, supplied_expenses, total, regime_notes (exento | inversion_sujeto_pasivo | intracomunitaria | null).
+supplier, customer y withholding son siempre objetos con sus dos claves: si el dato no aparece, pon null en la clave (por ejemplo "customer": {"name": null, "tax_id": null}), nunca null en el objeto entero.
+Importes y porcentajes como texto decimal con punto y sin separador de miles (por ejemplo "1234.56"). NIF/CIF sin espacios ni guiones. Usa null para lo que no aparezca.
+withholding.amount es la retención en positivo, lo que se resta del total. En una rectificativa van en negativo las cantidades, los importes de línea, las bases, las cuotas, la retención y el total; el precio unitario va en positivo.

@@ -1,0 +1,7 @@
+kind: ticket
+split: heldout
+desc_max_chars_by_width: {58: 20, 80: 30}
+params:
+  separator: ["-", "=", "*"]
+  card_brand: ["TARJETA CRÉDITO", "TARJETA DÉBITO", "TARJETA CONTACTLESS", "TARJETA FLOTA"]
+  contactless: [true, false]

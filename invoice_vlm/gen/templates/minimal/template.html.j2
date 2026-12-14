@@ -1,0 +1,39 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '20mm 22mm 14mm', 'compact': '12mm 18mm 8mm', 'tight': '8mm 16mm 6mm'}[density] }}; color: #222; }
+h1 { margin: 0 0 8mm; font-size: 1.5em; font-weight: normal; text-transform: uppercase; color: {{ p.accent }}; }
+.top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; border-top: .5px solid #888; padding-top: 4mm; }
+.lab { color: #888; font-size: .78em; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin: 8mm 0 9mm; }
+table.lines { margin-top: 2mm; }
+.lines th { text-align: left; font-weight: normal; color: #888; font-size: .8em; text-transform: uppercase; letter-spacing: 1px; border-bottom: .5px solid #888; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: .5px solid #e4e4e4; }
+.end { display: flex; justify-content: space-between; margin-top: 7mm; gap: 12mm; }
+.taxes { font-size: .9em; } .taxes th { font-weight: normal; color: #888; border-bottom: .5px solid #888; }
+.totals { width: 62mm; margin-left: auto; } .totals td { padding: 2px 0; border-bottom: .5px solid #eee; }
+.grand td { font-size: 1.35em; font-weight: bold; border-top: .5px solid #222; border-bottom: 0; padding-top: 3px; }
+.legends { margin-top: 8mm; font-size: .85em; color: #666; }
+{% if density != 'normal' %}h1 { margin-bottom: 3mm; } .who { margin: 3mm 0 3mm; } .end { margin-top: 3mm; } .legends { margin-top: 3mm; } .top { padding-top: 2mm; }{% endif %}
+</style></head><body>
+<h1>{{ title }}</h1>
+<div class="top">
+  <div><div class="lab">{{ w.number }}</div><span class="nw strong">{{ number }}</span></div>
+  <div><div class="lab">{{ w.date }}</div><span class="nw">{{ date }}</span></div>
+  <div><div class="lab">{% if due_date %}{{ w.due }}{% else %}{{ w.payment }}{% endif %}</div>{% if due_date %}<span class="nw">{{ due_date }}</span>{% else %}{{ payment }}{% endif %}</div>
+</div>
+<div class="who">
+  <div>{{ b.party(w.supplier, supplier, w, "party") }}</div>
+  <div>{{ b.party(w.customer, customer, w, "party") }}</div>
+</div>
+{{ b.lines_table(d) }}
+<div class="end">
+  <div style="flex:1">{{ b.tax_table(d) }}{% if due_date %}<div class="muted" style="margin-top:2mm">{{ w.payment }}: {{ payment }}</div>{% endif %}</div>
+  <div style="width:64mm"><table class="totals">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

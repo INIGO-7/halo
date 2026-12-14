@@ -1,0 +1,38 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 16mm 17mm; }
+td, th { border: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.15em; }
+.party-title { text-transform: uppercase; letter-spacing: 1px; font-size: .75em; color: #888; margin-bottom: 1mm; }
+.doc-title { font-size: 1.8em; color: {{ p.accent }}; text-transform: uppercase; }
+.meta td { padding: 1px 8px 1px 0; }
+.cust { margin: 9mm 0 7mm; }
+.lines th { color: {{ p.accent }}; font-weight: normal; text-transform: uppercase; font-size: .8em; letter-spacing: .5px; padding-bottom: 3mm; }
+.lines tbody tr:nth-child(even) td { background: {{ p.zebra }}; }
+.lines tr.carry td, .lines tr.pagebreak td { background: none; }
+.lines td { padding-top: {{ {"normal": "5px", "compact": "3px", "tight": "1.5px"}[density] }}; padding-bottom: {{ {"normal": "5px", "compact": "3px", "tight": "1.5px"}[density] }}; }
+.bottom { display: flex; justify-content: space-between; gap: 10mm; margin-top: 8mm; }
+.taxes th { font-weight: normal; color: #777; font-size: .85em; }
+.totals { width: 42%; }
+.grand td { font-weight: bold; font-size: 1.3em; color: {{ p.accent }}; padding-top: 3mm; }
+.legends { margin-top: 8mm; font-size: .9em; color: #444; }
+</style></head><body>
+<div class="head">
+  {{ b.party(w.supplier, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ title_upper }}</div>
+    <table class="meta">{{ b.meta_rows(d) }}</table>
+  </div>
+</div>
+<div class="cust">{{ b.party(w.customer, customer, w, "customer") }}</div>
+{{ b.lines_table(d) }}
+<div class="bottom">
+  <div style="width:52%">{{ b.tax_table(d) }}</div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

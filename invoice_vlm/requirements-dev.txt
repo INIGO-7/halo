@@ -1,0 +1,5 @@
+# Every invoice_vlm test in one environment: the evaluation and generator sets, which pin their shared
+# packages (numpy, pillow, jsonschema, pytest) to the same versions; a mismatch fails the resolve.
+# Run: PYTHONPATH=$PWD uv run --no-project --python 3.12 --with-requirements invoice_vlm/requirements-dev.txt pytest invoice_vlm/tests
+-r requirements-eval.txt
+-r requirements-gen.txt

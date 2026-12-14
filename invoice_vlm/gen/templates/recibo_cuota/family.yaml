@@ -1,0 +1,24 @@
+kind: no_factura
+split: train
+nonfiscal_types: [recibo_cuota]
+params:
+  show_logo: [false]
+  stub: [true, false]
+  frame: [solid, double, dashed]
+words:
+  title: [RECIBO, Recibo de cuota, RECIBO DE CUOTA, Recibo de socio, Justificante de pago de cuota]
+  number: [Recibo nº, Nº recibo, Número, Nº]
+  payer: [Socio/a, Abonado/a, Recibí de, Propietario/a, Pagador]
+  member: [Nº socio, Nº abonado, Nº de socio, Código socio, Finca/puerta]
+  period: [Periodo, Correspondiente a, Periodo de cuota, Cuota de]
+  concept: [Concepto, Detalle, Descripción]
+  amount: [Importe, Euros, Cantidad]
+  total: [TOTAL, Total recibo, Importe total, Son]
+  payment: [Forma de pago, Pago, Cobro mediante]
+  domicile: [Cuenta de cargo, Domiciliado en, IBAN de cargo]
+  stub_title: [Matriz, Talón, Resguardo]
+  exempt_note:
+    - "Cuota no sujeta a IVA."
+    - "Este recibo no es una factura."
+    - "Recibo válido como justificante de pago."
+    - "Las cuotas abonadas no son reembolsables."

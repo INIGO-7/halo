@@ -1,0 +1,57 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% import "_shared/en_blocks.html.j2" as e %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 16mm 16mm 12mm; color: #2a2a33; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; }
+.doc-title { font-size: 1.9em; font-weight: bold; color: #111; }
+.brand { font-weight: bold; font-size: 1.3em; color: {{ p.accent }}; }
+.logo-box svg { max-height: 14mm; max-width: 40mm; }
+.meta { margin-top: 5mm; width: auto; }
+.meta td { padding: 1px 10px 1px 0; }
+.meta td:first-child { color: #6b6b78; }
+.parties { display: flex; gap: 10mm; margin: 7mm 0 6mm; {% if p.meta_side == "right" %}flex-direction: row-reverse; justify-content: flex-end;{% endif %} }
+.parties > div { flex: 0 1 62mm; }
+.party-title { color: #6b6b78; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.headline { font-size: 1.55em; font-weight: bold; margin: 2mm 0 5mm; color: #111; }
+.lines th { color: #6b6b78; font-weight: normal; border-bottom: 1px solid #c9c9d2; }
+.lines td { border-bottom: 1px solid #eeeef2; }
+.sum { display: flex; justify-content: flex-end; margin-top: 4mm; }
+.sum table { width: 52%; }
+.sum td { border-top: 1px solid #eeeef2; }
+.grand td { font-weight: bold; border-top: 1px solid #9a9aa8; }
+.taxes { width: 60%; margin-top: 6mm; } .taxes th { color: #6b6b78; font-weight: normal; border-bottom: 1px solid #c9c9d2; }
+.notes { margin-top: 6mm; }
+.bank { margin-top: 5mm; }
+.portal { margin-top: 4mm; color: {{ p.accent }}; }
+</style></head><body>
+<div class="top">
+  <div>
+    <div class="doc-title">{{ e.title(d) }}</div>
+    <table class="meta">
+      <tr><td>{{ w.number }}</td><td class="nw">{{ number }}</td></tr>
+      <tr><td>{{ w.date }}</td><td class="nw">{{ date }}</td></tr>
+      {% if due_date %}<tr><td>{{ w.due }}</td><td class="nw">{{ due_date }}</td></tr>{% endif %}
+      {% if p.show_refs %}<tr><td>{{ w.customer_code }}</td><td class="nw">{{ refs.customer_code }}</td></tr>{% endif %}
+    </table>
+  </div>
+  <div style="text-align:right">
+    {% if supplier.logo %}<div class="logo-box">{{ supplier.logo | safe }}</div>{% else %}<div class="brand">{{ supplier.name }}</div>{% endif %}
+  </div>
+</div>
+<div class="parties">
+  <div><div class="party-title">{{ w.supplier }}</div>{{ e.supplier_lines(d) }}</div>
+  <div><div class="party-title">{{ w.customer }}</div>{{ e.customer_lines(d) }}</div>
+</div>
+{% if p.headline %}
+<div class="headline">{{ e.money(d, total) }}{% if due_date %} {{ w.headline_due }} {{ due_date }}{% endif %}</div>
+{% endif %}
+{{ e.lines_table(d) }}
+<div class="sum"><table>{{ e.totals_rows(d, per_rate=p.per_rate_totals) }}</table></div>
+{% if p.show_tax_summary or not p.per_rate_totals %}{{ e.tax_summary(d) }}{% endif %}
+{{ e.notes(d) }}
+{% if p.show_bank %}{{ e.bank(d) }}{% else %}<div class="portal">{{ w.pay_online }}</div>{% endif %}
+{{ e.footer(d) }}
+</body></html>

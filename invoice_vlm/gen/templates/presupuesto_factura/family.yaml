@@ -1,0 +1,15 @@
+kind: invoice
+split: train
+weight: 0.4  # an office template, rarer in real mail than an ERP's output
+params:
+  show_bank: [false]
+  footer_iban: [false]
+  font: ["Liberation Sans", "DejaVu Sans", "Noto Sans", "Lato", "Liberation Serif"]
+  accent: ["#1f4e79", "#2e6b3a", "#b35900", "#6a3d9a", "#00737a"]
+  validity: ["30 días", "15 días", "60 días", "3 meses", "hasta fin de mes"]
+  budget_prefix: ["PRE-", "P/", "PTO-", "Pres. "]
+words:
+  budget_ref: [Ref. presupuesto, Presupuesto nº, Ref. de presupuesto]
+  validity: [Validez, Validez de la oferta, Vigencia]
+  notes: [Notas, Observaciones]
+amount_only_lines: true

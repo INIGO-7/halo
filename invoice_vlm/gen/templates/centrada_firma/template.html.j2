@@ -1,0 +1,55 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 12mm 16mm; }
+.head { text-align: center; border-bottom: 2px solid {{ p.accent }}; padding-bottom: 3mm; }
+.head .party-name { font-size: 1.4em; font-weight: bold; color: {{ p.accent }}; }
+.head .party > div { display: inline; margin: 0 1.5mm; }
+.head .party .party-name { display: block; margin-bottom: 1mm; }
+.doc-title { text-align: center; font-size: 1.5em; letter-spacing: 0; margin: 4mm 0 2mm; font-weight: bold; }
+.meta-inline { text-align: center; margin-bottom: 4mm; }
+.meta-inline span { margin: 0 3mm; white-space: nowrap; }
+.meta td { padding: 1px 6px; }
+.row { display: flex; gap: 8mm; margin-bottom: 5mm; }
+.row > * { flex: 1; }
+.box { border: 1px solid #aaa; padding: 3mm; }
+.party-title { font-size: .8em; text-transform: uppercase; color: #666; }
+.box .party-name { font-weight: bold; }
+.lines th { border-top: 1.5px solid {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; }
+.lines tbody tr { border-bottom: 1px dotted #bbb; }
+.bottom { display: flex; gap: 6mm; margin-top: 5mm; align-items: flex-start; }
+.pay { width: 34%; border: 1px dashed #999; padding: 2.5mm; font-size: .9em; }
+.stamp { margin-top: 6mm; height: 16mm; border: 1px solid #ccc; text-align: center; color: #888; font-size: .85em; padding-top: 1mm; }
+.totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.2em; border-top: 2px solid {{ p.accent }}; }
+</style></head><body>
+<div class="head">{{ b.party(None, supplier, w) }}</div>
+<div class="doc-title">{{ title_upper if document_type != "factura" else title }}</div>
+{% if p.meta_layout == "inline" %}
+<div class="meta-inline">
+  <span>{{ w.number }}: <b>{{ number }}</b></span><span>{{ w.date }}: {{ date }}</span>
+  {% if due_date %}<span>{{ w.due }}: {{ due_date }}</span>{% endif %}
+  {% if p.show_refs %}<span>{{ w.order }}: {{ refs.order }}</span><span>{{ w.customer_code }}: {{ refs.customer_code }}</span>{% endif %}
+</div>
+<div class="row">{{ b.party(w.customer, customer, w, "box") if customer else "" }}</div>
+{% else %}
+<div class="row">
+  {% if customer %}{{ b.party(w.customer, customer, w, "box") }}{% endif %}
+  <div class="box"><table class="meta">{{ b.meta_rows(d) }}</table></div>
+</div>
+{% endif %}
+{{ b.lines_table(d) }}
+<div class="bottom">
+  <div style="flex:1">{{ b.tax_table(d) }}</div>
+  <div class="pay">
+    <div class="strong">{{ w.payment }}: {{ payment }}</div>
+    <div>{{ w.iban }} {{ refs.iban }}</div>
+    <div>{{ w.delivery_note }}: {{ refs.delivery_note }} · {{ refs.delivery_date }}</div>
+    <div class="stamp">{{ p.stamp_text }}</div>
+  </div>
+  <table class="totals" style="width:34%">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

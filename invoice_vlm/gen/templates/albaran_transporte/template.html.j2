@@ -1,0 +1,67 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 12mm 12mm; }
+.g { border: 1.5px solid #222; }
+.g td { border: 1px solid #444; }
+.k { font-size: .74em; text-transform: uppercase; color: #444; display: block; }
+.big { font-size: 1.7em; font-weight: bold; letter-spacing: 1px; text-align: center; vertical-align: middle; }
+.lines { margin-top: 3mm; border: 1.5px solid #222; }
+.lines th { background: #ddd; border: 1px solid #444; font-weight: bold; }
+.lines td { border-left: 1px solid #444; border-right: 1px solid #444; }
+.lines tbody tr:nth-child(even) td { background: #f4f4f4; }
+.foot { margin-top: 3mm; }
+.box { display: inline-block; width: 3.2mm; height: 3.2mm; border: 1px solid #222; vertical-align: middle; margin-right: 1.5mm; }
+.hand { font-family: "Z003", "URW Chancery L", cursive; font-size: 1.4em; color: #1c3a8a; }
+</style></head><body>
+<table class="g">
+  <tr>
+    <td style="width:52%" rowspan="2">
+      <span class="k">{{ w.sender }}</span>
+      {{ b.masthead(supplier) }}
+      <b>{{ supplier.name }}</b><br>{{ w.tax_id }}: {{ supplier.tax_id }}{% for a in supplier.address_lines %}<br>{{ a }}{% endfor %}
+      {% if supplier.phone %}<br>{{ w.phone }} {{ supplier.phone }}{% endif %}
+    </td>
+    <td colspan="2" class="big">{{ w.title }}</td>
+  </tr>
+  <tr>
+    <td><span class="k">{{ w.number }}</span><b class="nw">{{ n.number }}</b></td>
+    <td><span class="k">{{ w.date }}</span><span class="nw">{{ f.date(n.date) }}</span></td>
+  </tr>
+  <tr>
+    <td rowspan="2"><span class="k">{{ w.consignee }}</span><b>{{ n.recipient.name }}</b><br>{{ w.tax_id }}: {{ n.recipient.tax_id }}<br>{% for a in n.recipient.address_lines %}{{ a }}<br>{% endfor %}</td>
+    <td><span class="k">{{ w.order }}</span><span class="nw">{{ n.order }}</span></td>
+    <td><span class="k">{{ w.time }}</span>{{ n.time }}</td>
+  </tr>
+  <tr><td colspan="2"><span class="k">{{ w.ship_to }}</span>{{ n.delivery_address | join(", ") }}</td></tr>
+  <tr>
+    <td><span class="k">{{ w.carrier }}</span>{{ n.carrier }}</td>
+    <td><span class="k">{{ w.plate }}</span><span class="nw">{{ n.plate }}</span></td>
+    <td><span class="k">{{ w.packages }} / {{ w.weight }}</span>{{ n.packages }} / {{ f.num(n.weight_kg) }}</td>
+  </tr>
+</table>
+<table class="lines">
+  <thead><tr><th style="width:12%">{{ w.code }}</th><th style="text-align:left">{{ w.description }}</th>
+    {% if p.show_served %}<th class="num">{{ w.ordered }}</th><th class="num">{{ w.served }}</th><th class="num">{{ w.pending }}</th>{% else %}<th class="num">{{ w.qty }}</th>{% endif %}
+    <th>Ud.</th></tr></thead>
+  <tbody>
+  {% for ln in n.lines %}
+    <tr><td class="nw">{{ ln.code }}</td><td>{{ ln.description }}</td>
+      {% if p.show_served %}<td class="num">{{ f.num(ln.quantity) }}</td><td class="num">{{ f.num(ln.quantity) }}</td><td class="num">0</td>{% else %}<td class="num">{{ f.num(ln.quantity) }}</td>{% endif %}
+      <td>{{ ln.unit }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<table class="g foot">
+  <tr>
+    <td style="width:45%">{% for c in [w.check_goods, w.check_packing, w.check_complete] %}<div><span class="box"></span>{{ c }}</div>{% endfor %}<div style="margin-top:2mm">Observaciones:</div><div style="height:12mm"></div></td>
+    <td><span class="k">{{ w.received }}</span>
+      {% if p.filled_receiver %}<div class="hand">{{ n.receiver }}</div><div>DNI {{ n.receiver_id }}</div>{% else %}<div style="height:12mm"></div><div>Nombre y DNI:</div>{% endif %}
+      <div style="margin-top:2mm">{{ w.signature }}:</div><div style="height:14mm"></div>
+    </td>
+  </tr>
+</table>
+</body></html>

@@ -1,0 +1,7 @@
+kind: ticket
+split: train
+desc_max_chars_by_width: {58: 20, 80: 28}
+params:
+  separator: ["-", "=", "*"]
+  align_header: [center, left]
+  slip_brand: ["TARJETA CRÉDITO", "TARJETA DÉBITO", "TARJETA BANCARIA"]

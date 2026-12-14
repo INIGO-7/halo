@@ -1,0 +1,11 @@
+kind: invoice
+split: train
+weight: 0.7  # an office template, rarer in real mail than an ERP's output
+params:
+  font: ["Liberation Sans", "Nimbus Sans", "Noto Sans", "DejaVu Sans", "Liberation Serif", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+  font_size: [7, 7.5, 8]
+  borders: [true, false]
+  show_footer: [true]
+  show_alt_date: [true]
+  show_refs: [true]
+amount_only_lines: true

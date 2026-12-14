@@ -1,0 +1,80 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 6mm 8mm 5mm; }
+.hdr { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; }
+.box { border: 1px solid {{ p.accent }}; padding: 1.2mm 2mm; }
+.supplier .party-name { font-weight: bold; font-size: 1.1em; }
+.cust .party-title { font-size: .8em; text-transform: uppercase; }
+.cust .party-name { font-weight: bold; }
+.ttl { font-weight: bold; font-size: 1.3em; letter-spacing: 2px; }
+.data { width: 100%; margin-top: 1mm; }
+.data th, .data td { border: 1px solid {{ p.accent }}; padding: 0 2px; text-align: left; }
+.data th { background: {{ p.box_fill }}; font-weight: normal; font-size: .8em; }
+.lines { margin-top: 2mm; }
+.lines th { border-top: 1px solid {{ p.accent }}; border-bottom: 1px solid {{ p.accent }}; background: {{ p.box_fill }}; font-weight: normal; text-align: left; padding: 0 3px; }
+.lines th.num { text-align: right; }
+.lines td { padding: 0 3px; vertical-align: top; }
+.lines tr.alb td { font-weight: bold; padding-top: 1.2mm; padding-bottom: .6mm; border-bottom: 1px dotted {{ p.accent }}; }
+.lines tr.alb + tr td { padding-top: .6mm; }
+.bottom { margin-top: auto; padding-top: 3mm; display: flex; gap: 2mm; align-items: flex-end; }
+.bottom > div { flex: 1 1 auto; }
+.sums th, .sums td { border: 1px solid {{ p.accent }}; padding: 1px 3px; text-align: right; }
+.sums th { background: {{ p.box_fill }}; font-weight: normal; font-size: .8em; }
+.sums .grand td { font-weight: bold; font-size: 1.2em; }
+.legends { margin-top: 1.5mm; }
+</style></head><body>
+<div class="hdr">
+  <div class="supplier box">{{ b.party(None, supplier, w, "party") }}</div>
+  <div>
+    <div class="ttl">{{ title_upper }}</div>
+    <table class="data">
+      <tr><th>{{ w.number }}</th><th>{{ w.date }}</th><th>{{ w.customer_code }}</th></tr>
+      <tr><td class="nw strong">{{ number }}</td><td class="nw">{{ date }}</td><td class="nw">{{ refs.customer_code }}</td></tr>
+      <tr><th>{{ w.payment }}</th><th>{{ w.due }}</th><th>{{ w.order }}</th></tr>
+      <tr><td>{{ payment }}</td><td class="nw">{{ due_date if due_date else "-" }}</td><td class="nw">{{ refs.order }}</td></tr>
+    </table>
+  </div>
+  <div></div>
+  {% if customer %}<div class="cust box">{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+</div>
+{% set groups = [p.albaran_groups, n_lines] | min %}
+{% set per = ((n_lines + groups - 1) // groups) %}
+<table class="lines">
+  <thead><tr>
+    <th>Ref.</th><th>{{ w.description }}</th>
+    {% if show_qty %}<th class="num">{{ w.qty }}</th><th>Ud.</th><th class="num">{{ w.unit_price }}</th>{% endif %}
+    {% if has_discounts %}<th class="num">{{ w.discount }}</th>{% endif %}
+    {% if show_line_vat %}<th class="num">{{ w.vat }}</th>{% endif %}
+    <th class="num">{{ w.amount }}</th>
+  </tr></thead>
+  <tbody>
+  {% set ncols = 3 + (3 if show_qty else 0) + (1 if has_discounts else 0) + (1 if show_line_vat else 0) %}
+  {% for ln in lines %}
+    {% if loop.index0 % per == 0 %}
+    {% set g = loop.index0 // per %}
+    <tr class="alb"><td colspan="{{ ncols }}">{{ w.delivery_note }} {% if g == 0 %}{{ refs.delivery_note }} · {{ refs.delivery_date }}{% else %}{{ refs.codes.item_codes[g][:2] }}-{{ refs.codes.item_codes[g][2:] }}{% endif %}</td></tr>
+    {% endif %}
+    <tr>
+      <td class="nw">{{ refs.codes.item_codes[loop.index0] }}</td>
+      <td>{{ ln.description }}</td>
+      {% if show_qty %}<td class="num">{{ ln.qty }}</td>{% set dl = ln.description | lower %}<td>{{ 'KG' if '(kg)' in dl or ' kg' in dl else ('H' if 'hora' in dl else 'UD') }}</td><td class="num">{{ ln.unit_price }}</td>{% endif %}
+      {% if has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      {% if show_line_vat %}<td class="num">{{ ln.vat }}</td>{% endif %}
+      <td class="num">{{ ln.amount }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carry }} · {{ b.page_mark(d, 1, 2) }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:10mm; border-top: 2px dashed #999;">{{ title_upper }} {{ number }} ({{ w.continued }}) · {{ b.page_mark(d, 2, 2) }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carried }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="bottom">
+  <div>{{ b.tax_table(d, "sums") }}{{ b.legends(d) }}</div>
+  <div><table class="sums">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.page_end(d) }}
+</body></html>

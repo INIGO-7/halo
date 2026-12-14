@@ -1,0 +1,8 @@
+# gen-v5 hard delta, tax_breakdown: several VAT rates, surcharge, discounts, per-line rounding, amount-only lines.
+probabilities:
+  mixed_rates: 0.7
+  recargo_mixed_rates: 0.6
+  global_discount: 0.25
+  line_vat_rounding: 0.4
+  amount_only_lines: 0.4
+hard_share: 0.3

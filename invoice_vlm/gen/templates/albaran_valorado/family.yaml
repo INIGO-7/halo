@@ -1,0 +1,11 @@
+kind: invoice
+split: train
+weight: 0.7  # about as many as the unpriced delivery notes labelled no_factura
+params:
+  font: ["Liberation Sans", "DejaVu Sans", "Noto Sans", "Nimbus Sans", "Liberation Serif", "Liberation Sans Narrow", "Nimbus Sans Narrow"]
+  accent: ["#244b6b", "#6d2a2a", "#2a5a3c", "#3a3a3a", "#5c3b86"]
+  doc_title: ["ALBARÁN", "ALBARÁN VALORADO", "Albarán valorado", "NOTA DE ENTREGA VALORADA"]
+  doc_type_by_content: [true]  # an invoice by its prices, VAT and total: no title says so
+words:
+  number: ["Nº", "Número", "Nº documento", "Documento nº"]
+amount_only_lines: true

@@ -1,0 +1,31 @@
+kind: no_factura
+split: train
+nonfiscal_types: [voucher_tpv]
+params:
+  font: {"DejaVu Sans Mono": 3, "Liberation Mono": 3, "Nimbus Mono PS": 2, "Noto Mono": 2, "Liberation Sans Narrow": 1}
+  font_size: [8.5, 9, 9.5, 10]
+  width_mm: [58, 80, 80]
+  accent: ["#000000"]
+  show_logo: {true: 15, false: 85}
+  align_header: [center, left]
+  separator: ["-", "=", "*", " "]
+  entity_on_top: [true, false]
+words:
+  merchant: [COMERCIO, Comercio, Nº comercio, Cód. comercio]
+  terminal: [TERMINAL, Terminal, TPV, Term.]
+  date: [FECHA, Fecha, F.]
+  time: [HORA, Hora, H.]
+  card: [TARJETA, Tarjeta, Nº tarjeta]
+  expiry: [CADUCIDAD, Cad., F. caducidad]
+  authorization: [AUT., Autorización, Nº autorización, AUTORIZACIÓN]
+  reference: [REF. OP., Nº operación, Operación, OPER.]
+  session: [SESIÓN, Sesión, Lote]
+  amount: [IMPORTE, Importe, IMPORTE TOTAL, TOTAL]
+  pin: [PIN VERIFICADO, Verificado por PIN, OPERACIÓN CON PIN]
+  no_signature: [FIRMA NO NECESARIA, No requiere firma, Operación sin firma]
+  contactless: [CONTACTLESS, Sin contacto, OPERACIÓN SIN CONTACTO]
+  chip: [CHIP, Lectura chip, EMV CHIP]
+  keep: [CONSERVE ESTE JUSTIFICANTE, Conserve este comprobante, GUARDE ESTE RESGUARDO, Justificante de pago con tarjeta]
+  copy_client: [COPIA CLIENTE, COPIA PARA EL CLIENTE, "*** CLIENTE ***", Ejemplar cliente]
+  copy_merchant: [COPIA COMERCIO, COPIA PARA EL COMERCIO, "*** COMERCIO ***", Ejemplar comercio]
+  signature_line: ["Firma del titular:", "Firma:", "FIRMA CLIENTE"]

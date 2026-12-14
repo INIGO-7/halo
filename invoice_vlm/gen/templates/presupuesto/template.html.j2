@@ -1,0 +1,54 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm;
+  {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.15em; }
+.title { font-size: 1.6em; font-weight: bold; letter-spacing: 1px; margin: 6mm 0 3mm;
+  {% if p.title_band %}background: {{ p.accent }}; color: #fff; padding: 2mm 3mm;{% else %}color: {{ p.accent }}; border-bottom: 2px solid {{ p.accent }};{% endif %} }
+.info { display: flex; gap: 8mm; }
+.info > div { flex: 1; }
+.info td { padding: 1px 4px; }
+.lines { margin-top: 5mm; }
+.lines th { border-bottom: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+{% if p.borders %}.lines td, .lines th { border: 1px solid #aaa; }{% else %}.lines tbody tr { border-bottom: 1px dotted #bbb; }{% endif %}
+.totals { width: 45%; margin: 5mm 0 0 auto; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.2em; border-top: 2px solid {{ p.accent }}; }
+.cond { margin-top: 5mm; font-size: .92em; }
+.accept { margin-top: 7mm; border: 1px solid #777; padding: 3mm; width: 60%; height: 34mm; }
+.accept .t { font-weight: bold; text-transform: uppercase; font-size: .85em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  {% if customer %}<div style="width:42%">{{ b.party(w.customer, customer, w, "cust") }}</div>{% endif %}
+</div>
+<div class="title">{{ w.title }}</div>
+<div class="info">
+  <table><tr><td class="muted">{{ w.number }}</td><td class="strong nw">{{ n.number }}</td></tr>
+    <tr><td class="muted">{{ w.date }}</td><td class="nw">{{ f.date(n.date) }}</td></tr>
+    <tr><td class="muted">{{ w.valid }}</td><td>{{ n.validity_days }} {{ w.days }} ({{ f.date(n.valid_until) }})</td></tr></table>
+  <table><tr><td class="muted">{{ w.attention }}</td><td>{{ n.contact }}</td></tr>
+    <tr><td class="muted">{{ n.reference_label }}</td><td class="nw">{{ n.reference }}</td></tr>
+    <tr><td class="muted">{{ w.execution }}</td><td>{{ n.execution_weeks }} semanas</td></tr></table>
+</div>
+<table class="lines">
+  <thead><tr>{% if p.numbered %}<th class="num">#</th>{% endif %}<th style="text-align:left">{{ w.description }}</th><th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th><th class="num">{{ w.vat }}</th><th class="num">{{ w.amount }}</th></tr></thead>
+  <tbody>
+  {% for ln in n.lines %}
+    <tr>{% if p.numbered %}<td class="num muted">{{ loop.index }}</td>{% endif %}<td>{{ ln.description }}{% if ln.discount_pct is not none %} (dto. {{ f.pct(ln.discount_pct) }}){% endif %}</td><td class="num">{{ f.num(ln.quantity) }}</td><td class="num">{{ f.num(ln.unit_price) }}</td><td class="num">{{ f.pct(ln.vat_rate) }}</td><td class="num">{{ f.money(ln.amount) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<table class="totals">
+  <tr><td>{{ w.subtotal }}</td><td class="num">{{ f.money(n.subtotal) }}</td></tr>
+  {% for r in n.tax_rows %}<tr><td>{{ w.vat }} {{ f.pct(r.rate) }} s/ {{ f.num(r.base) }}</td><td class="num">{{ f.money(r.vat) }}</td></tr>{% endfor %}
+  <tr class="grand"><td>{{ w.total }}</td><td class="num">{{ f.money(n.total) }}</td></tr>
+  {% if n.advance_pct %}<tr><td>{{ w.advance }} ({{ f.pct(n.advance_pct) }})</td><td class="num">{{ f.money(n.advance_amount) }}</td></tr>{% endif %}
+</table>
+<div class="cond">{{ w.conditions }}</div>
+<div class="accept"><div class="t">{{ w.accept_title }}</div><div>{{ w.accept_text }}</div></div>
+</body></html>

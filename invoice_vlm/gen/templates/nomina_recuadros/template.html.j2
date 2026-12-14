@@ -1,0 +1,86 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 12mm 13mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm;
+  {% if p.header == "right" %}flex-direction: row-reverse;{% endif %}
+  {% if p.header_band %}background: {{ p.accent }}; color: #fff; padding: 4mm; margin: -12mm -13mm 4mm; padding: 8mm 13mm 4mm;{% else %}border-bottom: 2px solid {{ p.accent }}; padding-bottom: 3mm; margin-bottom: 4mm;{% endif %} }
+.head .party-name { font-weight: bold; font-size: 1.15em; }
+.head .muted { color: inherit; opacity: .85; }
+.doc { text-align: right; }
+.doc .t { font-size: 1.7em; font-weight: bold; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-bottom: 4mm; }
+.card { border: 1px solid #bbb; border-radius: 1.5mm; padding: 1.5mm 2mm; }
+.card.wide { grid-column: span 2; }
+.card .k { font-size: .76em; color: #666; display: block; }
+.cols { display: flex; gap: 4mm; align-items: flex-start; }
+.cols > div { flex: 1; }
+h3 { margin: 0 0 1mm; font-size: 1em; color: {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; }
+.t2 td { border-bottom: 1px solid #e3e3e3; }
+.t2 th { font-weight: normal; color: #666; font-size: .85em; border-bottom: 1px solid #999; }
+.t2 tr.sum td { font-weight: bold; border-top: 1.5px solid #555; border-bottom: none; }
+.boxes { display: flex; gap: 3mm; margin-top: 5mm; }
+.box { flex: 1; border: 1px solid #999; padding: 2mm 3mm; }
+.box .k { font-size: .8em; color: #555; }
+.box .v { font-size: 1.25em; font-weight: bold; text-align: right; }
+.box.hi { border: 2px solid {{ p.accent }}; background: #f6f6f6; }
+.box.hi .v { color: {{ p.accent }}; font-size: 1.45em; }
+.foot { margin-top: 6mm; display: flex; justify-content: space-between; gap: 6mm; font-size: .9em; }
+.sig { width: 60mm; height: 24mm; border: 1px dashed #999; padding: 1.5mm; color: #666; }
+</style></head><body>
+<div class="head">
+  <div class="with-logo" style="text-align:left">
+    {% if supplier.logo %}<div class="logo-box">{{ supplier.logo | safe }}</div>{% endif %}
+    <div>
+      <div class="party-name">{{ supplier.name }}</div>
+      <div>{{ w.tax_id }} <span class="nw">{{ supplier.tax_id }}</span> · CCC <span class="nw">{{ n.employer.ccc }}</span></div>
+      <div class="muted">{{ supplier.address_lines | join(" · ") }}</div>
+    </div>
+  </div>
+  <div class="doc"><div class="t">{{ w.title }}</div><div>{{ n.period_label }}</div><div class="nw">{{ f.date(n.period_start) }} – {{ f.date(n.period_end) }}</div></div>
+</div>
+<div class="cards">
+  <div class="card wide"><span class="k">{{ w.employee }}</span><b>{{ n.employee.name }}</b><br>{{ n.employee.address_lines | join(", ") }}</div>
+  <div class="card"><span class="k">NIF</span>{{ n.employee.tax_id }}</div>
+  <div class="card"><span class="k">{{ w.ss }}</span><span class="nw">{{ n.employee.ss_number }}</span></div>
+  <div class="card"><span class="k">{{ w.category }}</span>{{ n.employee.category }}</div>
+  <div class="card"><span class="k">{{ w.group }}</span>{{ n.employee.group }}</div>
+  <div class="card"><span class="k">{{ w.seniority }}</span>{{ f.date(n.employee.hire_date) }}</div>
+  <div class="card"><span class="k">{{ w.contract }} · {{ w.code }}</span>{{ n.employee.contract }} · {{ n.employee.code }}</div>
+</div>
+<div class="cols">
+  <div>
+    <h3>{{ w.earnings }}</h3>
+    <table class="t2">
+      <tr><th style="text-align:left">Concepto</th><th class="num">Uds.</th><th class="num">Importe</th></tr>
+      {% for e in n.earnings %}<tr><td>{{ e.concept }}</td><td class="num">{{ f.num(e.units) if e.units is not none else "" }}</td><td class="num">{{ f.num(e.amount) }}</td></tr>{% endfor %}
+      <tr class="sum"><td colspan="2">{{ w.total_earnings }}</td><td class="num">{{ f.num(n.total_earnings) }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <h3>{{ w.deductions }}</h3>
+    <table class="t2">
+      <tr><th style="text-align:left">Concepto</th><th class="num">Base</th><th class="num">%</th><th class="num">Importe</th></tr>
+      {% for x in n.deductions %}<tr><td>{{ x.concept }}</td><td class="num">{{ f.num(x.base) if x.base is not none else "" }}</td><td class="num">{{ f.num(x.rate) if x.rate is not none else "" }}</td><td class="num">{{ f.num(x.amount) }}</td></tr>{% endfor %}
+      <tr class="sum"><td colspan="3">{{ w.total_deductions }}</td><td class="num">{{ f.num(n.total_deductions) }}</td></tr>
+    </table>
+  </div>
+</div>
+<div class="boxes">
+  <div class="box"><div class="k">{{ w.total_earnings }}</div><div class="v">{{ f.money(n.total_earnings) }}</div></div>
+  <div class="box"><div class="k">{{ w.total_deductions }}</div><div class="v">{{ f.money(n.total_deductions) }}</div></div>
+  <div class="box hi"><div class="k">{{ w.net }}</div><div class="v">{{ f.money(n.net_pay) }}</div></div>
+</div>
+<div class="boxes">
+  <div class="box"><div class="k">{{ w.base_cc }}</div><div class="v" style="font-size:1em">{{ f.num(n.bases.contribution) }}</div></div>
+  <div class="box"><div class="k">{{ w.base_irpf }} ({{ f.pct(n.irpf_rate) }})</div><div class="v" style="font-size:1em">{{ f.num(n.bases.irpf) }}</div></div>
+  <div class="box"><div class="k">{{ w.employer_cost }}</div><div class="v" style="font-size:1em">{{ f.num(n.employer_total) }}</div></div>
+</div>
+<div class="foot">
+  <div>{{ w.paid_to }}: <span class="nw">{{ n.iban }}</span><br>{{ w.date }}: {{ f.date(n.pay_date) }}</div>
+  <div class="sig">{{ w.received }}</div>
+</div>
+</body></html>

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invoice_vlm/schema_v1.json",
+  "title": "Spanish invoice extraction, schema v1",
+  "description": "Target the model emits for one invoice or receipt image. Amounts are decimal strings with a dot separator and no thousands separator, exactly as printed (the label is what the document shows, rounding quirks included).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "invoice_number", "issue_date", "supplier", "customer", "currency", "lines", "tax_breakdown", "withholding", "supplied_expenses", "total", "regime_notes"],
+  "$defs": {
+    "decimal": {"type": "string", "pattern": "^-?\\d+(\\.\\d+)?$"},
+    "decimal_or_null": {"anyOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+    "string_or_null": {"type": ["string", "null"]}
+  },
+  "properties": {
+    "schema_version": {"const": "1"},
+    "document_type": {"enum": ["factura", "factura_simplificada", "rectificativa"]},
+    "invoice_number": {"type": "string", "minLength": 1},
+    "issue_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "supplier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "tax_id"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "tax_id": {"type": "string", "minLength": 1, "description": "NIF/CIF/VAT without spaces or dashes"}
+      }
+    },
+    "customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "tax_id"],
+      "properties": {
+        "name": {"$ref": "#/$defs/string_or_null"},
+        "tax_id": {"$ref": "#/$defs/string_or_null"}
+      }
+    },
+    "currency": {"const": "EUR"},
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "quantity", "unit_price", "discount_pct", "vat_rate", "amount"],
+        "properties": {
+          "description": {"type": "string"},
+          "quantity": {"$ref": "#/$defs/decimal"},
+          "unit_price": {"$ref": "#/$defs/decimal"},
+          "discount_pct": {"$ref": "#/$defs/decimal_or_null"},
+          "vat_rate": {"$ref": "#/$defs/decimal"},
+          "amount": {"$ref": "#/$defs/decimal"}
+        }
+      }
+    },
+    "tax_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vat_rate", "base", "vat_amount", "surcharge_rate", "surcharge_amount"],
+        "properties": {
+          "vat_rate": {"$ref": "#/$defs/decimal"},
+          "base": {"$ref": "#/$defs/decimal"},
+          "vat_amount": {"$ref": "#/$defs/decimal"},
+          "surcharge_rate": {"$ref": "#/$defs/decimal_or_null"},
+          "surcharge_amount": {"$ref": "#/$defs/decimal_or_null"}
+        }
+      }
+    },
+    "withholding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rate", "amount"],
+      "properties": {
+        "rate": {"$ref": "#/$defs/decimal_or_null"},
+        "amount": {"$ref": "#/$defs/decimal_or_null"}
+      }
+    },
+    "supplied_expenses": {"$ref": "#/$defs/decimal_or_null"},
+    "total": {"$ref": "#/$defs/decimal"},
+    "regime_notes": {"enum": ["exento", "inversion_sujeto_pasivo", "intracomunitaria", null]}
+  }
+}

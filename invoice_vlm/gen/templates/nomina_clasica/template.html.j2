@@ -1,0 +1,91 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 13mm 14mm; }
+.title { text-align: center; font-weight: bold; font-size: 1.15em; letter-spacing: .4px; margin-bottom: 4mm;
+  {% if p.title_box %}border: 1.5px solid {{ p.accent }}; padding: 2mm; color: {{ p.accent }};{% endif %} }
+.grid { width: 100%; border: 1px solid #555; }
+.grid td { border: 1px solid #999; }
+.cap { font-size: .78em; color: #555; text-transform: uppercase; display: block; }
+.sect { background: #eee; font-weight: bold; }
+.main { margin-top: 3mm; border: 1px solid #555; }
+.main th { border-bottom: 1px solid #555; background: {{ p.accent }}; color: #fff; font-weight: bold; }
+.main td { {% if p.borders %}border-left: 1px solid #bbb; border-right: 1px solid #bbb;{% endif %} }
+.main tr.sub td { font-style: italic; color: #333; padding-top: 2mm; }
+.main tr.tot td { border-top: 1px solid #555; font-weight: bold; }
+.net { margin-top: 2mm; display: flex; justify-content: flex-end; }
+.net div { border: 2px solid {{ p.accent }}; padding: 2mm 4mm; font-weight: bold; font-size: 1.2em; }
+.signs { display: flex; justify-content: space-between; margin-top: 6mm; }
+.signs > div { width: 45%; height: 22mm; border-top: 1px solid #333; padding-top: 1mm; text-align: center; }
+.bases { margin-top: 6mm; border: 1px solid #555; font-size: .9em; }
+.bases th { background: #eee; font-weight: bold; text-align: left; }
+.bases td, .bases th { border: 1px solid #aaa; }
+.party-name { font-weight: bold; }
+</style></head><body>
+<div class="title">{{ w.title }}</div>
+<table class="grid">
+  <tr>
+    <td style="width:50%" rowspan="2">
+      <span class="cap">{{ w.company }}</span>
+      {% if supplier.logo %}<div class="logo-box" style="float:right">{{ supplier.logo | safe }}</div>{% endif %}
+      <div class="party-name">{{ supplier.name }}</div>
+      {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+      <div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>
+      <div>{{ w.ccc }}: <span class="nw">{{ n.employer.ccc }}</span></div>
+    </td>
+    <td>
+      <span class="cap">{{ w.worker }}</span>
+      <div class="party-name">{{ n.employee.name }}</div>
+      {% for a in n.employee.address_lines %}<div>{{ a }}</div>{% endfor %}
+    </td>
+  </tr>
+  <tr><td>
+    <div>NIF: <span class="nw">{{ n.employee.tax_id }}</span> &nbsp; {{ w.ss }}: <span class="nw">{{ n.employee.ss_number }}</span></div>
+    <div>{{ w.category }}: {{ n.employee.category }} &nbsp; {{ w.group }}: {{ n.employee.group }}</div>
+    <div>{{ w.seniority }}: {{ f.date(n.employee.hire_date) }} &nbsp; Contrato: {{ n.employee.contract }}</div>
+  </td></tr>
+  <tr><td colspan="2">{{ w.period }}: <b>{{ n.period_label }}</b> &nbsp; del {{ f.date(n.period_start) }} al {{ f.date(n.period_end) }} &nbsp; Total días: {{ n.days }}</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th style="text-align:left">Concepto</th><th class="num">Cuantía</th><th class="num">Precio</th><th class="num">Devengos</th><th class="num">Deducciones</th></tr></thead>
+  <tbody>
+    <tr class="sect"><td colspan="5">{{ w.earnings }}</td></tr>
+    <tr class="sub"><td colspan="5">1. Percepciones salariales</td></tr>
+    {% for e in n.earnings if e.salarial %}
+    <tr><td>{{ e.concept }}</td><td class="num">{{ f.num(e.units) if e.units is not none else "" }}</td><td class="num">{{ f.num(e.price) if e.price is not none else "" }}</td><td class="num">{{ f.num(e.amount) }}</td><td></td></tr>
+    {% endfor %}
+    {% set nonsal = n.earnings | rejectattr("salarial") | list %}
+    {% if nonsal %}
+    <tr class="sub"><td colspan="5">2. Percepciones no salariales</td></tr>
+    {% for e in nonsal %}<tr><td>{{ e.concept }}</td><td></td><td></td><td class="num">{{ f.num(e.amount) }}</td><td></td></tr>{% endfor %}
+    {% endif %}
+    <tr class="sect"><td colspan="5">{{ w.deductions }}</td></tr>
+    {% for x in n.deductions %}
+    <tr><td>{{ x.concept }}{% if x.rate is not none %} {{ f.pct(x.rate) }}{% endif %}</td><td class="num">{{ f.num(x.base) if x.base is not none else "" }}</td><td></td><td></td><td class="num">{{ f.num(x.amount) }}</td></tr>
+    {% endfor %}
+    <tr class="tot"><td colspan="3">{{ w.totals }}</td><td class="num">{{ f.money(n.total_earnings) }}</td><td class="num">{{ f.money(n.total_deductions) }}</td></tr>
+  </tbody>
+</table>
+<div class="net"><div>{{ w.net }}: <span class="nw">{{ f.money(n.net_pay) }}</span></div></div>
+<div class="muted" style="margin-top:2mm">Abonado por transferencia a la cuenta {{ n.iban[:9] }} **** **** {{ n.iban[-9:] }} el {{ f.date(n.pay_date) }}</div>
+
+<div class="signs">
+  <div>{{ w.company_sign }}</div>
+  <div>{{ w.received }}<br><span class="muted">{{ supplier.address_lines[-1] }}, {{ f.date(n.pay_date) }}</span></div>
+</div>
+
+{% if p.show_employer_costs %}
+<table class="bases">
+  <tr><th colspan="4">{{ w.bases_title }}</th></tr>
+  <tr><td>Concepto</td><td class="num">Base</td><td class="num">Tipo</td><td class="num">Aportación empresa</td></tr>
+  {% for c in n.employer_contributions %}
+  <tr><td>{{ c.concept }}</td><td class="num">{{ f.num(c.base) }}</td><td class="num">{{ f.pct(c.rate) }}</td><td class="num">{{ f.num(c.amount) }}</td></tr>
+  {% endfor %}
+  <tr><td>Base sujeta a retención del IRPF</td><td class="num">{{ f.num(n.bases.irpf) }}</td><td class="num">{{ f.pct(n.irpf_rate) }}</td><td class="num">{{ f.num(n.employer_total) }}</td></tr>
+</table>
+{% endif %}
+</body></html>

@@ -1,0 +1,62 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 13mm 14mm; }
+.bank { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid {{ p.accent }}; padding-bottom: 2mm; }
+.mark { display: inline-block; width: 9mm; height: 9mm; background: {{ p.accent }}; border-radius: 50% 0 50% 50%; vertical-align: middle; margin-right: 2mm; }
+.bank-name { font-size: 1.6em; font-weight: bold; color: {{ p.accent }}; vertical-align: middle; }
+.title { font-size: 1.2em; font-weight: bold; text-align: right; }
+.top { display: flex; justify-content: space-between; margin: 5mm 0 4mm; gap: 8mm; }
+.holder { border: 1px solid #ccc; padding: 3mm; width: 48%; margin-left: {{ "auto" if p.header == "right" else "0" }}; }
+.acc td { padding: 1px 5px; }
+.mov th { background: {{ p.accent }}; color: #fff; text-align: left; }
+.mov td { border-bottom: 1px solid #e4e4e4; }
+{% if p.zebra %}.mov tbody tr:nth-child(even) td { background: #f3f3f3; }{% endif %}
+.neg { color: #8a1010; }
+.sum { margin-top: 4mm; display: flex; gap: 3mm; }
+.sum > div { flex: 1; border: 1px solid #bbb; padding: 2mm; }
+.sum .k { font-size: .8em; color: #555; }
+.sum .v { font-weight: bold; text-align: right; font-size: 1.1em; }
+.note { margin-top: 5mm; font-size: .8em; color: #555; }
+</style></head><body>
+<div class="bank">
+  <div><span class="mark"></span><span class="bank-name">{{ n.entity }}</span></div>
+  <div class="title">{{ w.title }}<div class="muted" style="font-weight:normal;font-size:.8em">{{ w.page }} {{ n.page }}</div></div>
+</div>
+<div class="top">
+  <table class="acc" style="width:48%">
+    <tr><td class="muted">{{ w.account }}</td><td class="nw strong">{{ n.account }}</td></tr>
+    <tr><td class="muted">BIC</td><td>{{ n.bic }}</td></tr>
+    <tr><td class="muted">{{ w.product }}</td><td>{{ n.product }}</td></tr>
+    <tr><td class="muted">{{ w.branch }}</td><td>{{ n.branch }}</td></tr>
+    <tr><td class="muted">{{ w.period }}</td><td class="nw">{{ f.date(n.period_start) }} – {{ f.date(n.period_end) }}</td></tr>
+    <tr><td class="muted">{{ w.date }}</td><td class="nw">{{ f.date(n.issue_date) }}</td></tr>
+  </table>
+  <div class="holder">
+    <div class="muted">{{ w.holder }}</div>
+    <div class="strong">{{ n.holder.name | upper }}</div>
+    {% for a in n.holder.address_lines %}<div>{{ a }}</div>{% endfor %}
+  </div>
+</div>
+<table class="mov">
+  <thead><tr><th>{{ w.op_date }}</th>{% if p.value_date %}<th>{{ w.value_date }}</th>{% endif %}<th>{{ w.concept }}</th><th class="num">{{ w.amount }}</th><th class="num">{{ w.balance }}</th></tr></thead>
+  <tbody>
+    <tr><td></td>{% if p.value_date %}<td></td>{% endif %}<td class="strong">{{ w.opening }}</td><td></td><td class="num strong">{{ f.num(n.opening_balance) }}</td></tr>
+    {% for m in n.movements %}
+    <tr><td class="nw">{{ f.date(m.date) }}</td>{% if p.value_date %}<td class="nw">{{ f.date(m.value_date) }}</td>{% endif %}
+      <td>{{ m.concept if p.upper_concepts else m.concept | capitalize }}</td>
+      <td class="num{% if m.amount < 0 %} neg{% endif %}">{{ f.num(m.amount) }}</td><td class="num">{{ f.num(m.balance) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="sum">
+  <div><div class="k">{{ w.opening }}</div><div class="v">{{ f.money(n.opening_balance) }}</div></div>
+  <div><div class="k">{{ w.total_in }}</div><div class="v">{{ f.money(n.total_in) }}</div></div>
+  <div><div class="k">{{ w.total_out }}</div><div class="v">{{ f.money(n.total_out) }}</div></div>
+  <div><div class="k">{{ w.closing }}</div><div class="v">{{ f.money(n.closing_balance) }}</div></div>
+</div>
+<div class="note">{{ w.note }}</div>
+</body></html>

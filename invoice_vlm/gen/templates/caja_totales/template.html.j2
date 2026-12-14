@@ -1,0 +1,59 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.head { display: flex; align-items: stretch; border: 1.5px solid {{ p.accent }}; margin-bottom: 5mm; }
+.head .l { flex: 1; padding: 3mm 4mm; }
+.head .r { width: 62mm; background: {{ p.accent }}; color: #fff; padding: 3mm 4mm; }
+.head h1 { margin: 0 0 1mm; font-size: 1.5em; }
+.party-name { font-weight: bold; font-size: 1.1em; }
+.party-title { font-size: .78em; letter-spacing: 1px; text-transform: uppercase; color: #777; }
+.cust { border: 1px solid #bbb; padding: 3mm 4mm; margin-bottom: 5mm; display: flex; justify-content: space-between; gap: 8mm; }
+.lines th { background: #eee; border-top: 1.5px solid {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #ddd; }
+.tx { margin-top: 5mm; display: flex; gap: 0; border: 1px solid #bbb; }
+.tx .cell { flex: 1; padding: 2mm 3mm; border-right: 1px solid #bbb; font-size: .92em; }
+.tx .cell:last-child { border-right: 0; }
+.tx .rate { font-weight: bold; color: {{ p.accent }}; }
+.tx .kv { display: flex; justify-content: space-between; gap: 3mm; }
+.extra { margin-top: 3mm; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3mm 10mm; font-size: .95em; }
+.sums { display: flex; gap: 6mm; margin-top: 3mm; font-size: .95em; border-bottom: 1px solid #bbb; padding-bottom: 2mm; flex-wrap: wrap; }
+.big { margin-top: 5mm; background: {{ p.accent }}; color: #fff; padding: 5mm 6mm; display: flex; justify-content: space-between; align-items: center; }
+.big .lbl { font-size: 1.5em; letter-spacing: 2px; text-transform: uppercase; }
+.big .val { font-size: 2.6em; font-weight: bold; white-space: nowrap; }
+.legends { margin-top: 4mm; font-size: .88em; }
+{% if density != 'normal' %}.head { margin-bottom: 2mm; } .head .l, .head .r { padding: 1.5mm 3mm; } .cust { margin-bottom: 2mm; padding: 1.5mm 3mm; } .tx { margin-top: 2mm; } .big { margin-top: 2mm; padding: 2mm 5mm; } .big .val { font-size: 2em; } .legends { margin-top: 2mm; }{% endif %}
+</style></head><body>
+<div class="head">
+  <div class="l">{{ b.party(w.supplier, supplier, w, "party") }}</div>
+  <div class="r"><h1>{{ title_upper }}</h1>{{ w.number }}: <b class="nw">{{ number }}</b><br>{{ w.date }}: <span class="nw">{{ date }}</span>{% if due_date %}<br>{{ w.due }}: <span class="nw">{{ due_date }}</span>{% endif %}</div>
+</div>
+<div class="cust">{{ b.party(w.customer, customer, w, "party") }}<div class="muted" style="text-align:right">{{ w.payment }}<br><span style="color:#111">{{ payment }}</span></div></div>
+{{ b.lines_table(d) }}
+<div class="tx">
+  {% for r in tax_rows %}
+  <div class="cell">
+    <div class="rate">{{ w.vat }} {{ r.rate }}</div>
+    <div class="kv"><span>{{ w.base }}</span><span class="nw">{{ r.base }}</span></div>
+    <div class="kv"><span>{{ w.vat_amount }}</span><span class="nw">{{ r.vat }}</span></div>
+    {% if has_surcharge %}<div class="kv"><span>{{ w.surcharge }} {{ r.s_rate }}</span><span class="nw">{{ r.s_amount }}</span></div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+<div class="sums">
+  <span>{{ w.subtotal }}: <b class="nw">{{ subtotal }}</b></span>
+  {% if global_discount %}<span>{{ w.global_discount }} {{ global_discount.pct }}: <b class="nw">{{ global_discount.amount }}</b></span>{% endif %}
+  <span>{{ w.base }}: <b class="nw">{{ taxable_base }}</b></span>
+  <span>{{ w.vat_total }}: <b class="nw">{{ vat_total }}</b></span>
+  {% if has_surcharge %}<span>{{ w.surcharge_total }}: <b class="nw">{{ surcharge_total }}</b></span>{% endif %}
+  {% if withholding %}<span>{{ w.withholding }} {{ withholding.rate }}: <b class="nw">{{ withholding.amount }}</b></span>{% endif %}
+  {% for s in supplied %}<span>{{ w.supplied }} · {{ s.description }}: <b class="nw">{{ s.amount }}</b></span>{% endfor %}
+  {% if supplied | length > 1 %}<span>{{ w.supplied_total }}: <b class="nw">{{ supplied_total }}</b></span>{% endif %}
+  {% for o in other_charges %}<span>{{ o.description }}: <b class="nw">{{ o.amount }}</b></span>{% endfor %}
+</div>
+<div class="big"><span class="lbl">{{ w.total }}</span><span class="val">{{ total }}</span></div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

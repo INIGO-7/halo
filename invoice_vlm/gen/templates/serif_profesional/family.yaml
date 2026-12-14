@@ -1,0 +1,12 @@
+kind: invoice
+split: train
+params:
+  font: ["Liberation Serif", "Nimbus Roman", "Noto Serif", "DejaVu Serif", "C059"]
+  font_size: [10, 10.5, 11]
+  accent: ["#222222", "#3b2a1a", "#1f3a5f"]
+words:
+  customer: [Datos del cliente]
+  supplier: [Datos del emisor]
+  withholding: [Retención IRPF, IRPF, Retención a cuenta (IRPF)]
+  supplied: [Suplidos, Gastos suplidos]
+amount_only_lines: true

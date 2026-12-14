@@ -1,0 +1,24 @@
+kind: no_factura
+split: train
+nonfiscal_types: [justificante_pago]
+params:
+  frame: [none, solid, double]
+  show_signature: [true, false]
+  show_note: [true, true, false]
+words:
+  title: [JUSTIFICANTE DE PAGO, Justificante de pago, RECIBO, Recibí, CARTA DE PAGO, Comprobante de cobro]
+  number: [Nº, Recibo nº, Nº justificante, Referencia]
+  received: [Hemos recibido de, Recibimos de, Recibí de, Se ha cobrado a]
+  amount_words: [la cantidad de, el importe de, la suma de]
+  partial_words: [como pago parcial de la factura, a cuenta de la factura, en concepto de entrega a cuenta de la factura]
+  full_words: [en pago de la factura, como liquidación de la factura, por el abono de la factura, en concepto de pago de la factura]
+  of_date: [de fecha, emitida el, del]
+  invoice_total: [Importe de la factura, Total factura, Importe facturado]
+  method: [Forma de pago, Medio de pago, Pagado mediante]
+  reference: [Ref. operación, Referencia, Nº operación]
+  place_date: [Fecha de cobro, Fecha, Cobrado el]
+  signature: [Firma y sello, Recibí conforme, Por la empresa]
+  note:
+    - "Este documento no es una factura. Conserve la factura original."
+    - "Justificante de pago, sin validez como factura."
+    - "El presente recibo no sustituye a la factura."

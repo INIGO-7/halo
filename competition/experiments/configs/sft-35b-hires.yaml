@@ -1,0 +1,71 @@
+# SFT 35b-hires: the sft-v4-hires data and image settings on Qwen3.5-35B-A3B, LoRA at EP8 on one 8-GPU node
+# (2 per GPU x 8 GPUs x 2 accumulation = 32 per step; pure EP keeps data_parallel_size = world_size).
+# Starts from examples/sft/qwen3_5/qwen3.5-35b-a3b-ultrachat-ep.yaml and examples/sft/qwen4/qwen4-35b-a3b-ep8-lora.yaml.
+# Keeps the composite (no text_only_model): image rows need the vision tower, which the adapters leave frozen.
+
+model_name_or_path: Qwen/Qwen3.5-35B-A3B
+attn_implementation: flash_attention_2
+
+dataset:
+- /mnt/halo/data/v4/train_all_legible.parquet
+conversation_field: messages
+images_field: images
+max_pixels: 3211264          # ~3,136 vision tokens: real documents are 2-3 MP and 1 MP loses 1-2 character readings
+max_length: 10240            # 3.1k image tokens plus up to ~4k JSON tokens
+
+# One dispatch group over the node. ep4 on 8 GPUs is refused (single-domain multigroup EP race); 256 experts -> 32/rank.
+expert_parallel_size: 8
+# The router stays frozen under LoRA, so nothing it could balance trains; auto would resolve to aux_loss, whose
+# gradient would land on the attention adapters instead.
+moe_balancing: none
+fp32_grad_reduce: true       # adapter gradients only, so the fp32 reduce is cheap
+
+assistant_message_template: "<|im_start|>assistant\n"
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 2
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 17              # ~3% of ~563 steps (transformers 5 has no warmup_ratio)
+seed: 0
+
+use_peft: true
+lora_r: 32                    # a multiple of 8: the grouped expert GEMM's stride
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules:
+# Full attention (10 of 40 layers).
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+# GatedDeltaNet (the other 30 layers), which q/k/v/o never reach.
+- in_proj_qkv
+- in_proj_z
+- in_proj_a
+- in_proj_b
+- out_proj
+# Routed experts: peeled to native grouped expert LoRA inside the EP layers. The shared expert has no LoRA route
+# under EP and stays frozen. None of these names matches a vision-tower module (qkv, proj, linear_fc1/2).
+- gate_up_proj
+- down_proj
+# Every save folds both halves into a full multimodal checkpoint that vLLM serves with no LoRA flags (an adapter
+# holding expert LoRA carries a peft_type stock PEFT and vLLM refuse); resume_adapter/ keeps the unmerged adapter.
+merge_expert_lora_on_save: true
+
+output_dir: /mnt/halo/checkpoints/sft-35b-hires-001
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 200               # each merged save is a ~70 GB full checkpoint
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+dataloader_num_workers: 4
+remove_unused_columns: false
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

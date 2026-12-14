@@ -1,0 +1,29 @@
+kind: no_factura
+split: train
+nonfiscal_types: [presupuesto]
+params:
+  header: [left, right]
+  title_band: [true, false]
+  numbered: [true, false]
+words:
+  title: [PRESUPUESTO, Presupuesto, OFERTA COMERCIAL, PRESUPUESTO SIN COMPROMISO, Presupuesto de obra]
+  number: [Nº presupuesto, Presupuesto nº, Número, Ref.]
+  valid: [Validez de la oferta, Validez, Plazo de validez]
+  days: [días, días naturales, días desde su emisión]
+  attention: [A la atención de, Att., Contacto]
+  total: [TOTAL PRESUPUESTO, Total presupuesto, IMPORTE TOTAL, Total (IVA incluido)]
+  vat_total: [Total IVA, IVA, Cuota IVA]
+  execution: [Plazo de ejecución, Plazo de entrega, Duración estimada]
+  advance: [A la aceptación, Anticipo a la firma, Pago inicial]
+  accept_title: [ACEPTACIÓN DEL PRESUPUESTO, Conforme cliente, Aceptación, Firma de conformidad]
+  accept_text:
+    - "El cliente acepta el presente presupuesto y sus condiciones."
+    - "Acepto el presupuesto en los términos indicados."
+    - "Firma y fecha de aceptación del cliente:"
+    - "Para su aceptación, devuelva este documento firmado."
+  conditions:
+    - "Los precios no incluyen trabajos no especificados. Cualquier modificación se presupuestará aparte."
+    - "Este presupuesto no constituye factura. Precios sujetos a variación pasado el plazo de validez."
+    - "Forma de pago: según lo acordado. El IVA aplicable será el vigente en la fecha de facturación."
+    - "Presupuesto sin compromiso. Material sujeto a disponibilidad."
+    - "Las unidades se medirán sobre lo realmente ejecutado. Precios con IVA desglosado."

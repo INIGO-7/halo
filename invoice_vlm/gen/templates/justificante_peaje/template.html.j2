@@ -1,0 +1,27 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+{% set sep = p.separator * 64 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3mm 7mm; font-size: {{ p.font_size * (0.82 if p.width_mm == 58 else 1.0) }}pt; line-height: 1.3; }
+.sep { overflow: hidden; white-space: nowrap; color: #333; height: 1.3em; }
+.amount { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.3em; margin: 1.5mm 0; }
+</style></head><body>
+<div class="c strong">{{ n.operator.name }}</div>
+<div class="c">CIF {{ n.operator.tax_id }}</div>
+<div class="sep">{{ sep }}</div>
+<div class="c strong">{{ w.title }}</div>
+<div class="kv"><span>{{ w.plaza }}</span><span>{{ n.plaza }}</span></div>
+<div class="kv"><span>{{ w.lane }} {{ n.lane }}</span><span>{{ w.category }} {{ n.category }}</span></div>
+<div class="kv"><span>{{ w.number }}</span><span>{{ n.number }}</span></div>
+<div class="kv"><span>{{ f.date(n.date) }}</span><span>{{ w.entry }} {{ n.entry }} · {{ w.exit }} {{ n.exit }}</span></div>
+<div class="sep">{{ sep }}</div>
+<div class="amount"><span>{{ w.amount }}</span><span class="nw">{{ f.money(n.amount) }}{% if not currency_in_numbers %} EUR{% endif %}</span></div>
+<div>{{ w.vat }}</div>
+<div class="kv"><span>{{ w.method }}</span><span>{{ n.method }}{% if "Tarjeta" in n.method %} ****{{ n.card_last4 }}{% endif %}</span></div>
+<div class="sep">{{ sep }}</div>
+<div class="c">{{ w.invoice_hint }}</div>
+<div class="c">{{ w.bye }}</div>
+</body></html>

@@ -1,0 +1,11 @@
+kind: invoice
+split: train
+params:
+  font: ["DejaVu Sans Mono", "Liberation Mono"]
+  font_size: [7.5, 8, 8.5, 9]
+  accent: ["#222222", "#1a1a1a", "#2b2b2b"]
+  rule_char: ["-", "=", "-", "*"]
+  show_logo: [false]
+words:
+  total: [TOTAL, TOTAL FACTURA, IMPORTE TOTAL]
+amount_only_lines: true

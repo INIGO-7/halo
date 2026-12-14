@@ -1,0 +1,8 @@
+kind: invoice
+split: train
+weight: 0.7  # an office template, rarer in real mail than an ERP's output
+params:
+  font: ["Liberation Sans", "DejaVu Sans", "Noto Sans", "Lato", "Nimbus Sans"]
+  band: ["#1b2a3a", "#222222", "#2b2d42", "#1f3d2e", "#3b1f2b", "#10343a"]
+  accent: ["#1b2a3a", "#2b2d42", "#1f3d2e", "#222222"]
+amount_only_lines: true

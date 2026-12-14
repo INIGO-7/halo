@@ -1,0 +1,87 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set N = 15 %}
+{% set c = refs.codes %}
+{% set route = lines[0].description.split(" ")[-1].split("-") %}
+{% set dep_h = c.time[:2] | int %}
+{% set arr_m = dep_h * 60 + c.time[3:] | int + 35 + (c.authorization | int) % 170 %}
+{% set invoice_line %}{{ w.invoice_title }}{% if number %} {{ number }}{% endif %}{% endset %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, "normal", page=None) }}
+body { width: {{ p.width_mm }}mm; padding: 4mm 3.5mm 6mm; font-size: {{ p.font_size * 0.92 }}pt; line-height: 1.28; }
+.hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 2mm; }
+.name { font-weight: bold; }
+.rule { border-top: 1px solid #111; margin: 1.5mm 0; }
+.dash { border-top: 1px dashed #555; margin: 1.5mm 0; }
+.big { font-size: 1.45em; font-weight: bold; letter-spacing: .3px; }
+.route { display: flex; justify-content: space-between; align-items: flex-end; gap: 2mm; }
+.route .cap { font-size: .8em; color: #444; }
+.route .big { overflow-wrap: normal; white-space: nowrap; font-size: {{ 1.15 if p.width_mm == 72 else 1.3 }}em; }
+.arrow { font-size: 1.3em; padding-bottom: .5mm; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5mm 2mm; margin: 1mm 0; }
+.grid .cap { font-size: .8em; color: #444; }
+.grid .v { font-weight: bold; }
+.ttl { font-weight: bold; text-align: center; letter-spacing: .5px; }
+td, th { padding: 0 1px; overflow-wrap: normal; }
+td + td, th + th { padding-left: 1.5mm; }
+th { font-weight: normal; font-size: .85em; color: #333; border-bottom: 1px solid #333; }
+.code { display: grid; grid-template-columns: repeat({{ N }}, 1fr); width: 24mm; height: 24mm; margin: 2mm auto 0; }
+.code i { background: #fff; } .code i.on { background: #111; }
+.small { font-size: .85em; color: #333; }
+</style></head><body>
+<div class="hdr">
+  <div>
+    {% if supplier.brand %}<div class="big" style="font-size:1.2em">{{ supplier.brand }}</div>{% endif %}
+    <div class="name">{{ supplier.name }}</div>
+    {% if supplier.tax_id %}<div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>{% endif %}
+    {% for a in supplier.address_lines %}<div class="small">{{ a }}</div>{% endfor %}
+  </div>
+  {% if supplier.logo %}<div class="logo-box" style="max-width:22mm">{{ supplier.logo | safe }}</div>{% endif %}
+</div>
+<div class="rule"></div>
+<div class="ttl">{{ w.ticket_title }}</div>
+{% if p.title_place == "top" %}<div class="ttl">{{ invoice_line }}</div>{% endif %}
+<div class="dash"></div>
+{% if route | length == 2 %}
+<div class="route">
+  <div><div class="cap">{{ w.origin }}</div><div class="big">{{ route[0] | upper }}</div></div>
+  <div class="arrow">&rarr;</div>
+  <div style="text-align:right"><div class="cap">{{ w.destination }}</div><div class="big">{{ route[1] | upper }}</div></div>
+</div>
+{% endif %}
+<div class="grid">
+  <div><div class="cap">{{ w.travel_date }}</div><div class="v nw">{{ refs.payment_date }}</div></div>
+  <div><div class="cap">{{ w.departure }}</div><div class="v">{{ c.time }}</div></div>
+  <div><div class="cap">{{ w.arrival }}</div><div class="v">{{ "%02d:%02d" | format((arr_m // 60) % 24, arr_m % 60) }}</div></div>
+  <div><div class="cap">{{ w.coach }}</div><div class="v">{{ "%02d" | format(c.covers + 1) }}</div></div>
+  <div><div class="cap">{{ w.seat }}</div><div class="v">{{ c.table }}{{ "ABCD"[c.pump % 4] }}</div></div>
+  <div><div class="cap">{{ w.class_caption }}</div><div class="v">{{ p.fare_class }}</div></div>
+</div>
+<div class="kv"><span>{{ w.passenger_caption }}</span><span class="strong">{{ p.passenger }}</span></div>
+<div class="kv"><span>{{ w.locator }}</span><span class="nw">{{ c.verification | replace("-", "") }}</span></div>
+<div class="kv"><span>{{ w.issue_caption }}</span><span class="nw">{{ date }} {{ refs.print_time }}</span></div>
+<div class="dash"></div>
+<table>
+  <thead><tr><th style="text-align:left">{{ w.article }}</th><th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th><th class="num">{{ w.vat }}</th><th class="num">{{ w.amount }}</th></tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    <tr><td colspan="5">{{ ln.description }}</td></tr>
+    <tr><td></td><td class="num">{{ ln.qty }}</td><td class="num">{{ ln.unit_price }}</td><td class="num">{{ ln.vat }}</td><td class="num">{{ ln.amount_num }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{{ b.ticket_total(d) }}
+<table>
+  <tr><th class="num">{{ w.vat }}</th><th class="num">{{ w.base }}</th><th class="num">{{ w.vat_amount }}</th></tr>
+  {% for r in tax_rows %}<tr><td class="num">{{ r.rate }}</td><td class="num">{{ r.base }}</td><td class="num">{{ r.vat }}</td></tr>{% endfor %}
+</table>
+<div class="small">{{ w.vat_included }} · {{ w.payment }}: {{ payment }}</div>
+{% if p.title_place == "bottom" %}<div class="dash"></div><div class="ttl">{{ invoice_line }}</div>{% endif %}
+{% if p.show_qr %}
+<div class="code">
+  {% for r in range(N) %}{% for col in range(N) %}<i class="{{ 'on' if c.qr_cells[r * N + col] or (r < 3 and col < 3) or (r < 3 and col >= N - 3) or (r >= N - 3 and col < 3) else '' }}"></i>{% endfor %}{% endfor %}
+</div>
+{% endif %}
+{{ b.card_slip(d) }}
+<div class="c small" style="margin-top:2mm">{{ w.thanks }}</div>
+</body></html>

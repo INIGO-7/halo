@@ -1,0 +1,47 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 10mm 13mm 9mm; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid {{ p.accent }}; padding-bottom: 2mm; margin-bottom: 4mm; }
+.platform { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; letter-spacing: -.5px; }
+.bar .doc { text-align: right; }
+.bar .doc h1 { margin: 0; font-size: 1.3em; }
+.meta { display: flex; gap: 8mm; margin-bottom: 4mm; font-size: .92em; }
+.meta small { display: block; color: #777; }
+.parties { display: flex; gap: 8mm; margin-bottom: 4mm; {% if not p.sold_by_first %}flex-direction: row-reverse;{% endif %} }
+.parties > div { flex: 1; border: 1px solid #ddd; border-radius: 2mm; padding: 2mm 3mm; }
+.party-title { font-size: .78em; text-transform: uppercase; color: {{ p.accent }}; font-weight: bold; margin-bottom: 1mm; }
+.party-name { font-weight: bold; }
+.lines th { border-bottom: 1.5px solid #333; text-align: left; font-size: .85em; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #eee; }
+.low { display: flex; gap: 6mm; margin-top: 4mm; }
+.low > div { flex: 1; }
+.totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.2em; border-top: 2px solid #333; }
+.note { margin-top: 4mm; font-size: .85em; color: #555; }
+.legends { margin-top: 3mm; }
+</style></head><body>
+<div class="bar">
+  <div class="platform">{{ w.platform }}</div>
+  <div class="doc"><h1>{{ title_upper }}</h1><div class="nw">{{ w.number }} {{ number }}</div></div>
+</div>
+<div class="meta">
+  <div><small>{{ w.date }}</small><span class="nw">{{ date }}</span></div>
+  <div><small>{{ w.order_caption }}</small><span class="nw">{{ refs.order }}</span></div>
+  <div><small>{{ w.payment }}</small>{{ payment }}</div>
+</div>
+<div class="parties">
+  <div>{{ b.party(w.sold_by, supplier, w, "party") }}</div>
+  {% if customer %}<div>{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+</div>
+{{ b.lines_table(d) }}
+<div class="low">
+  <div>{{ b.tax_table(d) }}</div>
+  <div><table class="totals">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.legends(d) }}
+<div class="note">{{ w.platform_note | replace("{p}", w.platform) }}</div>
+{{ b.page_end(d) }}
+</body></html>

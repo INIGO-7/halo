@@ -1,0 +1,48 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.head { display: flex; justify-content: space-between; gap: 8mm; align-items: flex-start; }
+.head > .supplier { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.metabox { flex: 0 0 68mm; border: 1.5px solid {{ p.accent }}; padding: 2mm 3mm; }
+.metabox h1 { margin: 0 0 1mm; font-size: 1.3em; color: {{ p.accent }}; }
+.metabox td { padding: 1px 3px; }
+.cust { margin: 5mm 0 4mm; }
+.party-title { font-size: .78em; text-transform: uppercase; color: #777; letter-spacing: 1px; }
+.lines th { text-align: left; border-bottom: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px solid #e4e4e4; }
+.taxes { margin-top: 4mm; width: 62%; } .taxes th { color: #555; font-weight: normal; border-bottom: 1px solid #aaa; }
+.band { margin-top: 4mm; background: {{ p.accent }}; color: #fff; padding: 3mm 5mm; display: flex; flex-wrap: wrap; gap: 1mm 8mm; align-items: center; }
+.band .item { display: flex; flex-direction: column; }
+.band .item small { font-size: .78em; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
+.band .grand { margin-left: auto; text-align: right; }
+.band .grand b { font-size: 1.9em; white-space: nowrap; }
+.legends { margin-top: 4mm; font-size: .9em; }
+{% if density != 'normal' %}.cust { margin: 2mm 0; } .taxes, .band, .legends { margin-top: 2mm; } .band { padding: 2mm 4mm; }{% endif %}
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div class="metabox"><h1>{{ title_upper }}</h1><table>{{ b.meta_rows(d) }}</table></div>
+</div>
+{% if customer %}<div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+{{ b.lines_table(d) }}
+{{ b.tax_table(d) }}
+<div class="band">
+  <div class="item"><small>{{ w.subtotal }}</small><b class="nw">{{ subtotal }}</b></div>
+  {% if global_discount %}<div class="item"><small>{{ w.global_discount }} {{ global_discount.pct }}</small><b class="nw">{{ global_discount.amount }}</b></div>{% endif %}
+  <div class="item"><small>{{ w.base }}</small><b class="nw">{{ taxable_base }}</b></div>
+  <div class="item"><small>{{ w.vat_total }}</small><b class="nw">{{ vat_total }}</b></div>
+  {% if has_surcharge %}<div class="item"><small>{{ w.surcharge_total }}</small><b class="nw">{{ surcharge_total }}</b></div>{% endif %}
+  {% if has_payable_split %}<div class="item"><small>{{ w.gross_total }}</small><b class="nw">{{ gross_total }}</b></div>{% endif %}
+  {% if withholding %}<div class="item"><small>{{ w.withholding }} {{ withholding.rate }}</small><b class="nw">{{ withholding.amount }}</b></div>{% endif %}
+  {% for s in supplied %}<div class="item"><small>{{ w.supplied }} · {{ s.description }}</small><b class="nw">{{ s.amount }}</b></div>{% endfor %}
+  {% if supplied | length > 1 %}<div class="item"><small>{{ w.supplied_total }}</small><b class="nw">{{ supplied_total }}</b></div>{% endif %}
+  {% for o in other_charges %}<div class="item"><small>{{ o.description }}</small><b class="nw">{{ o.amount }}</b></div>{% endfor %}
+  <div class="item grand"><small>{{ w.total_payable if has_payable_split else w.total }}</small><b>{{ total }}</b></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

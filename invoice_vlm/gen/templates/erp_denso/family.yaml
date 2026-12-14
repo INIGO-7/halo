@@ -1,0 +1,16 @@
+kind: invoice
+split: train
+weight: 3  # about half of real invoices come out of an ERP
+params:
+  font: ["DejaVu Sans Mono", "Liberation Mono", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Liberation Sans"]
+  font_size: {6.5: 2, 7: 3, 7.5: 3, 8: 2}
+  accent: ["#222222", "#333333", "#1f3b5a"]
+  box_fill: ["#e6e6e6", "#efefef", "#ffffff"]
+  show_footer: [true, true, false]
+  show_refs: [true]
+  show_albaran_rows: [true, true, false]
+  show_due_table: [true, true, false]
+  window_customer: [true, false]
+  customer_tax_id_in_grid: [true, false]  # the customer NIF sits in the header grid, not under the customer's name
+words:
+  customer_tax_id: [NIF cliente, CIF cliente, N.I.F., NIF/CIF cliente]

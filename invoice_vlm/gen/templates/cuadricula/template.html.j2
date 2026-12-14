@@ -1,0 +1,51 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 10mm 11mm; }
+td, th { border: 1px solid {{ p.grid }}; }
+th { background: {{ p.cell_fill }}; text-align: left; font-weight: bold; }
+th.num { text-align: right; }
+.k { display: block; font-size: .68em; color: #666; text-transform: uppercase; letter-spacing: .3px; line-height: 1.05; margin-bottom: 1px; }
+.v { font-weight: bold; }
+.t { background: {{ p.accent }}; color: #fff; font-weight: bold; font-size: 1.5em; letter-spacing: 2px; text-transform: uppercase; }
+.party-title { display: none; }
+.party-name { font-weight: bold; }
+.lines { margin-top: 2.5mm; }
+.lines td { border-top: 0; border-bottom: 0; }
+.lines tbody tr:last-child td { border-bottom: 1px solid {{ p.grid }}; }
+.low { display: flex; gap: 2.5mm; margin-top: 2.5mm; align-items: flex-start; }
+.low > div { flex: 1; }
+.totals td:first-child { background: {{ p.cell_fill }}; }
+.grand td { font-weight: bold; font-size: 1.2em; background: {{ p.cell_fill }}; border-top: 2px solid {{ p.grid }}; }
+.taxes th { font-weight: bold; }
+.legends { margin-top: 2.5mm; border: 1px solid {{ p.grid }}; padding: 2px 5px; }
+</style></head><body>
+<table>
+  <tr><td class="t" colspan="4">{{ title_upper }}</td></tr>
+  <tr>
+    <td><span class="k">{{ w.number }}</span><span class="v nw">{{ number }}</span></td>
+    <td><span class="k">{{ w.date }}</span><span class="nw">{{ date }}</span></td>
+    <td><span class="k">{{ w.payment }}</span>{{ payment }}</td>
+    <td><span class="k">{{ w.due }}</span><span class="nw">{{ due_date if due_date else "-" }}</span></td>
+  </tr>
+  {% if p.show_refs %}
+  <tr>
+    <td><span class="k">{{ w.order }}</span><span class="nw">{{ refs.order }}</span></td>
+    <td><span class="k">{{ w.delivery_note }}</span><span class="nw">{{ refs.delivery_note }} · {{ refs.delivery_date }}</span></td>
+    <td colspan="2"><span class="k">{{ w.customer_code }}</span><span class="nw">{{ refs.customer_code }}</span></td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td colspan="2"><span class="k">{{ w.supplier }}</span>{{ b.party(None, supplier, w, "party") }}</td>
+    <td colspan="2"><span class="k">{{ w.customer }}</span>{{ b.party(None, customer, w, "party") }}</td>
+  </tr>
+</table>
+{{ b.lines_table(d) }}
+<div class="low">
+  <div>{{ b.tax_table(d) }}</div>
+  <div><table class="totals">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

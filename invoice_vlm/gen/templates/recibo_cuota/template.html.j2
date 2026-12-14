@@ -1,0 +1,66 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.rec { display: flex; border: {{ "3px double" if p.frame == "double" else ("1.5px dashed" if p.frame == "dashed" else "1.5px solid") }} {{ p.accent }}; }
+.stub { width: 48mm; border-right: 1.5px dashed #777; padding: 3mm; font-size: .9em; }
+.main { flex: 1; padding: 4mm 5mm; }
+.top { display: flex; justify-content: space-between; gap: 6mm; }
+.org { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.title { font-size: 1.4em; font-weight: bold; text-align: right; }
+.num-box { border: 1px solid #777; padding: 1mm 3mm; display: inline-block; margin-top: 1mm; }
+.payer { margin: 4mm 0; padding: 2mm 3mm; background: #f4f4f4; }
+.items td { border-bottom: 1px solid #ddd; }
+.items .tot td { font-weight: bold; font-size: 1.2em; border-top: 2px solid {{ p.accent }}; border-bottom: none; }
+.foot { display: flex; justify-content: space-between; margin-top: 5mm; gap: 6mm; }
+.sig { width: 55mm; text-align: center; border-top: 1px solid #333; margin-top: 16mm; padding-top: 1mm; }
+</style></head><body>
+<div class="rec">
+  {% if p.stub %}
+  <div class="stub">
+    <div class="strong">{{ w.stub_title }}</div>
+    <div>{{ w.number }} {{ n.number }}</div>
+    <div>{{ n.payer.name }}</div>
+    <div>{{ w.member }}: {{ n.member_number }}</div>
+    <div>{{ n.period_label }}</div>
+    <div class="strong">{{ f.money(n.total) }}</div>
+  </div>
+  {% endif %}
+  <div class="main">
+    <div class="top">
+      <div>
+        <div class="org">{{ n.issuer.name }}</div>
+        <div>{{ w.tax_id }}: <span class="nw">{{ n.issuer.tax_id }}</span></div>
+        {% for a in n.issuer.address_lines %}<div>{{ a }}</div>{% endfor %}
+        {% if n.issuer.phone %}<div>{{ w.phone }} {{ n.issuer.phone }}</div>{% endif %}
+      </div>
+      <div style="text-align:right">
+        <div class="title">{{ w.title }}</div>
+        <div class="num-box">{{ w.number }} <b class="nw">{{ n.number }}</b></div>
+        <div>{{ w.date }}: <span class="nw">{{ f.date(n.date) }}</span></div>
+      </div>
+    </div>
+    <div class="payer">
+      <div>{{ w.payer }}: <b>{{ n.payer.name }}</b> · NIF {{ n.payer.tax_id }} · {{ w.member }}: {{ n.member_number }}</div>
+      <div>{{ n.payer.address_lines | join(", ") }}</div>
+      <div>{{ w.period }}: <b>{{ n.period_label }}</b> ({{ f.date(n.period_start) }} – {{ f.date(n.period_end) }})</div>
+    </div>
+    <table class="items">
+      <tr><th style="text-align:left">{{ w.concept }}</th><th class="num">{{ w.amount }}</th></tr>
+      {% for i in n["items"] %}<tr><td>{{ i.concept }}</td><td class="num">{{ f.money(i.amount) }}</td></tr>{% endfor %}
+      <tr class="tot"><td>{{ w.total }}</td><td class="num">{{ f.money(n.total) }}</td></tr>
+    </table>
+    <div class="foot">
+      <div>
+        <div>{{ w.payment }}: {{ n.payment }}</div>
+        {% if n.payment == "Domiciliación bancaria" %}<div>{{ w.domicile }}: {{ n.iban[:9] }} **** **** **** {{ n.iban[-4:] }}</div>{% endif %}
+        <div class="muted" style="margin-top:2mm">{{ w.exempt_note }}</div>
+      </div>
+      <div class="sig">{{ n.signer_role }}</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,17 @@
+kind: invoice_en
+split: heldout
+params:
+  font: ["Liberation Sans Narrow", "Nimbus Sans Narrow", "Lato", "Noto Sans", "Liberation Serif", "Nimbus Roman"]
+  font_size: {7.5: 2, 8: 3, 8.5: 3, 9: 2}
+  accent: ["#1f4e79", "#00737a", "#4b4b4b", "#7a1f1f", "#2e6b3a", "#0f766e"]
+  sidebar: [left, right]
+  sidebar_fill: [true, false]
+  per_rate_totals: [true, false]
+words:
+  title: [Invoice, INVOICE, Statement of fees, Fee invoice, Invoice for services]
+  description: [Services, Description of services, Professional services, Engagement, Description]
+  qty: [Hours, Qty, Units, Days]
+  unit_price: [Rate, Unit rate, Fee rate, Price]
+  amount: [Fee, Amount, Total]
+  customer: [Client, Prepared for, Bill to, Client details]
+  sidebar_title: [Remit to, Payee, Pay to, Supplier]

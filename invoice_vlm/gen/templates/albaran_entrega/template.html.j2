@@ -1,0 +1,75 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm;
+  {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.15em; }
+.doc-title { font-size: 1.8em; font-weight: bold; color: {{ p.accent }}; letter-spacing: 1px; }
+.meta td { padding: 1px 6px; }
+.boxes { display: flex; gap: 6mm; margin: 6mm 0 5mm; }
+.box { flex: 1; border: 1px solid #999; padding: 3mm; }
+.box .party-name { font-size: 1em; }
+.party-title { text-transform: uppercase; font-size: .78em; color: #666; margin-bottom: 1mm; }
+.lines th { border-bottom: 1.5px solid {{ p.accent }}; text-align: left; color: #333; }
+{% if p.borders %}.lines td, .lines th { border: 1px solid #999; }{% else %}.lines tbody tr { border-bottom: 1px solid #ddd; }{% endif %}
+.info { display: flex; gap: 8mm; margin-top: 4mm; }
+.notes { margin-top: 5mm; font-size: .9em; color: #444; }
+.sign { display: flex; justify-content: space-between; margin-top: 8mm; }
+.sign > div { width: 46%; border: 1px solid #999; height: 30mm; padding: 2mm; }
+.copy { text-align: right; font-size: .8em; color: #666; margin-top: 3mm; text-transform: uppercase; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ w.title | upper if p.title_style == "upper" else w.title }}</div>
+    <table class="meta">
+      <tr><td class="muted">{{ w.number }}</td><td class="strong nw">{{ n.number }}</td></tr>
+      <tr><td class="muted">{{ w.date }}</td><td class="nw">{{ f.date(n.date) }}</td></tr>
+      {% if p.show_order %}<tr><td class="muted">{{ w.order }}</td><td class="nw">{{ n.order }} · {{ f.date(n.order_date) }}</td></tr>{% endif %}
+    </table>
+  </div>
+</div>
+<div class="boxes">
+  <div class="box">
+    <div class="party-title">{{ w.customer }}</div>
+    <div class="party-name">{{ n.recipient.name }}</div>
+    <div>{{ w.tax_id }}: <span class="nw">{{ n.recipient.tax_id }}</span></div>
+    {% for a in n.recipient.address_lines %}<div>{{ a }}</div>{% endfor %}
+  </div>
+  <div class="box">
+    <div class="party-title">{{ w.ship_to }}</div>
+    {% for a in n.delivery_address %}<div>{{ a }}</div>{% endfor %}
+  </div>
+</div>
+<table class="lines">
+  <thead><tr>
+    {% if p.show_codes %}<th>{{ w.code }}</th>{% endif %}
+    <th>{{ w.description }}</th><th class="num">{{ w.qty }}</th><th>{{ w.unit }}</th>
+    {% if p.show_lot %}<th>{{ w.lot }}</th>{% endif %}
+  </tr></thead>
+  <tbody>
+  {% for ln in n.lines %}
+    <tr>
+      {% if p.show_codes %}<td class="nw">{{ ln.code }}</td>{% endif %}
+      <td>{{ ln.description }}</td><td class="num">{{ f.num(ln.quantity) }}</td><td>{{ ln.unit }}</td>
+      {% if p.show_lot %}<td class="nw">{{ ln.lot or "" }}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="info">
+  <div>{{ w.packages }}: <b>{{ n.packages }}</b></div>
+  <div>{{ w.weight }}: <b>{{ f.num(n.weight_kg) }} kg</b></div>
+  <div>{{ w.carrier }}: {{ n.carrier }}</div>
+</div>
+<div class="notes">{{ w.notes }}</div>
+<div class="sign">
+  <div><span class="muted">{{ w.signature }} {{ supplier.name }}</span></div>
+  <div><span class="muted">{{ w.received }}</span><br><br>Nombre: ____________________<br>DNI: ________________ &nbsp; {{ w.date }}: ___/___/______</div>
+</div>
+<div class="copy">{{ w.copy_mark }}</div>
+</body></html>

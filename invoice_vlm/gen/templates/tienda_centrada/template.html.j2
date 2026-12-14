@@ -1,0 +1,42 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '14mm 18mm 10mm', 'compact': '9mm 15mm 6mm', 'tight': '6mm 12mm 4mm'}[density] }}; font-variant-ligatures: none; }
+.hd { text-align: center; margin-bottom: 4mm; }
+.hd .shop { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; margin-bottom: 1mm; }
+.hd div { line-height: 1.35; }
+h1 { text-align: center; font-size: 1.35em; margin: 5mm auto 2mm; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-transform: uppercase; color: {{ p.accent }}; }
+.ref { text-align: center; margin-bottom: 4mm; }
+.cust { text-align: center; border: 1px {{ p.rule }} #777; padding: 2mm; margin: 0 auto 5mm; width: 90mm; }
+.cust .party-title { font-size: .8em; text-transform: uppercase; color: #777; }
+.cust .party-name { font-weight: bold; }
+.lines th { text-align: left; border-bottom: 1.5px solid {{ p.accent }}; color: {{ p.accent }}; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1.5px {{ p.rule }} #888; }
+.ctr { margin: 5mm auto 0; text-align: center; }
+.taxes { width: auto; margin: 0 auto; } .taxes th { font-weight: normal; border-bottom: 1px {{ p.rule }} #888; }
+.taxes td, .taxes th { padding-left: 4mm; padding-right: 4mm; text-align: center; }
+.totals { width: 82mm; margin: 4mm auto 0; } .totals td { border-bottom: 1px {{ p.rule }} #aaa; }
+.grand td { font-size: 1.4em; font-weight: bold; border-top: 2px solid {{ p.accent }}; border-bottom: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.legends { text-align: center; margin-top: 5mm; font-size: .92em; }
+.thanks { text-align: center; margin-top: 4mm; font-weight: bold; }
+{% if density != 'normal' %}.hd { margin-bottom: 1mm; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4mm; } .hd .shop { width: 100%; } .cust { display: flex; justify-content: center; gap: 0 4mm; flex-wrap: wrap; width: auto; } .cust div { display: inline; } .hd .shop { font-size: 1.4em; } h1 { margin: 2mm auto 1mm; } .ref { margin-bottom: 2mm; } .cust { margin-bottom: 2mm; padding: 1mm; } .ctr { margin-top: 2mm; } .legends, .thanks { margin-top: 2mm; } .totals { margin-top: 2mm; }{% endif %}
+</style></head><body>
+<div class="hd">
+  {{ b.masthead(supplier) }}
+  <div class="shop">{{ supplier.name }}</div>
+  <div>{{ w.tax_id }}: <span class="nw">{{ supplier.tax_id }}</span></div>
+  {% for a in supplier.address_lines %}<div>{{ a }}</div>{% endfor %}
+  {% if supplier.phone %}<div>{{ w.phone }} {{ supplier.phone }}</div>{% endif %}
+  {% if supplier.email %}<div>{{ supplier.email }}</div>{% endif %}
+</div>
+<h1>{{ title }}</h1>
+<div class="ref">{{ w.number }} <b class="nw">{{ number }}</b> &nbsp;·&nbsp; {{ w.date }} <span class="nw">{{ date }}</span>{% if due_date %} &nbsp;·&nbsp; {{ w.due }} <span class="nw">{{ due_date }}</span>{% endif %} &nbsp;·&nbsp; {{ payment }}</div>
+<div class="cust">{{ b.party(w.customer, customer, w, "party") }}</div>
+{{ b.lines_table(d) }}
+<div class="ctr">{{ b.tax_table(d) }}</div>
+<table class="totals">{{ b.totals_rows(d) }}</table>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

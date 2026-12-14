@@ -1,0 +1,8 @@
+# gen-v5 hard delta, invoice_number: credit notes citing the invoice they correct, and order, delivery-note,
+# customer and contract references printed beside the number.
+probabilities:
+  rectificativa: 0.45
+layout_params:
+  invoice:
+    show_refs: [true]
+hard_share: 0.3

@@ -1,0 +1,387 @@
+# Semantic catalog of the synthetic invoice generator: one entry per sector.
+# concepts: [description, min unit price, max unit price, VAT rate, quantity kind, price decimals (default 2)]
+# Quantity kinds are defined in semantic.QUANTITY_KINDS. Regime weights pick the tax regime of a full invoice;
+# ticket_prob is the share of simplified invoices (VAT-inclusive tickets with no customer).
+
+hosteleria:
+  weight: 1.3
+  ticket_prob: 0.65
+  supplier: {company: 0.8, person: 0.2}
+  customer: {company: 0.7, person: 0.3}
+  regimes: {general: 1.0}
+  lines: [1, 12]
+  concepts:
+    - ["Menú del día", 11.5, 18.9, 10, unit]
+    - ["Café con leche", 1.3, 2.2, 10, unit]
+    - ["Café solo", 1.1, 1.8, 10, unit]
+    - ["Caña de cerveza", 1.8, 3.2, 10, unit]
+    - ["Copa de vino tinto", 2.5, 4.8, 10, unit]
+    - ["Botella de agua mineral", 1.5, 2.8, 10, unit]
+    - ["Refresco de cola", 2.0, 3.2, 10, unit]
+    - ["Tostada con tomate", 2.2, 3.9, 10, unit]
+    - ["Bocadillo de jamón", 4.5, 7.5, 10, unit]
+    - ["Ración de croquetas caseras", 7.0, 12.0, 10, unit]
+    - ["Ensalada mixta", 7.5, 11.0, 10, unit]
+    - ["Paella de marisco (por persona)", 15.0, 24.0, 10, unit]
+    - ["Tortilla de patatas", 6.0, 10.5, 10, unit]
+    - ["Calamares a la romana", 9.0, 14.5, 10, unit]
+    - ["Entrecot de ternera", 18.0, 28.0, 10, unit]
+    - ["Merluza a la plancha", 15.0, 22.0, 10, unit]
+    - ["Postre casero", 4.0, 6.5, 10, unit]
+    - ["Pan y aperitivo", 1.2, 2.5, 10, unit]
+    - ["Botella de vino crianza", 14.0, 32.0, 10, unit]
+    - ["Zumo de naranja natural", 2.8, 4.5, 10, unit]
+    - ["Habitación doble (noche)", 65.0, 180.0, 10, nights]
+    - ["Habitación individual (noche)", 48.0, 120.0, 10, nights]
+    - ["Desayuno buffet", 8.0, 16.0, 10, unit]
+    - ["Suplemento cama supletoria", 15.0, 30.0, 10, nights]
+    - ["Aparcamiento (día)", 12.0, 22.0, 21, nights]
+    - ["Servicio de lavandería", 6.0, 18.0, 21, unit]
+    - ["Menú degustación", 45.0, 95.0, 10, unit]
+    - ["Alquiler de sala de reuniones", 90.0, 350.0, 21, unit]
+
+gasolinera:
+  weight: 1.0
+  ticket_prob: 0.75
+  supplier: {company: 1.0}
+  customer: {company: 0.8, person: 0.2}
+  regimes: {general: 1.0}
+  lines: [1, 4]
+  concepts:
+    - ["Gasóleo A", 1.289, 1.689, 21, liters, 3]
+    - ["Gasolina sin plomo 95", 1.399, 1.799, 21, liters, 3]
+    - ["Gasolina sin plomo 98", 1.519, 1.929, 21, liters, 3]
+    - ["Gasóleo A+ premium", 1.389, 1.789, 21, liters, 3]
+    - ["AdBlue a granel", 0.699, 1.199, 21, liters, 3]
+    - ["Lavado exprés", 5.0, 9.0, 21, unit]
+    - ["Lavado completo con cera", 9.0, 16.0, 21, unit]
+    - ["Aspiradora (ficha)", 1.0, 2.0, 21, unit]
+    - ["Aceite motor 5W30 1 l", 9.5, 18.0, 21, unit]
+    - ["Líquido limpiaparabrisas 5 l", 3.5, 7.5, 21, unit]
+    - ["Botella de agua 1,5 l", 0.9, 1.9, 10, unit]
+    - ["Bocadillo envasado", 2.9, 4.9, 10, unit]
+    - ["Café de máquina", 1.0, 1.8, 10, unit]
+    - ["Barra de pan", 0.8, 1.6, 4, unit]
+    - ["Periódico del día", 1.5, 2.5, 4, unit]
+    - ["Chicles", 1.0, 2.2, 21, unit]
+    - ["Bolsa de hielo 2 kg", 1.5, 2.9, 10, unit]
+    - ["Bombona de butano", 15.0, 22.0, 21, unit]
+    - ["Saco de carbón vegetal", 4.5, 9.0, 21, unit]
+    - ["Revista semanal", 2.0, 4.5, 4, unit]
+    - ["Ambientador para coche", 2.5, 6.0, 21, unit]
+    - ["Leche entera 1 l", 0.8, 1.4, 4, unit]
+
+suministros:
+  weight: 1.0
+  ticket_prob: 0.0
+  supplier: {company: 1.0}
+  customer: {company: 0.6, person: 0.4}
+  regimes: {general: 1.0}
+  lines: [3, 9]
+  concepts:
+    - ["Término de potencia P1", 0.0721, 0.1123, 21, kw_days, 4]
+    - ["Término de potencia P2", 0.0021, 0.0089, 21, kw_days, 4]
+    - ["Energía consumida punta", 0.1450, 0.2890, 21, kwh, 4]
+    - ["Energía consumida llano", 0.1120, 0.2210, 21, kwh, 4]
+    - ["Energía consumida valle", 0.0790, 0.1650, 21, kwh, 4]
+    - ["Impuesto sobre la electricidad", 1.5, 18.0, 21, one]
+    - ["Alquiler de equipos de medida", 0.0266, 0.0446, 21, days, 4]
+    - ["Bono social de financiación", 0.0127, 0.0193, 21, days, 4]
+    - ["Cuota de servicio de agua", 4.5, 14.0, 10, one]
+    - ["Consumo de agua bloque 1 (m³)", 0.45, 0.95, 10, m3]
+    - ["Consumo de agua bloque 2 (m³)", 0.95, 1.85, 10, m3]
+    - ["Canon de saneamiento", 0.35, 0.75, 10, m3]
+    - ["Cuota de conservación de contador", 0.8, 2.5, 10, one]
+    - ["Tarifa fibra 600 Mb", 25.0, 45.0, 21, one]
+    - ["Tarifa fibra 1 Gb y móvil", 39.0, 69.0, 21, one]
+    - ["Línea móvil adicional", 6.0, 15.0, 21, one]
+    - ["Alquiler de router", 2.0, 5.0, 21, one]
+    - ["Paquete de televisión", 8.0, 25.0, 21, one]
+    - ["Llamadas fuera de tarifa", 0.5, 12.0, 21, one]
+    - ["Término fijo de gas natural", 0.1150, 0.3200, 21, days, 4]
+    - ["Consumo de gas natural", 0.0550, 0.1250, 21, kwh, 4]
+    - ["Impuesto especial sobre hidrocarburos", 0.00234, 0.00234, 21, kwh, 5]
+    - ["Mantenimiento de caldera", 6.0, 12.0, 21, one]
+    - ["Recogida de residuos", 5.0, 16.0, 10, one]
+
+profesional:
+  weight: 1.2
+  ticket_prob: 0.0
+  supplier: {person: 0.7, company: 0.3}
+  customer: {company: 0.85, person: 0.15}
+  regimes: {irpf: 0.8, general: 0.2}
+  withholding_rates: [15, 15, 15, 7]
+  supplied: {prob: 0.3, items: [Tasas de registro abonadas por cuenta del cliente, Gastos de notaría (suplido), Tasas judiciales (suplido), Mensajería y certificados (suplido), Desplazamiento y peajes (suplido)]}
+  lines: [1, 8]
+  concepts:
+    - ["Honorarios por asesoramiento fiscal", 60.0, 450.0, 21, one]
+    - ["Asesoría contable mensual", 90.0, 380.0, 21, months]
+    - ["Gestión laboral y nóminas", 12.0, 25.0, 21, units_mid]
+    - ["Presentación de impuestos trimestrales", 45.0, 180.0, 21, one]
+    - ["Elaboración de cuentas anuales", 250.0, 1200.0, 21, one]
+    - ["Consultoría estratégica (horas)", 55.0, 140.0, 21, hours]
+    - ["Desarrollo de software a medida (horas)", 35.0, 85.0, 21, hours]
+    - ["Diseño gráfico de identidad corporativa", 300.0, 2500.0, 21, one]
+    - ["Redacción de contrato mercantil", 250.0, 900.0, 21, one]
+    - ["Defensa jurídica en procedimiento", 600.0, 4500.0, 21, one]
+    - ["Informe pericial", 400.0, 2200.0, 21, one]
+    - ["Traducción jurada (página)", 25.0, 45.0, 21, units_mid]
+    - ["Proyecto técnico de arquitectura", 900.0, 6000.0, 21, one]
+    - ["Dirección de obra", 500.0, 3500.0, 21, one]
+    - ["Certificado de eficiencia energética", 60.0, 180.0, 21, one]
+    - ["Formación in company (horas)", 40.0, 120.0, 21, hours]
+    - ["Auditoría de protección de datos", 350.0, 1500.0, 21, one]
+    - ["Fotografía de producto (sesión)", 150.0, 600.0, 21, one]
+    - ["Locución y edición de audio", 80.0, 400.0, 21, one]
+    - ["Gestión de redes sociales (mes)", 200.0, 900.0, 21, months]
+    - ["Tasación de inmueble", 250.0, 600.0, 21, one]
+    - ["Mediación y negociación (horas)", 60.0, 150.0, 21, hours]
+    - ["Desplazamiento (km)", 0.19, 0.26, 21, km]
+
+construccion:
+  weight: 1.0
+  ticket_prob: 0.0
+  supplier: {company: 0.85, person: 0.15}
+  customer: {company: 1.0}
+  regimes: {isp: 0.65, general: 0.35}
+  supplied: {prob: 0.12, items: [Tasa de licencia de obra (suplido), Tasa de ocupación de vía pública (suplido)]}
+  lines: [1, 18]
+  concepts:
+    - ["Demolición de tabiquería", 9.0, 18.0, 21, m2]
+    - ["Levantado de alicatado", 7.0, 14.0, 21, m2]
+    - ["Tabique de ladrillo hueco doble", 18.0, 32.0, 21, m2]
+    - ["Enlucido de yeso", 8.0, 15.0, 21, m2]
+    - ["Alicatado con azulejo cerámico", 22.0, 45.0, 21, m2]
+    - ["Solado de gres porcelánico", 25.0, 55.0, 21, m2]
+    - ["Pintura plástica en paredes", 5.5, 11.0, 21, m2]
+    - ["Falso techo de placa de yeso", 18.0, 34.0, 21, m2]
+    - ["Instalación eléctrica (punto de luz)", 35.0, 75.0, 21, units_mid]
+    - ["Toma de corriente empotrada", 28.0, 55.0, 21, units_mid]
+    - ["Instalación de fontanería (baño completo)", 650.0, 1900.0, 21, one]
+    - ["Plato de ducha y mampara", 280.0, 900.0, 21, one]
+    - ["Carpintería de aluminio (ventana)", 280.0, 750.0, 21, units_small]
+    - ["Puerta interior lacada", 180.0, 420.0, 21, units_small]
+    - ["Hormigón HA-25 (m³)", 75.0, 120.0, 21, m3]
+    - ["Acero corrugado B500S (kg)", 0.95, 1.45, 21, kg]
+    - ["Encofrado de forjado", 22.0, 38.0, 21, m2]
+    - ["Impermeabilización de cubierta", 18.0, 36.0, 21, m2]
+    - ["Alquiler de andamio (semana)", 120.0, 380.0, 21, weeks]
+    - ["Contenedor de escombros", 140.0, 260.0, 21, units_small]
+    - ["Mano de obra oficial de primera (horas)", 22.0, 34.0, 21, hours]
+    - ["Mano de obra peón (horas)", 16.0, 24.0, 21, hours]
+    - ["Certificación de obra nº {n}", 3000.0, 48000.0, 21, one]
+    - ["Movimiento de tierras (m³)", 6.0, 14.0, 21, m3]
+    - ["Aislamiento térmico SATE", 38.0, 72.0, 21, m2]
+
+comercio_minorista:
+  weight: 1.0
+  ticket_prob: 0.0
+  supplier: {company: 1.0}
+  customer: {person: 0.75, company: 0.25}
+  regimes: {recargo: 0.8, general: 0.2}
+  lines: [1, 30]
+  concepts:
+    - ["Aceite de oliva virgen extra 1 l (caja 12)", 60.0, 110.0, 4, units_small]
+    - ["Leche semidesnatada 1 l (pack 6)", 4.5, 7.5, 4, units_mid]
+    - ["Harina de trigo 1 kg (fardo 10)", 6.0, 11.0, 4, units_small]
+    - ["Huevos frescos (docena)", 2.2, 3.8, 4, units_mid]
+    - ["Pan de molde integral", 1.2, 2.4, 4, units_mid]
+    - ["Arroz redondo 1 kg", 1.0, 2.0, 10, units_mid]
+    - ["Pasta alimenticia 500 g", 0.6, 1.4, 10, units_mid]
+    - ["Conserva de atún (pack 3)", 2.4, 4.8, 10, units_mid]
+    - ["Agua mineral 1,5 l (pack 6)", 1.8, 3.6, 10, units_mid]
+    - ["Zumo de frutas 1 l", 0.9, 2.2, 10, units_mid]
+    - ["Café molido 250 g", 2.2, 4.9, 10, units_mid]
+    - ["Galletas surtidas 500 g", 1.3, 3.2, 10, units_mid]
+    - ["Yogur natural (pack 4)", 1.1, 2.4, 10, units_mid]
+    - ["Queso curado (kg)", 9.0, 18.0, 10, kg]
+    - ["Jamón serrano (kg)", 12.0, 28.0, 10, kg]
+    - ["Cerveza lata 33 cl (pack 24)", 9.0, 18.0, 21, units_small]
+    - ["Vino tinto joven 75 cl", 2.5, 7.5, 21, units_mid]
+    - ["Detergente líquido 3 l", 4.5, 9.5, 21, units_mid]
+    - ["Lavavajillas concentrado 1 l", 1.5, 3.8, 21, units_mid]
+    - ["Papel higiénico (pack 12)", 3.5, 7.0, 21, units_mid]
+    - ["Bolsas de basura (rollo)", 0.9, 2.2, 21, units_mid]
+    - ["Champú 400 ml", 1.8, 5.5, 21, units_mid]
+    - ["Pilas alcalinas AA (pack 4)", 2.5, 6.5, 21, units_mid]
+    - ["Bombilla LED E27", 1.5, 4.5, 21, units_mid]
+    - ["Cuaderno espiral A4", 1.1, 3.2, 21, units_mid]
+    - ["Bolígrafo azul (caja 50)", 8.0, 18.0, 21, units_small]
+    - ["Libro de texto escolar", 18.0, 42.0, 4, units_small]
+    - ["Revista mensual", 2.5, 6.0, 4, units_mid]
+    - ["Fruta de temporada (kg)", 1.2, 3.8, 4, kg]
+    - ["Verdura fresca (kg)", 0.9, 3.2, 4, kg]
+
+saas_ue:
+  weight: 0.8
+  ticket_prob: 0.0
+  supplier: {company: 1.0}
+  customer: {company: 1.0}
+  regimes: {intracom: 0.7, general: 0.3}
+  lines: [1, 6]
+  concepts:
+    - ["Suscripción plan Business (mensual)", 49.0, 399.0, 21, months]
+    - ["Suscripción plan Enterprise (anual)", 2400.0, 18000.0, 21, one]
+    - ["Usuarios adicionales (licencia/mes)", 8.0, 29.0, 21, units_big]
+    - ["Almacenamiento adicional 1 TB", 12.0, 45.0, 21, units_small]
+    - ["Llamadas a la API (bloque de 100.000)", 15.0, 60.0, 21, units_mid]
+    - ["Soporte prioritario 24/7", 150.0, 900.0, 21, months]
+    - ["Servicio de implantación y configuración", 800.0, 6500.0, 21, one]
+    - ["Migración de datos", 400.0, 3500.0, 21, one]
+    - ["Formación online para administradores", 250.0, 1200.0, 21, one]
+    - ["Integración con ERP (horas)", 60.0, 120.0, 21, hours]
+    - ["Licencia de módulo de analítica", 90.0, 600.0, 21, months]
+    - ["Alojamiento en servidor dedicado", 120.0, 950.0, 21, months]
+    - ["Certificado SSL de organización", 60.0, 250.0, 21, one]
+    - ["Copia de seguridad gestionada", 25.0, 140.0, 21, months]
+    - ["Consultoría de ciberseguridad (horas)", 70.0, 160.0, 21, hours]
+    - ["Desarrollo de funcionalidad personalizada", 1200.0, 9000.0, 21, one]
+    - ["Registro de dominio (anual)", 9.0, 35.0, 21, units_small]
+    - ["Créditos de envío de correo (10.000)", 10.0, 45.0, 21, units_small]
+    - ["Mantenimiento evolutivo (bolsa de horas)", 900.0, 4800.0, 21, one]
+    - ["Panel de monitorización", 30.0, 180.0, 21, months]
+
+alquiler:
+  weight: 0.8
+  ticket_prob: 0.0
+  supplier: {person: 0.6, company: 0.4}
+  customer: {company: 0.9, person: 0.1}
+  regimes: {irpf: 1.0}
+  withholding_rates: [19]
+  supplied: {prob: 0.25, items: [Tasa de basuras abonada por cuenta del arrendatario, Gastos de formalización del contrato (suplido), Fianza depositada en el organismo oficial (suplido)]}
+  lines: [1, 4]
+  concepts:
+    - ["Renta mensual del local comercial", 450.0, 4800.0, 21, one]
+    - ["Renta mensual de oficina", 380.0, 3600.0, 21, one]
+    - ["Renta mensual de nave industrial", 900.0, 9500.0, 21, one]
+    - ["Plaza de garaje (mensualidad)", 45.0, 160.0, 21, one]
+    - ["Trastero (mensualidad)", 35.0, 120.0, 21, one]
+    - ["Gastos de comunidad repercutidos", 30.0, 420.0, 21, one]
+    - ["Repercusión del IBI (parte proporcional)", 40.0, 600.0, 21, one]
+    - ["Tasa de basuras repercutida", 8.0, 60.0, 21, one]
+    - ["Actualización de renta por IPC", 5.0, 140.0, 21, one]
+    - ["Suministro de agua repercutido", 12.0, 90.0, 21, one]
+    - ["Mantenimiento de ascensor repercutido", 15.0, 85.0, 21, one]
+    - ["Alquiler de mobiliario de oficina", 60.0, 450.0, 21, one]
+    - ["Renta de almacén logístico", 1200.0, 14000.0, 21, one]
+    - ["Alquiler de puesto de coworking", 120.0, 350.0, 21, units_small]
+    - ["Alquiler de valla publicitaria", 250.0, 1500.0, 21, one]
+    - ["Uso de sala polivalente", 80.0, 400.0, 21, units_small]
+    - ["Alquiler de terreno para acopio", 300.0, 2500.0, 21, one]
+    - ["Renta de local (carencia parcial)", 200.0, 1800.0, 21, one]
+    - ["Servicio de limpieza de zonas comunes", 40.0, 260.0, 21, one]
+    - ["Climatización centralizada repercutida", 25.0, 300.0, 21, one]
+
+formacion:
+  weight: 0.6
+  ticket_prob: 0.0
+  supplier: {company: 0.6, person: 0.4}
+  customer: {person: 0.6, company: 0.4}
+  regimes: {exento: 1.0}
+  lines: [1, 6]
+  concepts:
+    - ["Matrícula curso de inglés B2", 60.0, 180.0, 0, one]
+    - ["Mensualidad academia de idiomas", 45.0, 160.0, 0, months]
+    - ["Clases de refuerzo escolar (horas)", 12.0, 30.0, 0, hours]
+    - ["Curso de preparación de oposiciones", 90.0, 260.0, 0, months]
+    - ["Curso de programación en Python", 250.0, 900.0, 0, one]
+    - ["Taller de contabilidad básica", 80.0, 320.0, 0, one]
+    - ["Curso de prevención de riesgos laborales", 60.0, 240.0, 0, units_small]
+    - ["Formación en primeros auxilios", 45.0, 180.0, 0, units_small]
+    - ["Clases particulares de matemáticas (horas)", 15.0, 35.0, 0, hours]
+    - ["Curso intensivo de verano", 180.0, 650.0, 0, one]
+    - ["Máster de especialización (plazo)", 300.0, 1500.0, 0, one]
+    - ["Curso de manipulador de alimentos", 25.0, 60.0, 0, units_small]
+    - ["Clases de música (mensualidad)", 40.0, 120.0, 0, months]
+    - ["Escuela infantil (mensualidad)", 250.0, 520.0, 0, months]
+    - ["Curso de carretillero", 120.0, 320.0, 0, units_small]
+    - ["Certificado de profesionalidad (módulo)", 200.0, 850.0, 0, one]
+    - ["Taller de oratoria", 60.0, 240.0, 0, one]
+    - ["Clases de dibujo y pintura", 35.0, 110.0, 0, months]
+    - ["Preparación de examen de acceso", 120.0, 480.0, 0, one]
+    - ["Asistencia sanitaria en consulta", 40.0, 120.0, 0, units_small]
+
+supermercado:
+  weight: 1.0
+  ticket_prob: 0.9
+  supplier: {company: 1.0}
+  customer: {person: 0.5, company: 0.5}
+  regimes: {general: 1.0}
+  lines: [3, 35]
+  concepts:
+    - ["Leche entera 1 l", 0.79, 1.29, 4, units_small]
+    - ["Pan de barra", 0.45, 1.20, 4, units_small]
+    - ["Huevos L docena", 1.99, 3.49, 4, units_small]
+    - ["Aceite de oliva 1 l", 5.49, 9.95, 4, units_small]
+    - ["Tomates (kg)", 1.29, 3.49, 4, kg]
+    - ["Manzanas golden (kg)", 1.49, 2.99, 4, kg]
+    - ["Plátanos de Canarias (kg)", 1.79, 3.29, 4, kg]
+    - ["Patatas malla 3 kg", 2.49, 4.99, 4, units_small]
+    - ["Queso fresco 250 g", 1.39, 2.79, 4, units_small]
+    - ["Pollo entero (kg)", 2.99, 4.99, 10, kg]
+    - ["Filetes de ternera (kg)", 9.95, 16.95, 10, kg]
+    - ["Salmón fresco (kg)", 12.95, 22.95, 10, kg]
+    - ["Arroz largo 1 kg", 0.99, 1.89, 10, units_small]
+    - ["Macarrones 500 g", 0.59, 1.29, 10, units_small]
+    - ["Tomate frito 400 g", 0.69, 1.49, 10, units_small]
+    - ["Agua mineral 1,5 l", 0.25, 0.65, 10, units_small]
+    - ["Zumo de naranja 1 l", 1.09, 2.49, 10, units_small]
+    - ["Yogures naturales x4", 0.89, 1.99, 10, units_small]
+    - ["Galletas maría", 0.99, 2.29, 10, units_small]
+    - ["Café molido natural 250 g", 2.19, 4.49, 10, units_small]
+    - ["Chocolate con leche 100 g", 0.89, 2.19, 10, units_small]
+    - ["Cerveza lata 33 cl", 0.45, 1.10, 21, units_small]
+    - ["Vino tinto crianza", 3.95, 12.95, 21, units_small]
+    - ["Refresco de naranja 2 l", 0.99, 2.19, 10, units_small]
+    - ["Detergente 40 lavados", 5.95, 11.95, 21, units_small]
+    - ["Suavizante 2 l", 1.99, 4.49, 21, units_small]
+    - ["Papel de cocina x2", 1.49, 2.99, 21, units_small]
+    - ["Gel de ducha 750 ml", 1.29, 3.99, 21, units_small]
+    - ["Pasta de dientes", 0.99, 3.49, 21, units_small]
+    - ["Bolsa reutilizable", 0.10, 0.50, 21, units_small]
+    - ["Comida para gatos 1,5 kg", 3.49, 8.99, 21, units_small]
+    - ["Pañales talla 4", 7.95, 13.95, 21, units_small]
+
+# Trap tickets: toll and parking receipts and travel tickets are simplified invoices (sector-dedicated families).
+peaje:
+  weight: 0.15
+  ticket_prob: 1.0
+  supplier: {company: 1.0}
+  customer: {company: 0.6, person: 0.4}
+  regimes: {general: 1.0}
+  lines: [1, 1]
+  concepts:
+    - ["Peaje Tramo Valdemar-Montealto Cat. 1", 2.10, 9.80, 21, one]
+    - ["Peaje Tramo Riosol-Fuentesanta Cat. 1", 3.40, 14.60, 21, one]
+    - ["Peaje Tramo Peñarroja-Los Olivos Cat. 2", 5.20, 21.90, 21, one]
+    - ["Peaje Tramo El Pinar-La Vega Ligeros", 1.85, 7.45, 21, one]
+    - ["Peaje Tramo Las Lomas-El Molino Cat. 1", 2.60, 11.20, 21, one]
+    - ["Peaje Tramo Puerto Alto-Villaverde Pesados 1", 8.90, 32.50, 21, one]
+    - ["Peaje Autopista Tramo Norte-Sur Cat. 1", 4.15, 18.75, 21, one]
+    - ["Peaje Tramo Sierra Alta-Valle Bajo Cat. 2", 6.30, 24.80, 21, one]
+    - ["Peaje Tramo Ribera-Campo Alto Cat. 1", 1.95, 8.60, 21, one]
+    - ["Estacionamiento {n} h", 1.80, 28.00, 21, one]
+    - ["Aparcamiento rotación {n} h", 1.50, 24.00, 21, one]
+    - ["Parking tarifa diaria", 9.00, 22.00, 21, one]
+    - ["Aparcamiento estación (día)", 6.50, 18.00, 21, one]
+
+transporte:
+  weight: 0.12
+  ticket_prob: 1.0
+  supplier: {company: 1.0}
+  customer: {company: 0.6, person: 0.4}
+  regimes: {general: 1.0}
+  lines: [1, 1]
+  concepts:
+    - ["Billete Madrid-Valencia", 14.90, 48.50, 10, one]
+    - ["Billete Sevilla-Córdoba", 7.50, 26.40, 10, one]
+    - ["Billete Zaragoza-Barcelona", 12.80, 39.90, 10, one]
+    - ["Billete Bilbao-Santander", 6.90, 18.20, 10, one]
+    - ["Billete Granada-Málaga", 9.10, 21.50, 10, one]
+    - ["Billete Valladolid-Salamanca", 7.20, 17.80, 10, one]
+    - ["Billete Murcia-Alicante", 5.95, 16.40, 10, one]
+    - ["Billete Oviedo-León", 8.40, 22.60, 10, one]
+    - ["Billete ida y vuelta Toledo-Madrid", 9.80, 24.00, 10, one]
+    - ["Billete autobús Logroño-Pamplona", 7.10, 15.90, 10, one]
+    - ["Billete tren Cádiz-Jerez", 3.60, 9.80, 10, one]
+    - ["Billete autobús Huesca-Lleida", 6.40, 14.20, 10, one]

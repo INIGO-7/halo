@@ -1,0 +1,26 @@
+kind: no_factura
+split: heldout
+nonfiscal_types: [albaran]
+params:
+  show_served: [true, false]
+  filled_receiver: [true, false]
+words:
+  title: [ALBARÁN, ALBARÁN DE TRANSPORTE, HOJA DE ENTREGA, ALBARÁN DE REPARTO, NOTA DE ENTREGA]
+  number: [Nº, Número, Albarán nº, Doc. nº]
+  order: [Pedido cliente, Su referencia, Pedido]
+  sender: [REMITENTE, Remitente, EXPEDIDOR]
+  consignee: [DESTINATARIO, Destinatario, CONSIGNATARIO]
+  ship_to: [Punto de descarga, Dirección de entrega, Entrega en]
+  code: [Ref., Código, Artículo]
+  ordered: [Pedido, Cant. pedida, Solicitado]
+  served: [Servido, Entregado, Cant. servida]
+  pending: [Pendiente, Pdte., Por servir]
+  packages: [Bultos, Nº de bultos, Palés/bultos]
+  weight: [Peso (kg), Kg, Peso bruto]
+  carrier: [Transportista, Conductor/agencia, Empresa transporte]
+  plate: [Matrícula, Vehículo, Matr.]
+  time: [Hora de entrega, Hora, Hora llegada]
+  check_goods: [Mercancía en buen estado, Material sin desperfectos, Género conforme]
+  check_packing: [Embalaje correcto, Embalaje intacto, Precinto sin abrir]
+  check_complete: [Entrega completa, Cantidades conformes, Sin faltas]
+  received: [Recibido por, Firma del receptor, Conforme destinatario]

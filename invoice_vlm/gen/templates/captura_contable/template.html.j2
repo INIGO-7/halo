@@ -1,0 +1,60 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page="290mm 190mm") }}
+body { width: 290mm; min-height: 0; display: block; padding-top: 3mm; background: #e9ecef; font-size: {{ p.font_size }}pt; }
+.win { margin: 0 3mm; background: #fff; border: 1px solid #9aa0a6; min-height: 182mm; display: flex; flex-direction: column; }
+.titlebar { background: {{ p.accent }}; color: #fff; padding: 1.2mm 3mm; display: flex; justify-content: space-between; }
+.menu { background: #f3f3f3; border-bottom: 1px solid #ccc; padding: 1mm 3mm; }
+.menu span { margin-right: 5mm; }
+.main { display: flex; flex: 1; min-height: 0; }
+.side { width: 38mm; background: #f7f7f9; border-right: 1px solid #ddd; padding: 3mm; color: #444; }
+.side div { padding: 1mm 0; }
+.side .on { color: {{ p.accent }}; font-weight: bold; }
+.form { flex: 1; padding: 3mm 4mm; overflow: hidden; }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 4mm; margin-bottom: 3mm; }
+.f small { display: block; color: #666; font-size: .85em; }
+.f div { border: 1px solid #c8c8c8; padding: .8mm 1.5mm; min-height: 5mm; background: #fff; }
+.party-title { color: #666; font-size: .85em; }
+.party-name { font-weight: bold; }
+.parties { display: flex; gap: 4mm; margin-bottom: 3mm; }
+.parties > div { flex: 1; border: 1px solid #c8c8c8; padding: 1.5mm 2mm; }
+.lines th { background: #eef1f5; border: 1px solid #c8c8c8; text-align: left; font-weight: normal; }
+.lines th.num { text-align: right; }
+.lines td { border: 1px solid #e0e0e0; }
+.low { display: flex; gap: 4mm; margin-top: 3mm; }
+.low > div { flex: 1; }
+.taxes th { background: #eef1f5; font-weight: normal; }
+.grand td { font-weight: bold; background: #eef1f5; }
+.buttons { text-align: right; margin-top: 3mm; }
+.buttons span { border: 1px solid #999; padding: 1mm 5mm; margin-left: 2mm; background: #f3f3f3; }
+.statusbar { border-top: 1px solid #ccc; background: #f3f3f3; padding: .8mm 3mm; color: #555; font-size: .9em; }
+</style></head><body><div class="win">
+<div class="titlebar"><span>{{ w.app }} — {{ w.module }}</span><span>— ☐ ✕</span></div>
+<div class="menu">{% for m in w.menu %}<span>{{ m }}</span>{% endfor %}</div>
+<div class="main">
+  {% if p.sidebar %}<div class="side">{% for m in w.menu %}<div class="{{ 'on' if loop.index == 3 else '' }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  <div class="form">
+    <div class="fields">
+      <div class="f"><small>{{ w.doc_kind }}</small><div>{{ title }}</div></div>
+      <div class="f"><small>{{ w.number }}</small><div class="nw">{{ number }}</div></div>
+      <div class="f"><small>{{ w.date }}</small><div class="nw">{{ date }}</div></div>
+      <div class="f"><small>{{ w.account }}</small><div>6000{{ refs.customer_code[-4:] }}</div></div>
+      <div class="f"><small>{{ w.payment }}</small><div>{{ payment }}</div></div>
+      <div class="f"><small>{{ w.due }}</small><div class="nw">{{ due_date if due_date else "" }}</div></div>
+    </div>
+    <div class="parties">
+      <div>{{ b.party(w.supplier, supplier, w, "party") }}</div>
+      {% if customer %}<div>{{ b.party(w.customer, customer, w, "party") }}</div>{% endif %}
+    </div>
+    {{ b.lines_table(d) }}
+    <div class="low">
+      <div>{{ b.tax_table(d) }}</div>
+      <div><table class="totals">{{ b.totals_rows(d) }}</table></div>
+    </div>
+    {{ b.legends(d) }}
+    <div class="buttons"><span>{{ w.cancel }}</span><span>{{ w.save }}</span></div>
+  </div>
+</div>
+<div class="statusbar">{{ w.status }}</div>
+</div></body></html>

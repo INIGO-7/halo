@@ -1,0 +1,6 @@
+# gen-v4 delta: simplified tickets photographed or scanned at low quality (creased, faded, cropped), against
+# ticket-like documents that are not invoices (card vouchers, delivery notes without prices, quotes).
+probabilities:
+  no_factura: 0.18
+  photo_wrinkles_ticket: 0.9
+hard_share: 0.75

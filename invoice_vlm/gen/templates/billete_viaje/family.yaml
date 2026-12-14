@@ -1,0 +1,26 @@
+kind: ticket
+split: heldout
+sectors: [transporte]
+params:
+  font: {"DejaVu Sans": 3, "Liberation Sans": 2, "Liberation Sans Narrow": 2, "DejaVu Sans Mono": 2, "Noto Sans": 1}
+  width_mm: [72, 80, 80]
+  desc_upper: [false, false, true]
+  show_qr: [true, true, false]
+  title_place: [top, bottom]
+  fare_class: [Turista, Estándar, Básico, Preferente, Única]
+  passenger: ["GARCIA LOPEZ, MARIA", "MARTINEZ RUIZ, JAVIER", "SANCHEZ GIL, LAURA", "FERNANDEZ MORENO, PABLO", "LOPEZ DIAZ, CARMEN", "RODRIGUEZ PEREZ, DAVID", "GOMEZ NAVARRO, ANA", "JIMENEZ ROMERO, LUIS", "ALONSO MOLINA, ELENA", "HERNANDEZ VEGA, SERGIO"]
+words:
+  ticket_title: [BILLETE, Billete, TARJETA DE EMBARQUE, BILLETE DE VIAJE, Título de transporte]
+  invoice_title: [FACTURA SIMPLIFICADA, Factura simplificada, Factura simplificada nº, FRA. SIMPLIFICADA]
+  origin: [Origen, ORIGEN, Salida desde, De]
+  destination: [Destino, DESTINO, Llegada a, A]
+  departure: [Salida, Hora salida, SALE, Sal.]
+  arrival: [Llegada, Hora llegada, LLEGA, Lleg.]
+  travel_date: [Fecha de viaje, Fecha viaje, Día de viaje, Fecha salida]
+  issue_caption: [Fecha emisión, Emitido, Fecha de compra, Fecha venta]
+  coach: [Coche, Vagón, Autocar, Bus]
+  seat: [Plaza, Asiento, Butaca]
+  class_caption: [Clase, Tarifa, Tipo de tarifa]
+  passenger_caption: [Viajero, Pasajero, Nombre, Titular]
+  locator: [Localizador, Código reserva, Loc., Referencia]
+  thanks: [Buen viaje, Le deseamos un feliz viaje, Gracias por viajar con nosotros, Presente este billete al subir, Billete nominativo e intransferible]

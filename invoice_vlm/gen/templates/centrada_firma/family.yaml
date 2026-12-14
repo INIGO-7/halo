@@ -1,0 +1,10 @@
+kind: invoice
+split: train
+params:
+  show_bank: [false]
+  footer_iban: [false]
+  font: ["Liberation Serif", "Nimbus Roman", "C059", "DejaVu Sans", "Noto Sans"]
+  accent: ["#1f4e79", "#2e6b3a", "#4b4b4b", "#7a1f1f"]
+  stamp_text: ["Sello y firma", "Recibí conforme", "Conforme cliente"]
+  meta_layout: [inline, table]
+amount_only_lines: true

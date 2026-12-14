@@ -1,0 +1,43 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set rule = p.rule_char * 160 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 12mm 12mm; color: #222; }
+td, th { padding-left: 2px; padding-right: 2px; }
+.rule { white-space: nowrap; overflow: hidden; color: #555; line-height: 1; margin: 1.5mm 0; }
+.title { font-size: 1.5em; font-weight: bold; text-transform: uppercase; }
+.party-title { text-transform: uppercase; font-weight: bold; }
+.party-name { font-weight: bold; text-transform: uppercase; }
+.meta td { padding: 0 8px 0 0; }
+.cols { display: flex; justify-content: space-between; gap: 8mm; }
+.cols > div { flex: 1; }
+.lines th { text-transform: uppercase; text-align: left; font-weight: bold; }
+.lines th.num { text-align: right; }
+.lines thead th { border-top: 1px dashed #333; border-bottom: 1px dashed #333; }
+.lines tbody tr:last-child td { border-bottom: 1px dashed #333; }
+.taxes th { text-transform: uppercase; font-weight: bold; border-bottom: 1px dashed #333; }
+.bottom { display: flex; justify-content: space-between; gap: 6mm; margin-top: 3mm; }
+.totals { width: 44%; }
+.grand td { font-weight: bold; font-size: 1.2em; border-top: 1px dashed #333; border-bottom: 1px dashed #333; text-transform: uppercase; }
+.legends { margin-top: 3mm; }
+</style></head><body>
+<div class="rule">{{ rule }}</div>
+<div class="title">{{ title_upper }}</div>
+<div class="rule">{{ rule }}</div>
+<div class="cols">
+  <div>{{ b.party(w.supplier, supplier, w, "supplier") }}</div>
+  <div><table class="meta">{{ b.meta_rows(d) }}</table></div>
+</div>
+<div class="rule">{{ rule }}</div>
+<div>{{ b.party(w.customer, customer, w, "customer") }}</div>
+<div class="rule">{{ rule }}</div>
+{{ b.lines_table(d, numbered=true) }}
+<div class="bottom">
+  <div style="width:52%">{{ b.tax_table(d) }}</div>
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+<div class="rule">{{ rule }}</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

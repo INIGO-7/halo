@@ -1,0 +1,24 @@
+kind: no_factura
+split: heldout
+nonfiscal_types: [nomina]
+params:
+  header_band: [true, false]
+words:
+  title: [Nómina, Recibo de nómina, Recibo de salario, Liquidación de haberes]
+  employee: [Empleado/a, Trabajador/a, Persona trabajadora]
+  ss: [NAF, Nº S.S., Afiliación S.S.]
+  category: [Categoría, Puesto, Categoría profesional]
+  group: [Grupo cot., Grupo, Gr. cotización]
+  seniority: [Antigüedad, Fecha de alta, Alta]
+  code: [Cód. empleado, Nº empleado, Código]
+  contract: [Contrato, Tipo de contrato, Modalidad]
+  earnings: [Devengos, Percepciones, Retribuciones]
+  deductions: [Deducciones, Retenciones y aportaciones, Descuentos]
+  total_earnings: [Total devengado, Total devengos, Bruto]
+  total_deductions: [Total deducciones, Total a deducir, Total descuentos]
+  net: [Líquido a percibir, Neto a percibir, Importe líquido, A percibir]
+  base_cc: [Base cont. comunes, Base CC, B. cotización CC]
+  base_irpf: [Base IRPF, Base sujeta IRPF, B. retención]
+  employer_cost: [Coste empresa S.S., Aportación empresa, Cotización empresa]
+  paid_to: [Ingreso en cuenta, Pago por transferencia a, Cuenta de abono]
+  received: [Recibí, Conforme, Firma del trabajador/a]

@@ -1,0 +1,67 @@
+{% import "_shared/blocks.html.j2" as b %}
+{% set n = nonfiscal %}
+{% set f = d.fmt %}
+{% set has_disc = n.lines | selectattr("discount_pct") | list | length > 0 %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm;
+  {% if p.header == "right" %}flex-direction: row-reverse;{% endif %}
+  {% if p.header == "center" %}flex-direction: column; align-items: center; text-align: center;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.doc-title { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; letter-spacing: 1px; }
+.meta td { padding: 1px 6px; }
+.box { border: 1px solid #999; padding: 3mm; margin: 6mm 0 5mm; width: 55%; }
+.box .party-name { font-size: 1.05em; color: #111; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.lines th { background: {{ p.accent }}; color: #fff; }
+{% if p.borders %}.lines td, .lines th { border: 1px solid #888; }{% else %}.lines tbody tr { border-bottom: 1px solid #ddd; }{% endif %}
+.bottom { display: flex; justify-content: space-between; gap: 8mm; margin-top: 6mm; }
+.taxes th { border-bottom: 1.5px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.totals { width: 40%; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; border-top: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.legend { border: 1.5px dashed #777; padding: 2mm 3mm; font-weight: bold; margin: 4mm 0; text-align: center; }
+.cond { margin-top: 5mm; }
+</style></head><body>
+<div class="head">
+  {{ b.party(None, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ w.title }}</div>
+    <table class="meta">
+      <tr><td class="muted">{{ w.number }}</td><td class="strong nw">{{ n.number }}</td></tr>
+      <tr><td class="muted">{{ w.date }}</td><td class="nw">{{ f.date(n.date) }}</td></tr>
+      <tr><td class="muted">{{ w.valid }}</td><td class="nw">{{ f.date(n.valid_until) }}</td></tr>
+    </table>
+  </div>
+</div>
+{% if p.legend_place == "top" %}<div class="legend">{{ w.legend }}</div>{% endif %}
+{% if customer %}<div class="box">{{ b.party(w.customer, customer, w, "cust") }}</div>{% endif %}
+<table class="lines">
+  <thead><tr><th style="text-align:left">{{ w.description }}</th><th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th>
+    {% if has_disc %}<th class="num">Dto.</th>{% endif %}<th class="num">{{ w.vat }}</th><th class="num">{{ w.amount }}</th></tr></thead>
+  <tbody>
+  {% for ln in n.lines %}
+    <tr><td>{{ ln.description }}</td><td class="num">{{ f.num(ln.quantity) }}</td><td class="num">{{ f.num(ln.unit_price) }}</td>
+      {% if has_disc %}<td class="num">{{ f.pct(ln.discount_pct) if ln.discount_pct is not none else "" }}</td>{% endif %}
+      <td class="num">{{ f.pct(ln.vat_rate) }}</td><td class="num">{{ f.money(ln.amount) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="bottom">
+  <table class="taxes" style="width:52%">
+    <thead><tr><th class="num">{{ w.base }}</th><th class="num">{{ w.vat }}</th><th class="num">{{ w.vat_amount }}</th></tr></thead>
+    <tbody>{% for r in n.tax_rows %}<tr><td class="num">{{ f.money(r.base) }}</td><td class="num">{{ f.pct(r.rate) }}</td><td class="num">{{ f.money(r.vat) }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <table class="totals">
+    <tr><td>{{ w.subtotal }}</td><td class="num">{{ f.money(n.subtotal) }}</td></tr>
+    <tr><td>{{ w.vat_total }}</td><td class="num">{{ f.money(n.vat_total) }}</td></tr>
+    <tr class="grand"><td>{{ w.total }}</td><td class="num">{{ f.money(n.total) }}</td></tr>
+  </table>
+</div>
+<div class="cond">
+  <div>{{ w.purpose }}: {{ n.purpose }} · {{ w.delivery }}: {{ n.delivery_weeks }} semanas</div>
+  <div>{{ w.payment }}: {{ w.payment_text | replace("{iban}", n.iban) }}</div>
+</div>
+{% if p.legend_place == "bottom" %}<div class="legend">{{ w.legend }}</div>{% endif %}
+</body></html>

@@ -1,0 +1,56 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 14mm 15mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; {% if p.header == "right" %}flex-direction: row-reverse;{% endif %} }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.party-title { text-transform: uppercase; font-size: .8em; color: #666; margin-bottom: 1mm; }
+.doc-title { font-size: 1.9em; font-weight: bold; color: {{ p.accent }}; }
+.meta td { padding: 1px 6px; }
+.cust { margin: 6mm 0 5mm; border: 1px solid #999; padding: 3mm; }
+.lines th { background: {{ p.accent }}; color: #fff; }
+.lines tbody tr { border-bottom: 1px solid #ddd; }
+.pair { display: flex; gap: 6mm; margin-top: 6mm; align-items: stretch; }
+.pair > div { flex: 1; border: 1px solid {{ p.accent }}; background: {{ p.box_fill }}; padding: 2mm 3mm; }
+.pair h4 { margin: 0 0 1mm; font-size: .85em; text-transform: uppercase; color: {{ p.accent }}; }
+.taxes th { font-weight: normal; color: #444; border-bottom: 1px solid #aaa; }
+.rt td { border-bottom: 1px solid #e3e3e3; }
+.grand td { font-weight: bold; font-size: 1.25em; border-top: 2px solid {{ p.accent }}; color: {{ p.accent }}; }
+.legends { margin-top: 6mm; font-size: .9em; }
+</style></head><body>
+<div class="head">
+  {{ b.party(w.supplier, supplier, w, "supplier") }}
+  <div>
+    <div class="doc-title">{{ title_upper }}</div>
+    <table class="meta">{{ b.meta_rows(d) }}</table>
+  </div>
+</div>
+<div class="cust">{{ b.party(w.customer, customer, w, "customer") }}</div>
+{{ b.lines_table(d) }}
+<div class="pair">
+  <div>
+    <h4>{{ w.base }} / {{ w.vat }}</h4>
+    {{ b.tax_table(d) }}
+    <table class="rt" style="margin-top:2mm">
+      <tr><td>{{ w.subtotal }}</td><td class="num">{{ subtotal }}</td></tr>
+      {% if global_discount %}<tr><td>{{ w.global_discount }} {{ global_discount.pct }}</td><td class="num">{{ global_discount.amount }}</td></tr>{% endif %}
+      <tr><td>{{ w.base }}</td><td class="num">{{ taxable_base }}</td></tr>
+      <tr><td>{{ w.vat_total }}</td><td class="num">{{ vat_total }}</td></tr>
+      {% if has_surcharge %}<tr><td>{{ w.surcharge_total }}</td><td class="num">{{ surcharge_total }}</td></tr>{% endif %}
+    </table>
+  </div>
+  <div>
+    <h4>{{ w.total }}</h4>
+    <table class="rt">
+      {% if has_payable_split %}<tr class="strong"><td>{{ w.gross_total }}</td><td class="num">{{ gross_total }}</td></tr>{% endif %}
+      {% if withholding %}<tr><td>{{ w.withholding }} {{ withholding.rate }}</td><td class="num">{{ withholding.amount }}</td></tr>{% endif %}
+      {% if supplied %}{{ b.supplied_rows(d) }}{% endif %}
+      {{ b.other_rows(d) }}
+      <tr class="grand"><td>{{ w.total_payable if has_payable_split else w.total }}</td><td class="num">{{ total }}</td></tr>
+    </table>
+  </div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

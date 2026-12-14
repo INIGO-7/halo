@@ -1,0 +1,82 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: 7mm 8mm 6mm; }
+.box { border: 1px solid {{ p.accent }}; }
+.top { display: flex; gap: 3mm; align-items: stretch; }
+.top > .supplier { flex: 1 1 50%; padding: 1.5mm 2mm; }
+.top > .supplier .party-name { font-weight: bold; font-size: 1.15em; }
+.top > .right { flex: 1 1 50%; display: flex; flex-direction: column; gap: 2mm; }
+.doc-title { background: {{ p.box_fill }}; border: 1px solid {{ p.accent }}; padding: 1mm 2mm; font-weight: bold; font-size: 1.35em; letter-spacing: 1px; }
+.grid td, .grid th { border: 1px solid {{ p.accent }}; padding: 1px 3px; }
+.grid th { background: {{ p.box_fill }}; font-weight: normal; font-size: .82em; text-align: left; text-transform: uppercase; }
+.cust { padding: 1.5mm 2mm; {% if p.window_customer %}min-height: 22mm;{% endif %} }
+.cust .party-title { font-size: .8em; text-transform: uppercase; color: #555; }
+.cust .party-name { font-weight: bold; }
+.lines { margin-top: 2mm; }
+.lines th { background: {{ p.box_fill }}; border: 1px solid {{ p.accent }}; padding: 1px 3px; font-weight: normal; text-transform: uppercase; font-size: .85em; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-left: 1px solid {{ p.accent }}; border-right: 1px solid {{ p.accent }}; padding: 0 3px; vertical-align: top; }
+.lines tbody tr:last-child td { border-bottom: 1px solid {{ p.accent }}; }
+.lines tr.alb td { font-style: italic; color: #444; padding-top: 1mm; }
+.code { color: #333; }
+.foot { display: flex; gap: 2mm; margin-top: 2mm; align-items: flex-start; }
+.foot > div { flex: 1 1 auto; }
+.sums td, .sums th { border: 1px solid {{ p.accent }}; padding: 1px 3px; text-align: right; }
+.sums th { background: {{ p.box_fill }}; font-weight: normal; font-size: .82em; text-transform: uppercase; }
+.sums .grand { font-weight: bold; font-size: 1.15em; }
+.legends { margin-top: 1.5mm; font-size: .92em; }
+</style></head><body>
+<div class="top">
+  <div class="supplier box">{{ b.party(None, supplier, w, "party") }}</div>
+  <div class="right">
+    <div class="doc-title">{{ title_upper }}</div>
+    <table class="grid">
+      {% set nif_grid = p.customer_tax_id_in_grid and customer and customer.tax_id %}
+      <tr><th>{{ w.number }}</th><th>{{ w.date }}</th><th>{{ w.customer_tax_id if nif_grid else w.customer_code }}</th><th>{{ w.payment }}</th></tr>
+      <tr><td class="nw strong">{{ number }}</td><td class="nw">{{ date }}</td><td class="nw">{{ customer.tax_id if nif_grid else refs.customer_code }}</td><td>{{ payment }}</td></tr>
+      {% if p.show_refs %}<tr><th>{{ w.order }}</th><th>{{ w.delivery_note }}</th><th colspan="2">{{ w.due }}</th></tr>
+      <tr><td class="nw">{{ refs.order }}</td><td class="nw">{{ refs.delivery_note }}</td><td colspan="2" class="nw">{{ due_date if due_date else "-" }}</td></tr>{% endif %}
+    </table>
+    {% if customer %}<div class="cust box">{{ b.party(w.customer, dict(customer, tax_id_in_grid=true) if nif_grid else customer, w, "party") }}</div>{% endif %}
+  </div>
+</div>
+<table class="lines">
+  <thead><tr>
+    <th>Cód.</th><th>{{ w.description }}</th>
+    {% if show_qty %}<th class="num">{{ w.qty }}</th><th class="num">{{ w.unit_price }}</th>{% endif %}
+    {% if has_discounts %}<th class="num">{{ w.discount }}</th>{% endif %}
+    {% if show_line_vat %}<th class="num">{{ w.vat }}</th>{% endif %}
+    <th class="num">{{ w.amount }}</th>
+  </tr></thead>
+  <tbody>
+  {% set ncols = 3 + (2 if show_qty else 0) + (1 if has_discounts else 0) + (1 if show_line_vat else 0) %}
+  {% for ln in lines %}
+    {% if p.show_albaran_rows and loop.first %}<tr class="alb"><td></td><td colspan="{{ ncols - 1 }}">{{ w.delivery_note }} {{ refs.delivery_note }} · {{ refs.delivery_date }}</td></tr>{% endif %}
+    <tr>
+      <td class="code nw">{{ refs.codes.item_codes[loop.index0] }}</td>
+      <td>{{ ln.description }}</td>
+      {% if show_qty %}<td class="num">{{ ln.qty }}</td><td class="num">{{ ln.unit_price }}</td>{% endif %}
+      {% if has_discounts %}<td class="num">{{ ln.discount }}</td>{% endif %}
+      {% if show_line_vat %}<td class="num">{{ ln.vat }}</td>{% endif %}
+      <td class="num">{{ ln.amount }}</td>
+    </tr>
+    {% if ln.break_after %}
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carry }} · {{ b.page_mark(d, 1, 2) }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    <tr class="pagebreak"><td colspan="{{ ncols }}" style="padding-top:10mm; border-top: 2px dashed #999;">{{ title_upper }} {{ number }} ({{ w.continued }}) · {{ b.page_mark(d, 2, 2) }}</td></tr>
+    <tr class="carry"><td colspan="{{ ncols - 1 }}" class="strong">{{ w.carried }}</td><td class="num strong">{{ carry_forward }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+<div class="foot">
+  <div>{% if show_vat %}{{ b.tax_table(d, "grid") }}{% endif %}
+    {% if p.show_due_table and due_date %}<table class="grid" style="margin-top:1.5mm"><tr><th>{{ w.due }}</th><th>{{ w.payment }}</th><th class="num">{{ w.total }}</th></tr>
+    <tr><td class="nw">{{ due_date }}</td><td>{{ payment }}</td><td class="num nw">{{ total }}</td></tr></table>{% endif %}
+  </div>
+  <div><table class="sums">{{ b.totals_rows(d) }}</table></div>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

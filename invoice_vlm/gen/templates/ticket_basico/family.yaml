@@ -1,0 +1,6 @@
+kind: ticket
+split: train
+desc_max_chars_by_width: {58: 18, 80: 26}
+params:
+  align_header: [center, left]
+  separator: ["-", "=", "*"]

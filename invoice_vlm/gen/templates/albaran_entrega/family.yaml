@@ -1,0 +1,28 @@
+kind: no_factura
+split: train
+nonfiscal_types: [albaran]
+params:
+  title_style: [upper, mixed]
+  show_codes: [true, true, false]
+  show_lot: [true, false]
+  show_order: [true, false]
+words:
+  title: [ALBARÁN, ALBARÁN DE ENTREGA, Albarán de entrega, NOTA DE ENTREGA, Albarán de salida]
+  number: [Nº albarán, Albarán nº, Número, Nº]
+  order: [Su pedido, Pedido, Nº pedido, Ref. pedido]
+  ship_to: [Dirección de entrega, Entregar en, Lugar de entrega, Destino]
+  code: [Código, Ref., Cód. art., Referencia]
+  unit: [Ud., Unidad, U.M.]
+  lot: [Lote, Nº lote, Lote/serie]
+  packages: [Bultos, Nº bultos, Total bultos]
+  weight: [Peso, Peso total, Peso aprox.]
+  carrier: [Transportista, Agencia, Transporte]
+  received: [Recibí conforme, Conforme cliente, Mercancía recibida, Firma y sello del receptor]
+  notes:
+    - "La mercancía viaja por cuenta y riesgo del destinatario. Compruebe el material en el momento de la entrega."
+    - "Cualquier incidencia deberá anotarse en este albarán antes de firmar."
+    - "No se admiten devoluciones sin este albarán."
+    - "Documento de entrega. La factura correspondiente se emitirá a fin de mes."
+    - "Albarán valorado en factura. Conserve esta copia."
+    - "Las faltas o roturas deberán indicarse en el momento de la descarga."
+  copy_mark: [Copia cliente, Ejemplar para el cliente, Original, Copia para el transportista, Duplicado]

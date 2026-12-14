@@ -1,0 +1,26 @@
+kind: no_factura
+split: train
+nonfiscal_types: [justificante_peaje]
+params:
+  font: {"DejaVu Sans Mono": 3, "Liberation Mono": 2, "Nimbus Mono PS": 1, "Liberation Sans Narrow": 2}
+  font_size: [8.5, 9, 9.5]
+  width_mm: [58, 72, 80]
+  accent: ["#000000"]
+  show_logo: [false]
+  separator: ["-", "=", "."]
+words:
+  title: [JUSTIFICANTE DE PASO, RECIBO DE PEAJE, COMPROBANTE DE PAGO, TICKET DE PEAJE, Justificante de pago]
+  plaza: [Plaza, Estación, Barrera]
+  lane: [Vía, Carril, Cabina]
+  category: [Categoría, Cat., Clase]
+  number: [Nº, Nº ticket, Transacción, Nº tránsito]
+  entry: [Entrada, Hora entrada]
+  exit: [Salida, Hora salida]
+  amount: [IMPORTE, Importe, TARIFA, TOTAL]
+  method: [Pago, Forma de pago, Medio]
+  vat: ["IVA incluido", "Impuestos incluidos", "Tarifa con IVA"]
+  invoice_hint:
+    - "Solicite su factura en la web de la concesionaria."
+    - "Puede obtener factura en las oficinas de la autopista."
+    - "Para factura, conserve este justificante."
+  bye: [Buen viaje, Gracias por su visita, Conduzca con precaución]

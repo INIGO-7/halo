@@ -1,0 +1,11 @@
+# gen-v4 delta: invoices with net subtotals of 1,000 to 600,000 printed with thousands separators, Spanish
+# ("1.096,68") and English ("1,096.68"); labels stay normalized ("1096.68").
+probabilities:
+  no_factura: 0.0
+  large_amounts: 1.0
+  foreign_currency: 0.15
+layout_params:
+  invoice:
+    number_style: {es_grouped: 3, es_grouped_eur: 4, en_eur_prefix: 2}
+  invoice_en:
+    number_style: {en_grouped: 1}

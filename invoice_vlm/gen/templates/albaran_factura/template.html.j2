@@ -1,0 +1,48 @@
+{% import "_shared/blocks.html.j2" as b %}
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><style>
+{{ b.base_css(p, density, page=page_css) }}
+body { padding: {{ {'normal': '13mm 14mm 10mm', 'compact': '8mm 12mm 6mm', 'tight': '5mm 10mm 4mm'}[density] }}; }
+.party-name { font-weight: bold; font-size: 1.2em; color: {{ p.accent }}; }
+.title { font-size: 1.1em; font-weight: bold; letter-spacing: 1px; color: {{ p.accent }}; margin: 3mm 0 1mm; }
+.refs { display: flex; border: 1.5px solid {{ p.accent }}; margin: 2mm 0 4mm; }
+.refs > div { flex: 1; padding: 2mm 3mm; border-right: 1px solid {{ p.accent }}; }
+.refs > div:last-child { border-right: 0; }
+.refs small { display: block; font-size: .75em; text-transform: uppercase; letter-spacing: 1px; color: #666; }
+.refs b { font-size: 1.2em; white-space: nowrap; }
+.refs .secondary b { font-size: 1em; }
+.cust { margin-bottom: 4mm; display: flex; justify-content: space-between; gap: 6mm; }
+.party-title { font-size: .78em; text-transform: uppercase; color: #777; }
+.lines th { background: #e9e9e9; border-top: 1.5px solid {{ p.accent }}; border-bottom: 1.5px solid {{ p.accent }}; text-align: left; }
+.lines th.num { text-align: right; }
+.lines td { border-bottom: 1px dotted #999; }
+.bottom { display: flex; gap: 8mm; margin-top: 4mm; align-items: flex-start; }
+.taxes { width: 55%; } .taxes th { border-bottom: 1px solid {{ p.accent }}; font-weight: normal; color: #444; }
+.totals { width: 42%; margin-left: auto; } .totals td { border-bottom: 1px solid #eee; }
+.grand td { font-weight: bold; font-size: 1.25em; color: {{ p.accent }}; border-top: 2px solid {{ p.accent }}; }
+.legends { margin-top: 4mm; font-size: .9em; }
+{% if density != 'normal' %}.refs { margin: 1mm 0 2mm; } .cust { margin-bottom: 2mm; } .bottom, .legends { margin-top: 2mm; }{% endif %}
+</style></head><body>
+{{ b.party(None, supplier, w, "supplier") }}
+<div class="title">{{ p.doc_title if document_type == "factura" else title_upper }}</div>
+<div class="refs">
+  <div><small>{{ w.number }}</small><b>{{ number }}</b></div>
+  <div><small>{{ w.date }}</small><b>{{ date }}</b></div>
+  <div><small>{{ w.delivery_note }}</small><b>{{ refs.delivery_note }}</b></div>
+  <div><small>{{ w.delivery_date }}</small><b>{{ refs.delivery_date }}</b></div>
+  <div class="secondary"><small>{{ w.order }}</small><b>{{ refs.order }}</b></div>
+</div>
+{% if customer %}
+<div class="cust">
+  {{ b.party(w.customer, customer, w, "party") }}
+  <div class="muted" style="text-align:right">{{ w.customer_code }}: {{ refs.customer_code }}<br>{{ w.payment }}: {{ payment }}{% if due_date %}<br>{{ w.due }}: <span class="nw">{{ due_date }}</span>{% endif %}<br>{{ date_alt }}</div>
+</div>
+{% endif %}
+{{ b.lines_table(d, numbered=true) }}
+<div class="bottom">
+  {{ b.tax_table(d) }}
+  <table class="totals">{{ b.totals_rows(d) }}</table>
+</div>
+{{ b.legends(d) }}
+{{ b.page_end(d) }}
+</body></html>

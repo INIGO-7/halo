@@ -1,0 +1,39 @@
+{
+  "currency": "USD",
+  "max_concurrent_gpu_runs": 3,
+  "warn_at_fraction": 0.8,
+  "providers": {
+    "modal": {
+      "credits_total": 230,
+      "daily_limit": null,
+      "spent_est": 60.75,
+      "notes": "User screenshot 2026-12-11 ~18:00 CET: competition credit code redeemed; 230 USD credits, 24.51 used, workspace usage limit 355 USD. Agent hard cap 200 USD leaves a 30 USD margin before card charges. `modal billing summary` 2026-12-11 ~21:15 CET: 60.75 USD metered, all covered by credits. Eval lane (eval-v1 branch) estimates, merged in: eval-v1 2026-12-11 night: +11.26 measured (SFT v3 evals, checkpoint sweep, guided decoding, prompt_v4, max_pixels 2.0-4.0, H100/H200 throughput, 35B merged-checkpoint smoke); lane cap 15 until 2026-12-12 noon. eval-v1 2026-12-12 early: +2.6 (v5 adversarial mining 1.63 + an attempt stopped for the re-render 0.4, smoke-9b-gdn adapter serving 0.25, adapter-vs-merged equivalence 0.3). eval-v1 2026-12-12 night: +5.85 final-checkpoint eval (9B ck100-1000 and 35B ck500/1000 on dev real, s201, adapter-vs-merged). Those eval-lane increments are estimates on the older 25.16 figure and are not folded into spent_est, which is the last metered value. eval-v1 2026-12-13 night: about +9 estimated (~1.75 H200-hours: realtest2 base and ck1000, official eval base and ck1000 x 3 seeds plus one failed attempt, lm-eval smoke and full runs on 2 H200s).",
+      "hard_cap_usd": 230
+    },
+    "hf_jobs": {
+      "credits_total": null,
+      "daily_limit": null,
+      "spent_est": 0,
+      "notes": "fallback"
+    },
+    "mistral": {
+      "credits_total": null,
+      "daily_limit": null,
+      "spent_est": 21.2,
+      "notes": "baselines and data generation; eval-v1 2026-12-11: 9.77 USD at list price (0.39 in two discarded 20-doc pilots at max_tokens 4096, 4.84 mistral-large-4 and 4.54 mistral-ocr+large-4 on fresh_heldout_s101 x300). Credits had not arrived, so the real charge may be 0 on the free tier: check the Mistral console. Key in repo-root .env (gitignored). eval-v1 2026-12-11 evening: +11.43 (s201 x300: 3.80 large-4, 4.28 ocr+large-4; realtest dev: 1.95 large-4 x148, 1.33 ocr+large-4 x98, stopped by the coordinator, up to 5 more in flight). Cap for this batch 15."
+    },
+    "nebius": {
+      "credits_total": null,
+      "daily_limit": null,
+      "spent_est": 0,
+      "notes": "pending credits"
+    },
+    "meta": {
+      "credits_total": 100,
+      "daily_limit": null,
+      "spent_est": 5.83,
+      "hard_cap_usd": 20,
+      "notes": "Meta Model API (dev.meta.ai), key HALO_META_KEY in repo-root .env. Standard mode only (content not used for training); never the -contributor model ids. eval-v1 2026-12-11: 5.83 (muse-spark-1.3-high s201 x300 3.80, realtest dev x146 1.96, low-effort pilot 0.07); muse-ember-1.1 free until 2026-12-15."
+    }
+  }
+}
